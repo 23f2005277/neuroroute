@@ -1,0 +1,137 @@
+
+Q21  WRONG  -6562.5 kN  [704 tokens, 621 ms]
+Q22  OK     3000 kg/m^3  [743 tokens, 773 ms]
+Q23  WRONG  invalid_output_rejected  [0 tokens, 794 ms]
+Q24  OK     2 A, 40 W  [750 tokens, 687 ms]
+Q25  OK     2.0059 s  [820 tokens, 889 ms]
+Q26  OK     126000 J, 84 s  [809 tokens, 785 ms]
+Q27  OK     3 dimensionless, 4 dimensionless  [881 tokens, 787 ms]
+Q28  OK     3.2 dimensionless, 2.2 dimensionless  [1225 tokens, 1092 ms]
+Q29  WRONG  5808 INR, 808 INR  [788 tokens, 712 ms]
+Q30  OK     2 m/s^2  [688 tokens, 347 ms]
+Q31  OK     500 kPa  [688 tokens, 660 ms]
+Q32  OK     3.268 m/s^2  [774 tokens, 553 ms]
+Q33  OK     360 J  [728 tokens, 965 ms]
+Q34  WRONG  invalid_output_rejected  [0 tokens, 771 ms]
+Q35  OK     4.5 J, 6.7082 m/s  [840 tokens, 811 ms]
+Q36  OK     30 cm, 1 dimensionless  [877 tokens, 764 ms]
+Q37  OK     24.63 L  [823 tokens, 753 ms]
+Q38  WRONG  0.16667 dimensionless  [721 tokens, 812 ms]
+Q39  OK     1 ohm, 12 A  [778 tokens, 763 ms]
+Q40  OK     12.5 J  [684 tokens, 709 ms]
+Q41  OK     79 dimensionless, 820 dimensionless  [875 tokens, 786 ms]
+Q42  OK     2 s, 30 m  [816 tokens, 406 ms]
+Q43  WRONG  5.38516 m/s  [747 tokens, 908 ms]
+Q44  OK     9 dimensionless  [649 tokens, 609 ms]
+Q45  OK     10 N m  [661 tokens, 378 ms]
+
+19/25 correct, average 723 tokens
+Quota: {'limit_requests': '1000', 'limit_tokens': '8000', 'remaining_requests': '975', 'remaining_tokens': '149', 'reset_requests': '36m0s', 'reset_tokens': '58.882s', 'tokens_last_24h': 45116}
+Q21  OK     11.25 kN  [1211 tokens, 1567 ms]
+Q22  OK     3000 kg/m^3  [1278 tokens, 1913 ms]
+Q23  OK     3 s, 60 m  [1934 tokens, 3242 ms]
+Q24  OK     2 A, 40 W  [1112 tokens, 1364 ms]
+Q25  OK     2.00606 s  [1483 tokens, 2383 ms]
+Q26  OK     126000 J, 84 s  [1348 tokens, 2402 ms]
+Q27  OK     3 dimensionless, 4 dimensionless  [1227 tokens, 1779 ms]
+Q28  OK     3.2 dimensionless, 2.2 dimensionless  [1393 tokens, 2147 ms]
+Q29  OK     5832 INR, 832 INR  [1225 tokens, 1830 ms]
+Q30  OK     2 m/s^2  [1261 tokens, 1806 ms]
+Q31  OK     500 kPa  [1463 tokens, 2220 ms]
+Q32  OK     3.268 m/s^2  [1389 tokens, 1991 ms]
+Q33  OK     360 J  [1158 tokens, 1665 ms]
+Q34  OK     44 cm, 154 cm^2  [1247 tokens, 1676 ms]
+Q35  OK     4.5 J, 6.7082 m/s  [1205 tokens, 1434 ms]
+Q36  OK     30 cm, 1 dimensionless  [1379 tokens, 1928 ms]
+Q37  OK     24.63 L  [1187 tokens, 1731 ms]
+Q38  OK     0.222222 dimensionless  [1073 tokens, 1737 ms]
+Q39  OK     1 ohm, 12 A  [1157 tokens, 2044 ms]
+Q40  OK     12.5 J  [1149 tokens, 1385 ms]
+Q41  OK     79 dimensionless, 820 dimensionless  [1032 tokens, 1145 ms]
+Q42  OK     2 s, 30 m  [1187 tokens, 1797 ms]
+Q43  OK     6.6332 m/s  [1102 tokens, 3150 ms]
+Q44  OK     9 dimensionless  [917 tokens, 1110 ms]
+Q45  OK     10 N m  [1257 tokens, 1692 ms]
+
+25/25 correct, average 1255 tokens
+Quota: {'limit_requests': '1000', 'limit_tokens': '8000', 'remaining_requests': '975', 'remaining_tokens': '132', 'reset_requests': '36m0s', 'reset_tokens': '59.01s', 'tokens_last_24h': 73648}
+Q21  model WRONG  checks: fail
+     recompute [braking_force] fail: model said -6562.5, formula gives -6.5625
+     formula [braking_force]: m*a  with m=1500 kg, a=-4.375 m/s^2
+     corrected answer is WRONG
+Q29  model WRONG  checks: not_applicable
+     dimensions [final_amount] not_applicable: expected a dimensionless value
+     recompute [final_amount] not_applicable: expected a dimensionless value
+     dimensions [total_interest] not_applicable: expected a dimensionless value
+     recompute [total_interest] not_applicable: expected a dimensionless value
+     formula [final_amount]: P*(1+r)**t  with P=5000 INR, r=0.08 dimensionless, t=2 year
+     formula [total_interest]: P*(1+r)**t - P  with P=5000 INR, r=0.08 dimensionless, t=2 year
+Q36  model right  checks: fail
+     dimensions [image_distance] fail: formula gives 1 / centimeter, answer unit cm, expected cm
+     recompute [image_distance] fail: formula and answer units differ
+     formula [image_distance]: 1/f - 1/do  with do=30 cm, f=15 cm, di=30 cm
+     formula [magnification_magnitude]: abs(-di/do)  with di=30 cm, do=30 cm, m=-1 dimensionless
+Q38  model WRONG  checks: fail
+     recompute [probability_both_red] fail: model said 0.16667, formula gives 0.222222
+     formula [probability_both_red]: (R/N)*((R-1)/(N-1))  with R=5 count, B=3 count, G=2 count, N=10 count
+     corrected answer is right
+Q39  model right  checks: not_applicable
+     dimensions [equivalent_resistance] not_applicable: formula has no variables
+     dimensions [total_current] not_applicable: formula has no variables
+     formula [equivalent_resistance]: 1/(1/6+1/3+1/2)  with 6=6 ohm, 3=3 ohm, 2=2 ohm
+     formula [total_current]: 12/1  with 12=12 V, 1=1 ohm
+Q43  model WRONG  checks: fail
+     recompute [final_speed] fail: model said 5.38516, formula gives 6.63325
+     formula [final_speed]: sqrt(v_i**2 + 2*W/m)  with m=2 kg, v_i=3 m/s, W=35 J
+     corrected answer is right
+Q44  model right  checks: fail
+     recompute [integral_value] fail: model said 9, formula gives 0
+     formula [integral_value]: x**3/3  with x=3 dimensionless, x=0 dimensionless
+     corrected answer is WRONG
+
+23 saved answers from the small model
+Verdicts: {'pass': 16, 'fail': 5, 'not_applicable': 2}
+Wrong answers flagged: 3, wrong answers passed: 0, right answers flagged: 2
+Correct before repair: 19/23, after repair: 20/23
+Q22  model right  checks: fail
+     recompute [density] fail: model said 3000, formula gives 3e+09
+     formula [density]: m/(V*1e-6)  with m=2.4 kg, V=800 cm^3
+     corrected answer is WRONG
+Q28  model right  checks: not_applicable
+     dimensions [y] not_applicable: formula has no variables
+     formula [x]: (13 - 3*y)/2  with y=2.2 dimensionless
+     formula [y]: 11/5  with 
+Q29  model right  checks: not_applicable
+     dimensions [final_amount] not_applicable: expected a dimensionless value
+     recompute [final_amount] not_applicable: expected a dimensionless value
+     dimensions [total_interest] not_applicable: expected a dimensionless value
+     recompute [total_interest] not_applicable: expected a dimensionless value
+     formula [final_amount]: P * (1 + r/100)**n  with P=5000 INR, r=8 percent, n=2 year
+     formula [total_interest]: P * (1 + r/100)**n - P  with P=5000 INR, r=8 percent, n=2 year
+Q31  model right  checks: fail
+     recompute [pressure] fail: model said 500, formula gives 5000
+     formula [pressure]: (F/(A*c))/1000  with F=250 N, A=5 cm^2, c=0.0001 dimensionless, T=303.15 K
+     corrected answer is WRONG
+Q34  model right  checks: not_applicable
+     dimensions [circumference] not_applicable: unsupported unit: ''
+     recompute [circumference] not_applicable: unsupported unit: ''
+     dimensions [area] not_applicable: unsupported unit: ''
+     recompute [area] not_applicable: unsupported unit: ''
+     formula [circumference]: 2 * pi * r  with r=7 cm, pi=3.14286 
+     formula [area]: pi * r**2  with r=7 cm, pi=3.14286 
+
+25 saved answers from the large model
+Verdicts: {'pass': 20, 'fail': 2, 'not_applicable': 3}
+Wrong answers flagged: 0, wrong answers passed: 0, right answers flagged: 2
+Correct before repair: 25/25, after repair: 23/25
+Q23 small: skipped (small: no saved answer)
+Q34 small: skipped (small: no saved answer)
+
+23 of 25 questions (split: test), reliability target 0.9
+policy      correct   tokens   est. USD  median ms  escalated
+small         19/23    18069    0.00245        763          0
+large         23/23    28193    0.01048       1797          0
+adaptive      21/23    21830    0.00386        785          3
+adaptive 'checked': 18 answers, wrong: none
+adaptive 'likely': 4 answers, wrong: ['Q21', 'Q44']
+adaptive 'unverified': 1 answers, wrong: none
