@@ -77,9 +77,9 @@ async function submit() {
         <label for="target">Reliability target: {{ Math.round(form.target * 100) }}%</label>
         <input id="target" v-model="form.target" type="range" min="0.5" max="0.99" step="0.01" />
         <p class="muted">
-          Above 90%, repaired answers are double-checked by another model. Below 90%,
-          answers that cannot be checked are accepted. This is a routing setting, not a
-          measured probability.
+          At 90% or higher, a repaired or uncheckable answer is sent to the next model.
+          Below 90%, it can be accepted. This is a routing setting, not a measured
+          probability.
         </p>
 
         <button class="primary" :disabled="busy || !form.question.trim()">

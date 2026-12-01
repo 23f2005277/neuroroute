@@ -102,9 +102,9 @@ class GroqClient:
         if not self.settings.api_key:
             raise NotConfigured("GROQ_API_KEY is empty. Add it to .env")
         result = await self._request(payload)
-        # Only completed responses are cached. Failed requests can be retried.
-        if result.error != "invalid_output_rejected":
-            self.store.put(key, result.model_dump_json())
+        # Model replies are cached, including rejected output, so evaluations
+        # count them. Network and quota failures raise and are never cached.
+        self.store.put(key, result.model_dump_json())
         return result
 
     async def _request(self, payload: dict) -> LLMResult:

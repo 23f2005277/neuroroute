@@ -50,9 +50,14 @@ def verify(question: str, solution: ModelSolution | None,
     wanted = {f.name: f.unit for f in fields}
     complete = bool(names) and len(names) == len(set(names)) and (
         not wanted or set(names) == set(wanted))
+    problem = "" if complete else f"got answers {names}"
+    for a in solution.answers:
+        listed = [v.name for v in a.variables]
+        repeated = sorted({n for n in listed if listed.count(n) > 1})
+        if repeated:  # one value would silently replace the other
+            problem = f"{a.name} defines {', '.join(repeated)} more than once"
     checks.append(Check(name="format", answer="all",
-                        status="pass" if complete else "fail",
-                        detail="" if complete else f"got answers {names}"))
+                        status="fail" if problem else "pass", detail=problem))
 
     repaired, earlier = [], {}
     changed = unsafe = False

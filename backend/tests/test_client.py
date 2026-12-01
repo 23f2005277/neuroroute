@@ -143,3 +143,9 @@ def test_schema_limits_answer_names(tmp_path):
 
 def test_rupees_are_a_known_unit():
     assert convert(5832, "INR", "INR") == 5832
+
+
+def test_rejected_output_is_cached(tmp_path):
+    client, calls, _ = make(tmp_path, [httpx.Response(400, text="json_validate_failed")])
+    run(client)
+    assert run(client).cached and len(calls) == 1

@@ -56,11 +56,11 @@ def test_failed_check_escalates():
 
 def test_repair_depends_on_target():
     fake = Fake(small=SLIP)
-    response = run(fake, target=0.9)
+    response = run(fake, target=0.85)
     assert response.status == "likely" and response.answers[0].value == 15
     assert response.route[-1].node == "calculator_repair"
     strict = Fake(small=SLIP, large=GOOD)
-    assert run(strict, target=0.95).status == "checked"
+    assert run(strict, target=0.9).status == "checked"  # the default escalates
     assert strict.calls == ["small", "large"]
 
 

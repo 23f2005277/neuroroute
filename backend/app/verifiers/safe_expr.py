@@ -25,7 +25,7 @@ class ExpressionError(Exception):
 
 
 def quantity(value: float, unit: str):
-    unit = normalise_unit(unit)
+    unit = normalise_unit(unit).strip() or "dimensionless"
     if not safe_unit(unit):
         raise ExpressionError(f"unsupported unit: {unit!r}")
     try:

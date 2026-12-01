@@ -135,3 +135,15 @@ adaptive      21/23    21830    0.00386        785          3
 adaptive 'checked': 18 answers, wrong: none
 adaptive 'likely': 4 answers, wrong: ['Q21', 'Q44']
 adaptive 'unverified': 1 answers, wrong: none
+
+Q23 small: skipped (small: no saved answer)
+Q34 small: skipped (small: no saved answer)
+
+23 of 25 questions (split: test), reliability target 0.95
+policy      correct   tokens   est. USD  median ms  escalated
+small         19/23    18069    0.00245        763          0
+large         23/23    28193    0.01048       1797          0
+adaptive      23/23    26133    0.00535        787          7
+adaptive 'checked': 22 answers, wrong: none
+adaptive 'likely': 0 answers, wrong: none
+adaptive 'unverified': 1 answers, wrong: none

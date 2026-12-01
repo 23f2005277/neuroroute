@@ -5,7 +5,7 @@ from ..schemas import ModelSolution
 from ..scoring import convert
 from ..verifiers import Report
 
-REPAIR_LIMIT = 0.9      # above this target, a repaired answer needs a second look
+REPAIR_LIMIT = 0.9      # a repair is accepted only below this target
 UNCHECKED_LIMIT = 0.9   # below this target, an uncheckable answer is accepted
 
 
@@ -15,7 +15,7 @@ def decide(report: Report, solution: ModelSolution,
     if report.verdict == "pass":
         # Without a requested unit the dimension check is weaker.
         return solution, "checked" if has_units else "likely"
-    if report.corrected and target <= REPAIR_LIMIT:
+    if report.corrected and target < REPAIR_LIMIT:
         return report.corrected, "likely"
     if report.verdict == "not_applicable" and target < UNCHECKED_LIMIT:
         return solution, "unverified"

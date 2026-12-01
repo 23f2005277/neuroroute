@@ -142,3 +142,14 @@ def test_celsius_spellings(unit):
 def test_repair_that_breaks_bounds_is_withheld():
     sol = solution("d1 - d2", 5, "m", [("d1", 10, "m"), ("d2", 15, "m")], "distance")
     assert verify("", sol, [AnswerField(name="distance", unit="m")]).corrected is None
+
+
+def test_repeated_variable_names_fail_and_are_not_repaired():
+    sol = solution("x**3/3", 9, "dimensionless",
+                   [("x", 3, "dimensionless"), ("x", 0, "dimensionless")], "integral")
+    report = verify("", sol, [AnswerField(name="integral", unit="dimensionless")])
+    assert status(report, "format") == "fail" and report.corrected is None
+
+
+def test_blank_unit_means_dimensionless():
+    assert evaluate("2*r", {"r": quantity(7, "")}).magnitude == 14
