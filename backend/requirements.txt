@@ -1,0 +1,7 @@
+httpx
+pydantic>=2
+python-dotenv
+pint
+pytest
+fastapi
+uvicorn

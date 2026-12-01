@@ -1,0 +1,45 @@
+{"id": "Q01", "level": "easy", "concept": "speed", "rel_tolerance": 0.01, "answers": [{"name": "speed", "value": 15.0, "unit": "m/s"}]}
+{"id": "Q02", "level": "easy", "concept": "acceleration", "rel_tolerance": 0.01, "answers": [{"name": "acceleration", "value": 4.0, "unit": "m/s^2"}]}
+{"id": "Q03", "level": "easy", "concept": "equations of motion", "rel_tolerance": 0.01, "answers": [{"name": "distance", "value": 36.0, "unit": "m"}]}
+{"id": "Q04", "level": "easy", "concept": "free fall", "rel_tolerance": 0.01, "answers": [{"name": "distance", "value": 44.1, "unit": "m"}]}
+{"id": "Q05", "level": "easy", "concept": "Newton's second law", "rel_tolerance": 0.01, "answers": [{"name": "force", "value": 20.0, "unit": "N"}]}
+{"id": "Q06", "level": "easy", "concept": "kinetic energy", "rel_tolerance": 0.01, "answers": [{"name": "energy", "value": 50.0, "unit": "J"}]}
+{"id": "Q07", "level": "easy", "concept": "Ohm's law", "rel_tolerance": 0.01, "answers": [{"name": "current", "value": 3.0, "unit": "A"}]}
+{"id": "Q08", "level": "medium", "concept": "projectile motion", "rel_tolerance": 0.01, "answers": [{"name": "height", "value": 5.10204, "unit": "m"}]}
+{"id": "Q09", "level": "medium", "concept": "projectile motion", "rel_tolerance": 0.01, "answers": [{"name": "range", "value": 61.305, "unit": "m"}]}
+{"id": "Q10", "level": "medium", "concept": "work", "rel_tolerance": 0.01, "answers": [{"name": "work", "value": 100.0, "unit": "J"}]}
+{"id": "Q11", "level": "medium", "concept": "inclined plane", "rel_tolerance": 0.01, "answers": [{"name": "acceleration", "value": 4.9, "unit": "m/s^2"}]}
+{"id": "Q12", "level": "medium", "concept": "series and parallel circuits", "rel_tolerance": 0.01, "answers": [{"name": "resistance", "value": 6.0, "unit": "ohm"}]}
+{"id": "Q13", "level": "medium", "concept": "calorimetry", "rel_tolerance": 0.01, "answers": [{"name": "heat", "value": 4812.5, "unit": "J"}]}
+{"id": "Q14", "level": "medium", "concept": "lens formula", "rel_tolerance": 0.01, "answers": [{"name": "image_distance", "value": 15.0, "unit": "cm"}, {"name": "magnification", "value": 0.5, "unit": "dimensionless"}]}
+{"id": "Q15", "level": "medium", "concept": "ideal gas equation", "rel_tolerance": 0.01, "answers": [{"name": "volume", "value": 0.049884, "unit": "m^3"}]}
+{"id": "Q16", "level": "hard", "concept": "friction and force resolution", "rel_tolerance": 0.01, "answers": [{"name": "acceleration", "value": 2.87013, "unit": "m/s^2"}]}
+{"id": "Q17", "level": "hard", "concept": "conservation of momentum", "rel_tolerance": 0.01, "answers": [{"name": "velocity", "value": 2.0, "unit": "m/s"}]}
+{"id": "Q18", "level": "hard", "concept": "simple harmonic motion", "rel_tolerance": 0.01, "answers": [{"name": "period", "value": 0.314159, "unit": "s"}]}
+{"id": "Q19", "level": "hard", "concept": "electrostatics", "rel_tolerance": 0.01, "answers": [{"name": "energy", "value": 0.0072, "unit": "J"}]}
+{"id": "Q20", "level": "hard", "concept": "conservation of mechanical energy", "rel_tolerance": 0.01, "answers": [{"name": "speed", "value": 9.89949, "unit": "m/s"}]}
+{"id":"Q21","level":"hard","concept":"braking_dynamics_unit_conversion","rel_tolerance":0.01,"answers":[{"name":"braking_force","value":11.25,"unit":"kN"}]}
+{"id":"Q22","level":"medium","concept":"density_unit_conversion","rel_tolerance":0.01,"answers":[{"name":"density","value":3000,"unit":"kg/m^3"}]}
+{"id":"Q23","level":"medium","concept":"projectile_motion_multiple_outputs","rel_tolerance":0.01,"answers":[{"name":"time_of_flight","value":3,"unit":"s"},{"name":"horizontal_range","value":60,"unit":"m"}]}
+{"id":"Q24","level":"medium","concept":"series_circuit_power","rel_tolerance":0.01,"answers":[{"name":"current","value":2,"unit":"A"},{"name":"power_in_10_ohm_resistor","value":40,"unit":"W"}]}
+{"id":"Q25","level":"medium","concept":"simple_pendulum","rel_tolerance":0.01,"answers":[{"name":"time_period","value":2.0071,"unit":"s"}]}
+{"id":"Q26","level":"hard","concept":"calorimetry_power_time","rel_tolerance":0.01,"answers":[{"name":"heat_absorbed","value":126000,"unit":"J"},{"name":"heating_time","value":84,"unit":"s"}]}
+{"id":"Q27","level":"easy","concept":"quadratic_equation_roots","rel_tolerance":0.001,"answers":[{"name":"smaller_root","value":3,"unit":"dimensionless"},{"name":"larger_root","value":4,"unit":"dimensionless"}]}
+{"id":"Q28","level":"medium","concept":"simultaneous_linear_equations","rel_tolerance":0.001,"answers":[{"name":"x","value":3.2,"unit":"dimensionless"},{"name":"y","value":2.2,"unit":"dimensionless"}]}
+{"id":"Q29","level":"medium","concept":"compound_interest","rel_tolerance":0.001,"answers":[{"name":"final_amount","value":5832,"unit":"INR"},{"name":"total_interest","value":832,"unit":"INR"}]}
+{"id":"Q30","level":"medium","concept":"acceleration_unit_conversion","rel_tolerance":0.01,"answers":[{"name":"acceleration","value":2,"unit":"m/s^2"}]}
+{"id":"Q31","level":"medium","concept":"pressure_area_unit_conversion","rel_tolerance":0.01,"answers":[{"name":"pressure","value":500,"unit":"kPa"}]}
+{"id":"Q32","level":"hard","concept":"inclined_plane_kinetic_friction","rel_tolerance":0.01,"answers":[{"name":"acceleration","value":3.268,"unit":"m/s^2"}]}
+{"id":"Q33","level":"medium","concept":"work_force_angle_irrelevant_data","rel_tolerance":0.01,"answers":[{"name":"work_done","value":360,"unit":"J"}]}
+{"id":"Q34","level":"easy","concept":"circle_geometry_multiple_outputs","rel_tolerance":0.001,"answers":[{"name":"circumference","value":44,"unit":"cm"},{"name":"area","value":154,"unit":"cm^2"}]}
+{"id":"Q35","level":"hard","concept":"spring_energy_conservation","rel_tolerance":0.01,"answers":[{"name":"elastic_potential_energy","value":4.5,"unit":"J"},{"name":"maximum_speed","value":6.7082,"unit":"m/s"}]}
+{"id":"Q36","level":"medium","concept":"convex_lens_multiple_outputs","rel_tolerance":0.01,"answers":[{"name":"image_distance","value":30,"unit":"cm"},{"name":"magnification_magnitude","value":1,"unit":"dimensionless"}]}
+{"id":"Q37","level":"medium","concept":"ideal_gas_law","rel_tolerance":0.01,"answers":[{"name":"volume","value":24.63,"unit":"L"}]}
+{"id":"Q38","level":"medium","concept":"probability_without_replacement","rel_tolerance":0.001,"answers":[{"name":"probability_both_red","value":0.2222222,"unit":"dimensionless"}]}
+{"id":"Q39","level":"medium","concept":"parallel_circuit_multiple_outputs","rel_tolerance":0.001,"answers":[{"name":"equivalent_resistance","value":1,"unit":"ohm"},{"name":"total_current","value":12,"unit":"A"}]}
+{"id":"Q40","level":"medium","concept":"kinetic_energy_unit_conversion","rel_tolerance":0.01,"answers":[{"name":"kinetic_energy","value":12.5,"unit":"J"}]}
+{"id":"Q41","level":"medium","concept":"arithmetic_progression_multiple_outputs","rel_tolerance":0.001,"answers":[{"name":"twentieth_term","value":79,"unit":"dimensionless"},{"name":"sum_first_20","value":820,"unit":"dimensionless"}]}
+{"id":"Q42","level":"medium","concept":"horizontal_projectile_motion","rel_tolerance":0.01,"answers":[{"name":"time_to_ground","value":2,"unit":"s"},{"name":"horizontal_distance","value":30,"unit":"m"}]}
+{"id":"Q43","level":"hard","concept":"work_energy_theorem","rel_tolerance":0.01,"answers":[{"name":"final_speed","value":6.63325,"unit":"m/s"}]}
+{"id":"Q44","level":"medium","concept":"definite_integration","rel_tolerance":0.001,"answers":[{"name":"integral_value","value":9,"unit":"dimensionless"}]}
+{"id":"Q45","level":"easy","concept":"torque_unit_conversion_irrelevant_data","rel_tolerance":0.001,"answers":[{"name":"torque","value":10,"unit":"N m"}]}
