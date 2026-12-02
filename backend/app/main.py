@@ -5,12 +5,21 @@ from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from . import router
+from .config import ROOT
 from .llm import GroqClient, NotConfigured
+from .router.gate import Calibration
 from .schemas import SolveRequest, SolveResponse
 
 app = FastAPI(title="NeuroRoute")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
                    allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+
+
+# Load the calibration table if one has been built. Missing file is fine:
+# the router then falls back to the hard-coded thresholds.
+_calibration_path = ROOT / "data" / "calibration.json"
+if _calibration_path.exists():
+    router.graph.CALIBRATION = Calibration.from_json(_calibration_path)
 
 
 @lru_cache

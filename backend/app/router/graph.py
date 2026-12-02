@@ -10,9 +10,13 @@ from ..config import MODELS
 from ..llm import LLMError, NotConfigured
 from ..schemas import RouteStep, SolveRequest, SolveResponse, Totals
 from ..verifiers import verify
-from .gate import agree, decide
+from .gate import Calibration, agree, decide, should_skip
 
 ORDER = ("small", "large", "second")
+
+# Set at startup by main.py (or by tests) when a calibration file is available.
+# None means fall back to the hard-coded thresholds in gate.decide.
+CALIBRATION: Calibration | None = None
 
 
 class NoModelAvailable(Exception):
@@ -21,11 +25,27 @@ class NoModelAvailable(Exception):
         self.route = route
 
 
-async def solve(request: SolveRequest, client) -> SolveResponse:
+async def solve(request: SolveRequest, client,
+                calibration: Calibration | None = None) -> SolveResponse:
     route: list[RouteStep] = []
     candidates = []  # (solution, verdict) of answers that were not accepted
     accepted = None
+    cal = calibration if calibration is not None else CALIBRATION
+
+    # If the small model can't reach the target on any evidence class, don't
+    # pay for it only to escalate. The gate still runs on large and second as
+    # usual; the shortcut only applies before small.
+    skipped: set[str] = set()
+    if cal is not None and should_skip("small", request.reliability_target, cal):
+        skipped.add("small")
+        route.append(RouteStep(
+            node="gate", result="ok",
+            detail=f"skipping small: evidence can't reach target "
+                   f"{request.reliability_target:g}"))
+
     for key in ORDER:
+        if key in skipped:
+            continue
         try:
             result = await client.solve(key, request.question, request.answer_fields)
         except NotConfigured:
@@ -54,7 +74,7 @@ async def solve(request: SolveRequest, client) -> SolveResponse:
         match = next((s for s, _ in candidates if agree(s, result.solution)), None)
         if report.verdict == "pass" or key != "second":
             accepted = decide(report, result.solution, request.reliability_target,
-                              bool(request.answer_fields))
+                              bool(request.answer_fields), model=key, calibration=cal)
         if accepted is None and match and report.verdict != "fail":
             accepted = (result.solution, "likely")
         if accepted:
