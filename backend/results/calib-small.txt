@@ -157,28 +157,24 @@ Q53  model WRONG  checks: fail
      format [all] fail: no usable answer
 Q54  model WRONG  checks: fail
      format [all] fail: no usable answer
-Q56  model right  checks: fail
-     recompute [distance] fail: model said 70, formula gives 19.4444
+Q56  model right  checks: not_applicable
+     dimensions [distance] not_applicable: model converted units in the formula; checked as plain numbers
      formula [acceleration]: (v2 - v1)/t  with v1=24 km/h, v2=48 km/h, t=7 s
      formula [distance]: ((v1 + v2)/2)/3.6 * t  with v1=24 km/h, v2=48 km/h, t=7 s
-     corrected answer is WRONG
 Q57  model right  checks: fail
      recompute [acceleration] fail: model said 1.14583, formula gives 0.208333
      formula [acceleration]: (v - u)/t  with u=7.5 m/s, v=9.16667 m/s, t=8 s, pi=3.14159 dimensionless
      formula [distance]: u*t + 0.5*a*t**2  with u=7.5 m/s, a=1.14583 m/s^2, t=8 s, pi=3.14159 dimensionless
      corrected answer is WRONG
-Q61  model right  checks: fail
-     recompute [braking_force] fail: model said 4.5, formula gives -4.5
-     formula [braking_force]: m*a  with m=800 kg, a=-5.625 m/s^2
-     corrected answer is WRONG
-Q66  model WRONG  checks: fail
-     recompute [braking_force] fail: model said 9.75, formula gives -9.75
+Q59  model right  checks: fail
+     dimensions [acceleration] not_applicable: model converted units in the formula; checked as plain numbers
+     recompute [acceleration] fail: plain-number arithmetic does not match the stated value
+     dimensions [distance] not_applicable: model converted units in the formula; checked as plain numbers
+     recompute [distance] fail: plain-number arithmetic does not match the stated value
+     formula [acceleration]: (v1 - v0)/t  with v0=33 km/h, v1=63 km/h, t=10 s, kmh_to_ms=0.277778 m/s per km/h
+     formula [distance]: v0*t + 0.5*a*t**2  with v0=33 km/h, t=10 s, a=0.83333 m/s^2, kmh_to_ms=0.277778 m/s per km/h
+Q66  model WRONG  checks: pass
      formula [braking_force]: m*a  with m=1300 kg, a=-7.5 m/s^2
-     corrected answer is WRONG
-Q70  model right  checks: fail
-     recompute [braking_force] fail: model said 10.125, formula gives -10.125
-     formula [braking_force]: m*a  with m=800 kg, a=-12.6562 m/s^2
-     corrected answer is WRONG
 Q92  model right  checks: not_applicable
      dimensions [time_of_flight] not_applicable: unknown name: theta
      recompute [time_of_flight] not_applicable: unknown name: theta
@@ -373,6 +369,6 @@ Q180  model WRONG  checks: fail
      corrected answer is right
 
 140 saved answers from the small model
-Verdicts: {'pass': 89, 'fail': 27, 'not_applicable': 24}
-Wrong answers flagged: 14, wrong answers passed: 0, right answers flagged: 13
-Correct before repair: 126/140, after repair: 122/140
+Verdicts: {'pass': 91, 'fail': 24, 'not_applicable': 25}
+Wrong answers flagged: 13, wrong answers passed: 1, right answers flagged: 11
+Correct before repair: 126/140, after repair: 125/140
