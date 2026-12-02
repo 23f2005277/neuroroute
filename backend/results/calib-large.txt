@@ -1,0 +1,260 @@
+Q46  OK     1.25 m/s^2, 30 m  [1580 tokens, 2313 ms, cached]
+Q47  OK     1.5 m/s^2, 47.9167 m  [1933 tokens, 3206 ms, cached]
+Q48  OK     1.66667 m/s^2, 70 m  [1726 tokens, 2629 ms, cached]
+Q49  OK     0.952381 m/s^2, 75.8333 m  [1739 tokens, 2762 ms, cached]
+Q50  OK     1.14583 m/s^2, 103.333 m  [1743 tokens, 2708 ms, cached]
+Q51  OK     0.648148 m/s^2, 108.75 m  [1666 tokens, 2826 ms, cached]
+Q52  OK     0.833333 m/s^2, 141.667 m  [1766 tokens, 3249 ms, cached]
+Q53  OK     1.25 m/s^2, 53.3333 m  [1795 tokens, 3069 ms, cached]
+Q54  OK     1.5 m/s^2, 43.75 m  [2225 tokens, 3888 ms, cached]
+Q55  OK     1.66667 m/s^2, 65 m  [1779 tokens, 3403 ms, cached]
+Q56  OK     0.952381 m/s^2, 70 m  [2003 tokens, 3804 ms, cached]
+Q57  OK     1.14583 m/s^2, 96.6667 m  [1585 tokens, 2591 ms, cached]
+Q58  OK     0.648148 m/s^2, 101.25 m  [1754 tokens, 2851 ms, cached]
+Q59  OK     0.833333 m/s^2, 133.333 m  [1839 tokens, 3215 ms, cached]
+Q60  OK     1.25 m/s^2, 50 m  [1851 tokens, 3697 ms, cached]
+Q61  OK     4.5 kN  [1450 tokens, 2254 ms, cached]
+Q62  OK     5.5125 kN  [1111 tokens, 2382 ms, cached]
+Q63  OK     6.66667 kN  [1191 tokens, 2818 ms, cached]
+Q64  OK     7.95536 kN  [1195 tokens, 1631 ms, cached]
+Q65  OK     9.375 kN  [1271 tokens, 1848 ms, cached]
+Q66  OK     10.9236 kN  [1170 tokens, 1888 ms, cached]
+Q67  OK     3.15 kN  [1164 tokens, 1671 ms, cached]
+Q68  OK     4.17614 kN  [2027 tokens, 3330 ms, cached]
+Q69  OK     5.33333 kN  [1118 tokens, 1395 ms, cached]
+Q70  OK     10.125 kN  [1251 tokens, 1790 ms, cached]
+Q71  OK     11.25 kN  [1113 tokens, 1618 ms, cached]
+Q72  OK     12.6042 kN  [1392 tokens, 2525 ms, cached]
+Q73  OK     3.53571 kN  [1363 tokens, 2042 ms, cached]
+Q74  OK     4.59375 kN  [1683 tokens, 3234 ms, cached]
+Q75  OK     5.7778 kN  [1138 tokens, 1725 ms, cached]
+Q76  OK     3000 kg/m^3  [1359 tokens, 2140 ms, cached]
+Q77  OK     2142.86 kg/m^3  [1351 tokens, 2242 ms, cached]
+Q78  OK     1800 kg/m^3  [1211 tokens, 1902 ms, cached]
+Q79  OK     1615.38 kg/m^3  [1225 tokens, 1719 ms, cached]
+Q80  OK     6000 kg/m^3  [1182 tokens, 1867 ms, cached]
+Q81  OK     3857.14 kg/m^3  [1271 tokens, 2327 ms, cached]
+Q82  OK     3000 kg/m^3  [1437 tokens, 2275 ms, cached]
+Q83  OK     2538.46 kg/m^3  [1403 tokens, 2132 ms, cached]
+Q84  OK     9000 kg/m^3  [1256 tokens, 1840 ms, cached]
+Q85  OK     5571.43 kg/m^3  [1312 tokens, 2064 ms, cached]
+Q86  OK     4200 kg/m^3  [1538 tokens, 2494 ms, cached]
+Q87  OK     3461.54 kg/m^3  [1417 tokens, 2280 ms, cached]
+Q91  OK     2.4 s, 38.4 m  [1367 tokens, 2005 ms, cached]
+Q92  WRONG  invalid_output_rejected  [0 tokens, 4716 ms, cached]
+Q93  OK     2.25882 s, 47.8339 m  [2507 tokens, 4735 ms, cached]
+Q94  OK     2.65306 s, 59.7381 m  [2468 tokens, 5764 ms, cached]
+Q95  OK     3.36 s, 75.264 m  [1513 tokens, 2074 ms, cached]
+Q96  OK     2.35479 s, 65.2094 m  [2031 tokens, 3890 ms, cached]
+Q97  OK     3.01176 s, 85.038 m  [1693 tokens, 2824 ms, cached]
+Q98  WRONG  truncated  [2696 tokens, 6297 ms, cached]
+Q106  OK     3.71429 ohm, 3.23077 A  [1502 tokens, 3487 ms, cached]
+Q107  OK     5.4 ohm, 2.77778 A  [1572 tokens, 2884 ms, cached]
+Q108  OK     7.07692 ohm, 2.54348 A  [1420 tokens, 2685 ms, cached]
+Q109  OK     7.4 ohm, 2.83784 A  [1457 tokens, 2533 ms, cached]
+Q110  OK     9.23077 ohm, 2.6 A  [1397 tokens, 2104 ms, cached]
+Q111  OK     6 ohm, 4.5 A  [1623 tokens, 3361 ms, cached]
+Q112  OK     5.76923 ohm, 5.2 A  [1427 tokens, 2161 ms, cached]
+Q113  OK     6 ohm, 2 A  [1583 tokens, 2800 ms, cached]
+Q114  OK     7.66667 ohm, 1.95652 A  [1471 tokens, 2321 ms, cached]
+Q115  OK     8.22222 ohm, 2.18919 A  [1523 tokens, 2825 ms, cached]
+Q116  OK     5 ohm, 4.2 A  [1798 tokens, 2761 ms, cached]
+Q117  OK     6.73333 ohm, 3.56436 A  [1744 tokens, 2689 ms, cached]
+Q118  OK     6.66667 ohm, 4.05 A  [1468 tokens, 3353 ms, cached]
+Q119  OK     8.6 ohm, 3.48837 A  [1578 tokens, 3223 ms, cached]
+Q120  OK     8.18182 ohm, 1.46667 A  [1592 tokens, 2494 ms, cached]
+Q121  OK     1170 J, 2.34 s  [1162 tokens, 1431 ms, cached]
+Q122  OK     25200 J, 42 s  [1502 tokens, 2377 ms, cached]
+Q123  OK     9000 J, 12.8571 s  [1166 tokens, 1681 ms, cached]
+Q124  OK     6750 J, 8.4375 s  [1071 tokens, 1356 ms, cached]
+Q125  OK     8190 J, 9.1 s  [1386 tokens, 2492 ms, cached]
+Q126  OK     117600 J, 117.6 s  [1268 tokens, 1971 ms, cached]
+Q127  OK     32400 J, 29.4545 s  [1240 tokens, 2320 ms, cached]
+Q128  OK     20250 J, 16.875 s  [1240 tokens, 2317 ms, cached]
+Q129  OK     1170 J, 0.9 s  [1389 tokens, 2298 ms, cached]
+Q130  OK     25200 J, 18 s  [1280 tokens, 1732 ms, cached]
+Q131  OK     9000 J, 18 s  [1311 tokens, 2682 ms, cached]
+Q132  OK     6750 J, 11.25 s  [1382 tokens, 1872 ms, cached]
+Q133  OK     8190 J, 11.7 s  [1274 tokens, 1980 ms, cached]
+Q134  OK     117600 J, 147 s  [1198 tokens, 1756 ms, cached]
+Q135  OK     32400 J, 36 s  [1097 tokens, 2581 ms, cached]
+Q136  OK     -3 dimensionless, -1 dimensionless  [1241 tokens, 2583 ms, cached]
+Q137  OK     -2 dimensionless, 1 dimensionless  [1076 tokens, 2224 ms, cached]
+Q138  OK     -1 dimensionless, 3 dimensionless  [1014 tokens, 1489 ms, cached]
+Q139  OK     0 dimensionless, 5 dimensionless  [1212 tokens, 1998 ms, cached]
+Q140  OK     1 dimensionless, 7 dimensionless  [1033 tokens, 1263 ms, cached]
+Q141  OK     2 dimensionless, 4 dimensionless  [1049 tokens, 1426 ms, cached]
+Q142  OK     3 dimensionless, 6 dimensionless  [1110 tokens, 1723 ms, cached]
+Q143  OK     4 dimensionless, 8 dimensionless  [1089 tokens, 1421 ms, cached]
+Q144  OK     -3 dimensionless, 2 dimensionless  [1033 tokens, 1149 ms, cached]
+Q145  OK     -2 dimensionless, 4 dimensionless  [1187 tokens, 2715 ms, cached]
+Q146  OK     -1 dimensionless, 1 dimensionless  [1269 tokens, 2674 ms, cached]
+Q147  OK     0 dimensionless, 3 dimensionless  [1010 tokens, 1064 ms, cached]
+Q148  OK     1 dimensionless, 5 dimensionless  [1115 tokens, 1904 ms, cached]
+Q149  OK     2 dimensionless, 7 dimensionless  [1110 tokens, 1590 ms, cached]
+Q150  OK     3 dimensionless, 9 dimensionless  [1096 tokens, 1403 ms, cached]
+Q151  OK     1 dimensionless, 2 dimensionless  [1696 tokens, 2740 ms, cached]
+Q152  OK     2 dimensionless, 5 dimensionless  [1289 tokens, 2188 ms, cached]
+Q153  OK     3 dimensionless, 8 dimensionless  [1369 tokens, 2091 ms, cached]
+Q154  OK     4 dimensionless, 3 dimensionless  [1533 tokens, 2476 ms, cached]
+Q155  OK     5 dimensionless, 6 dimensionless  [1323 tokens, 2193 ms, cached]
+Q156  OK     6 dimensionless, 9 dimensionless  [1579 tokens, 2733 ms, cached]
+Q157  OK     7 dimensionless, 4 dimensionless  [1480 tokens, 3206 ms, cached]
+Q158  OK     8 dimensionless, 7 dimensionless  [1336 tokens, 2011 ms, cached]
+Q159  OK     9 dimensionless, 2 dimensionless  [1324 tokens, 2218 ms, cached]
+Q160  OK     1 dimensionless, 5 dimensionless  [1320 tokens, 2220 ms, cached]
+Q161  OK     2 dimensionless, 8 dimensionless  [1302 tokens, 2113 ms, cached]
+Q162  OK     3 dimensionless, 3 dimensionless  [1692 tokens, 3030 ms, cached]
+Q163  OK     4 dimensionless, 6 dimensionless  [1584 tokens, 3073 ms, cached]
+Q164  OK     5 dimensionless, 9 dimensionless  [1343 tokens, 2578 ms, cached]
+Q165  OK     6 dimensionless, 4 dimensionless  [1880 tokens, 4462 ms, cached]
+Q166  OK     0.285714 dimensionless  [1029 tokens, 1498 ms, cached]
+Q167  OK     0.222222 dimensionless  [1049 tokens, 2295 ms, cached]
+Q168  OK     0.192308 dimensionless  [1016 tokens, 1128 ms, cached]
+Q169  OK     0.175 dimensionless  [1015 tokens, 1303 ms, cached]
+Q170  OK     0.509091 dimensionless  [1062 tokens, 1549 ms, cached]
+Q171  OK     0.395604 dimensionless  [975 tokens, 1360 ms, cached]
+Q172  OK     0.330882 dimensionless  [1000 tokens, 1054 ms, cached]
+Q173  OK     0.0769231 dimensionless  [1139 tokens, 1641 ms, cached]
+Q174  OK     0.357143 dimensionless  [1068 tokens, 2219 ms, cached]
+Q175  OK     0.272727 dimensionless  [1036 tokens, 1175 ms, cached]
+Q176  OK     0.230769 dimensionless  [1032 tokens, 1456 ms, cached]
+Q177  OK     0.205882 dimensionless  [1191 tokens, 4056 ms, cached]
+Q178  OK     0.545455 dimensionless  [1010 tokens, 2772 ms, cached]
+Q179  OK     0.428571 dimensionless  [1096 tokens, 2091 ms, cached]
+Q180  OK     0.10909 dimensionless  [957 tokens, 1986 ms, cached]
+Q181  OK     20 dimensionless, 110 dimensionless  [1008 tokens, 3050 ms, cached]
+Q182  OK     33 dimensionless, 198 dimensionless  [1276 tokens, 3781 ms, cached]
+Q183  OK     48 dimensionless, 312 dimensionless  [1084 tokens, 1659 ms, cached]
+Q184  OK     65 dimensionless, 455 dimensionless  [1031 tokens, 2082 ms, cached]
+Q185  OK     84 dimensionless, 630 dimensionless  [1051 tokens, 1949 ms, cached]
+Q186  OK     105 dimensionless, 840 dimensionless  [1141 tokens, 1977 ms, cached]
+Q187  OK     38 dimensionless, 368 dimensionless  [1233 tokens, 3688 ms, cached]
+Q188  OK     57 dimensionless, 561 dimensionless  [1191 tokens, 1663 ms, cached]
+Q189  OK     78 dimensionless, 792 dimensionless  [1224 tokens, 1643 ms, cached]
+Q190  OK     92 dimensionless, 893 dimensionless  [1200 tokens, 2489 ms, cached]
+Q191  OK     117 dimensionless, 1200 dimensionless  [1283 tokens, 2266 ms, cached]
+Q192  OK     144 dimensionless, 1554 dimensionless  [1240 tokens, 1802 ms, cached]
+Q193  OK     47 dimensionless, 572 dimensionless  [1121 tokens, 1576 ms, cached]
+Q194  OK     72 dimensionless, 897 dimensionless  [1030 tokens, 2014 ms, cached]
+Q195  OK     99 dimensionless, 1272 dimensionless  [1080 tokens, 2985 ms, cached]
+
+138/140 correct, average 1361 tokens
+Quota: {'tokens_last_24h': 190541}
+Q47  model right  checks: not_applicable
+     dimensions [acceleration] not_applicable: model converted units in the formula; checked as plain numbers
+     dimensions [distance] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [acceleration]: (v_f*1000/3600 - v_i*1000/3600)/t  with v_i=21 km/h, v_f=48 km/h, t=5 s
+     formula [distance]: ((v_i+v_f)/2)*1000/3600*t  with v_i=21 km/h, v_f=48 km/h, t=5 s
+Q48  model right  checks: not_applicable
+     dimensions [acceleration] not_applicable: model converted units in the formula; checked as plain numbers
+     dimensions [distance] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [acceleration]: (v_f*c - v_i*c)/t  with v_i=24 km/h, v_f=60 km/h, t=6 s, c=0.277778 m/s per km/h
+     formula [distance]: ((v_i*c + v_f*c)/2)*t  with v_i=24 km/h, v_f=60 km/h, t=6 s, c=0.277778 m/s per km/h
+Q50  model right  checks: not_applicable
+     dimensions [acceleration] not_applicable: model converted units in the formula; checked as plain numbers
+     dimensions [distance] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [acceleration]: (vf - vi) * conv / t  with vi=30 km/h, vf=63 km/h, t=8 s, conv=0.277778 dimensionless
+     formula [distance]: (vi + vf) * conv * t / 2  with vi=30 km/h, vf=63 km/h, t=8 s, conv=0.277778 dimensionless
+Q51  model right  checks: not_applicable
+     dimensions [acceleration] not_applicable: model converted units in the formula; checked as plain numbers
+     dimensions [distance] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [acceleration]: (vf*kmh_to_ms - vi*kmh_to_ms)/t  with vi=33 km/h, vf=54 km/h, kmh_to_ms=0.277778 dimensionless, t=9 s
+     formula [distance]: (vi*kmh_to_ms + vf*kmh_to_ms)/2 * t  with vi=33 km/h, vf=54 km/h, kmh_to_ms=0.277778 dimensionless, t=9 s
+Q52  model right  checks: not_applicable
+     dimensions [acceleration] not_applicable: model converted units in the formula; checked as plain numbers
+     dimensions [distance] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [acceleration]: (v_f - v_i) * c / t  with v_i=36 km/h, v_f=66 km/h, t=10 s, c=0.277778 m/(s*km/h)
+     formula [distance]: (v_i + v_f) * c * t / 2  with v_i=36 km/h, v_f=66 km/h, t=10 s, c=0.277778 m/(s*km/h)
+Q53  model right  checks: not_applicable
+     dimensions [acceleration] not_applicable: model converted units in the formula; checked as plain numbers
+     dimensions [distance] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [acceleration]: (v_f_kmh - v_i_kmh) * c / t_s  with v_i_kmh=39 km/h, v_f_kmh=57 km/h, t_s=4 s, c=0.277778 m/s per km/h
+     formula [distance]: v_i_kmh * c * t_s + 0.5 * a * t_s**2  with v_i_kmh=39 km/h, t_s=4 s, a=1.25 m/s^2, c=0.277778 m/s per km/h
+Q54  model right  checks: not_applicable
+     dimensions [acceleration] not_applicable: model converted units in the formula; checked as plain numbers
+     dimensions [distance] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [acceleration]: (vf_kmh*conv - vi_kmh*conv)/t  with vi_kmh=18 km/h, vf_kmh=45 km/h, t=5 s, conv=0.277778 m/(km/h)
+     formula [distance]: vi_kmh*conv*t + 0.5*(vf_kmh*conv - vi_kmh*conv)*t  with vi_kmh=18 km/h, vf_kmh=45 km/h, t=5 s, conv=0.277778 m/(km/h)
+Q55  model right  checks: not_applicable
+     dimensions [acceleration] not_applicable: model converted units in the formula; checked as plain numbers
+     dimensions [distance] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [acceleration]: (v_f*conv - v_i*conv) / t  with v_i=21 km/h, v_f=57 km/h, conv=0.277778 dimensionless, t=6 s
+     formula [distance]: v_i*conv*t + 0.5*a*t**2  with v_i=21 km/h, conv=0.277778 dimensionless, t=6 s, a=1.66667 m/s^2
+Q56  model right  checks: not_applicable
+     dimensions [acceleration] not_applicable: model converted units in the formula; checked as plain numbers
+     dimensions [distance] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [acceleration]: (v_f - v_i)*conv/t  with v_i=24 km/h, v_f=48 km/h, t=7 s, conv=0.277778 dimensionless
+     formula [distance]: ((v_i + v_f)*conv/2)*t  with v_i=24 km/h, v_f=48 km/h, t=7 s, conv=0.277778 dimensionless
+Q57  model right  checks: not_applicable
+     dimensions [acceleration] not_applicable: model converted units in the formula; checked as plain numbers
+     dimensions [distance] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [acceleration]: (v_f_kmh*conv - v_i_kmh*conv)/t  with v_i_kmh=27 km/h, v_f_kmh=60 km/h, t=8 s, conv=0.277778 m/(km/h)
+     formula [distance]: ((v_i_kmh*conv + v_f_kmh*conv)/2)*t  with v_i_kmh=27 km/h, v_f_kmh=60 km/h, t=8 s, conv=0.277778 m/(km/h)
+Q58  model right  checks: not_applicable
+     dimensions [acceleration] not_applicable: model converted units in the formula; checked as plain numbers
+     dimensions [distance] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [acceleration]: (v_f * kmh_to_ms - v_i * kmh_to_ms) / t  with v_i=30 km/h, v_f=51 km/h, t=9 s, kmh_to_ms=0.277778 m/s per km/h
+     formula [distance]: ((v_i * kmh_to_ms + v_f * kmh_to_ms) / 2) * t  with v_i=30 km/h, v_f=51 km/h, t=9 s, kmh_to_ms=0.277778 m/s per km/h
+Q60  model right  checks: not_applicable
+     dimensions [acceleration] not_applicable: model converted units in the formula; checked as plain numbers
+     dimensions [distance] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [acceleration]: (v_f_kmh - v_i_kmh) * conv / t  with v_i_kmh=36 km/h, v_f_kmh=54 km/h, conv=0.277778 m/s per km/h, t=4 s
+     formula [distance]: v_i_kmh*conv*t + 0.5*(v_f_kmh - v_i_kmh)*conv*t  with v_i_kmh=36 km/h, v_f_kmh=54 km/h, conv=0.277778 m/s per km/h, t=4 s
+Q73  model right  checks: not_applicable
+     dimensions [braking_force] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [braking_force]: (m*abs((0 - u**2)/(2*s)))/1000  with m=1100 kg, u=15 m/s, s=35 m
+Q74  model right  checks: not_applicable
+     dimensions [braking_force] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [braking_force]: m * ((v * (1000/3600))**2/(2*s))  with m=1200 kg, v=63 km/h, s=40 m
+Q76  model right  checks: not_applicable
+     dimensions [density] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [density]: m * kg_per_g / (V * m3_per_cm3)  with m=300 g, V=100 cm^3, kg_per_g=0.001 kg/g, m3_per_cm3=1e-06 m^3/cm^3
+Q77  model right  checks: not_applicable
+     dimensions [density] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [density]: (m * kg_per_g) / (V * m3_per_cm3)  with m=375 g, V=175 cm^3, kg_per_g=0.001 kg/g, m3_per_cm3=1e-06 m^3/cm^3
+Q78  model right  checks: not_applicable
+     dimensions [density] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [density]: m*1e-3/(V*1e-6)  with m=450 g, V=250 cm^3
+Q79  model right  checks: not_applicable
+     dimensions [density] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [density]: (m*kg_per_g)/(V*m3_per_cm3)  with m=525 g, V=325 cm^3, kg_per_g=0.001 kg/g, m3_per_cm3=1e-06 m^3/cm^3
+Q80  model right  checks: not_applicable
+     dimensions [density] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [density]: m * kg_per_g / (V * m3_per_cm3)  with m=600 g, V=100 cm^3, kg_per_g=0.001 kg/g, m3_per_cm3=1e-06 m^3/cm^3
+Q81  model right  checks: not_applicable
+     dimensions [density] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [density]: (m * kg_per_g) / (V * m3_per_cm3)  with m=675 g, V=175 cm^3, kg_per_g=0.001 kg/g, m3_per_cm3=1e-06 m^3/cm^3
+Q82  model right  checks: not_applicable
+     dimensions [density] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [density]: (m*kg_per_g)/(V*m3_per_cm3)  with m=750 g, V=250 cm^3, kg_per_g=0.001 kg/g, m3_per_cm3=1e-06 m^3/cm^3
+Q83  model right  checks: not_applicable
+     dimensions [density] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [density]: m*kg_per_g/(v*m3_per_cm3)  with m=825 g, v=325 cm^3, kg_per_g=0.001 kg/g, m3_per_cm3=1e-06 m^3/cm^3
+Q84  model right  checks: not_applicable
+     dimensions [density] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [density]: m * g2kg / (V * cm3_to_m3)  with m=900 g, V=100 cm^3, g2kg=0.001 kg/g, cm3_to_m3=1e-06 m^3/cm^3
+Q85  model right  checks: not_applicable
+     dimensions [density] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [density]: (m * kg_per_g) / (V * m3_per_cm3)  with m=975 g, V=175 cm^3, kg_per_g=0.001 kg/g, m3_per_cm3=1e-06 m^3/cm^3
+Q86  model right  checks: not_applicable
+     dimensions [density] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [density]: m*conv_m/(V*conv_V)  with m=1050 g, V=250 cm^3, conv_m=0.001 kg/g, conv_V=1e-06 m^3/cm^3
+Q87  model right  checks: not_applicable
+     dimensions [density] not_applicable: model converted units in the formula; checked as plain numbers
+     formula [density]: (m * kg_per_g) / (v * m3_per_cm3)  with m=1125 g, v=325 cm^3, kg_per_g=0.001 kg/g, m3_per_cm3=1e-06 m^3/cm^3
+Q92  model WRONG  checks: fail
+     format [all] fail: no usable answer
+Q98  model WRONG  checks: fail
+     format [all] fail: no usable answer
+Q160  model right  checks: fail
+     recompute [x] fail: model said 1, formula gives 5.66667
+     recompute [y] fail: model said 5, formula gives 1.5
+     formula [x]: (c*d - b*f) / (a*d - b*e)  with a=3 dimensionless, b=4 dimensionless, c=23 dimensionless, d=4 dimensionless, e=-3 dimensionless, f=-11 dimensionless
+     formula [y]: (a*f - c*e) / (a*d - b*e)  with a=3 dimensionless, b=4 dimensionless, c=23 dimensionless, d=4 dimensionless, e=-3 dimensionless, f=-11 dimensionless
+     corrected answer is WRONG
+
+140 saved answers from the large model
+Verdicts: {'pass': 111, 'fail': 3, 'not_applicable': 26}
+Wrong answers flagged: 2, wrong answers passed: 0, right answers flagged: 1
+Correct before repair: 138/140, after repair: 137/140

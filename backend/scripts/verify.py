@@ -16,7 +16,7 @@ from scripts.smoke import load, questions
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", choices=MODELS, default="small")
-    parser.add_argument("--split", choices=("dev", "test", "all"), default="all")
+    parser.add_argument("--split", choices=("dev", "test", "calibration", "all"), default="all")
     args = parser.parse_args()
 
     client = GroqClient()

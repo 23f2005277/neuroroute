@@ -153,3 +153,63 @@ def test_repeated_variable_names_fail_and_are_not_repaired():
 
 def test_blank_unit_means_dimensionless():
     assert evaluate("2*r", {"r": quantity(7, "")}).magnitude == 14
+
+
+# --- Regression cases rebuilt from real calibration-run logs (2026-12-02) ---
+
+def _one(name, expr, value, unit, variables):
+    return ModelSolution(answers=[{
+        "name": name, "expression": expr, "value": value, "unit": unit,
+        "variables": [{"name": n, "value": v, "unit": u} for n, v, u in variables]}])
+
+
+def test_magnitude_detection_allows_adjectives():
+    # "magnitude of the average braking force" must still be treated as a magnitude,
+    # so a negative m*a is not flagged (small model, Q61).
+    q = ("A 800 kg vehicle travelling at 54 km/h comes to rest uniformly over 20 m. "
+         "Calculate the magnitude of the average braking force in kN.")
+    report = verify(q, _one("braking_force", "m*a", 4.5, "kN",
+                            [("m", 800, "kg"), ("a", -5.625, "m/s^2")]),
+                    [AnswerField(name="braking_force", unit="kN")])
+    assert report.verdict == "pass" and report.corrected is None
+
+
+def test_double_unit_conversion_is_not_a_false_fail():
+    # Model multiplies km/h by a conversion factor itself; pint must not convert again
+    # (large model, Q48). Checked as plain numbers -> not_applicable, never repaired.
+    report = verify("acceleration in m/s^2",
+                    _one("acceleration", "(v_f*c - v_i*c)/t", 1.66667, "m/s^2",
+                         [("v_i", 24, "km/h"), ("v_f", 60, "km/h"), ("t", 6, "s"),
+                          ("c", 0.277778, "m/s per km/h")]),
+                    [AnswerField(name="acceleration", unit="m/s^2")])
+    assert report.verdict == "not_applicable" and report.corrected is None
+
+
+def test_manual_density_conversion_not_a_false_fail():
+    # g->kg (1e-3) and cm^3->m^3 (1e-6) done in the formula (large model, Q78).
+    report = verify("density in kg/m^3",
+                    _one("density", "m*1e-3/(V*1e-6)", 1800, "kg/m^3",
+                         [("m", 450, "g"), ("V", 250, "cm^3")]),
+                    [AnswerField(name="density", unit="kg/m^3")])
+    assert report.verdict == "not_applicable" and report.corrected is None
+
+
+def test_manual_kN_division_matches_in_display_unit():
+    # Model divides by 1000 for kN and asks magnitude (large model, Q73).
+    report = verify("magnitude of the average braking force in kN",
+                    _one("braking_force", "(m*abs((0 - u**2)/(2*s)))/1000", 3.53571, "kN",
+                         [("m", 1100, "kg"), ("u", 15, "m/s"), ("s", 35, "m")]),
+                    [AnswerField(name="braking_force", unit="kN")])
+    assert report.verdict == "not_applicable" and report.corrected is None
+
+
+def test_manual_conversion_wrong_is_still_caught():
+    # A genuine arithmetic error (not a conversion artefact) must still fail and repair
+    # to the value implied by the model's own formula (small model, Q166).
+    report = verify("A bag contains 4 red balls and 3 balls of other colours.",
+                    _one("probability_both_red", "(R/N)*((R-1)/(N-1))", 0.22857,
+                         "dimensionless", [("R", 4, "count"), ("N", 7, "count")]),
+                    [AnswerField(name="probability_both_red", unit="dimensionless")])
+    assert report.verdict == "fail"
+    assert report.corrected is not None
+    assert abs(report.corrected.answers[0].value - 0.285714) < 1e-4

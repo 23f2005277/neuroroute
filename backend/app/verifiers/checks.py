@@ -86,7 +86,53 @@ def verify(question: str, solution: ModelSolution | None,
 
 def _asks_magnitude(question: str, name: str) -> bool:
     words = re.escape(name.lower().replace("_", " "))
-    return re.search(rf"magnitude of (the )?{words}", question.lower()) is not None
+    # Allow adjectives (average, net, total, ...) between "magnitude of" and the name.
+    return re.search(rf"magnitude of (?:the )?(?:\w+\s+){{0,3}}{words}",
+                     question.lower()) is not None
+
+
+# Signs the model did its own unit conversion inside the formula (e.g. multiplying
+# km/h by 0.2778, or dividing by 1000 for kN). pint would then convert a second time
+# and wrongly flag a correct answer, so these are checked as plain numbers instead.
+# Pattern-based: it handles the common conversions, not every possible one.
+_CONV_LITERAL = re.compile(
+    r"1000\s*/\s*3600|3600\s*/\s*1000|/\s*3\.6(?!\d)|\*\s*3\.6(?!\d)"
+    r"|/\s*1000(?!\d)|1e-3|1e-6|0\.2777?7?8?")
+_CONV_VALUES = (0.2777778, 1e-3, 1e-6)
+
+
+def _manual_conversion(answer: ModelAnswer) -> bool:
+    if _CONV_LITERAL.search(answer.expression):
+        return True
+    for v in answer.variables:
+        if "per" in v.unit.lower():
+            return True
+        if any(math.isclose(v.value, c, rel_tol=1e-3) for c in _CONV_VALUES):
+            return True
+    return False
+
+
+def _plain_number_match(answer: ModelAnswer, earlier: dict, magnitude: bool) -> bool:
+    """Evaluate the formula with every variable as a bare number and compare to the
+    stated value (either as given or in SI base units, since the model may have
+    converted to the display unit itself)."""
+    try:
+        mags = {k: (q.to_base_units().magnitude if hasattr(q, "to_base_units") else q)
+                for k, q in earlier.items()}
+        mags.update({v.name: v.value for v in answer.variables})
+        value = evaluate(answer.expression,
+                         {k: quantity(m, "dimensionless") for k, m in mags.items()})
+        value = value.to("dimensionless").magnitude
+    except Exception:
+        return False
+    if magnitude:
+        value = abs(value)
+    try:
+        base = quantity(answer.value, answer.unit).to_base_units().magnitude
+    except Exception:
+        base = answer.value
+    return (math.isclose(value, answer.value, rel_tol=TOLERANCE, abs_tol=1e-9)
+            or math.isclose(value, base, rel_tol=TOLERANCE, abs_tol=1e-9))
 
 
 def _check_formula(answer: ModelAnswer, expected: str | None, earlier: dict,
@@ -98,6 +144,21 @@ def _check_formula(answer: ModelAnswer, expected: str | None, earlier: dict,
     # If the formula converts degrees itself (x*pi/180), pass angles in as plain
     # numbers so they are not converted twice. Such formulas are never repaired.
     manual_angles = re.search(r"\b180(\.0*)?\b", answer.expression) is not None
+    # Model handled units itself: check the arithmetic as plain numbers, report the
+    # dimension check as not_applicable, and never repair (we can't trust the units).
+    if _manual_conversion(answer) and not manual_angles:
+        dimension = result("dimensions", skipped,
+                           "model converted units in the formula; checked as plain numbers")
+        if _plain_number_match(answer, earlier, magnitude):
+            recompute = result("recompute", "pass")
+        else:
+            recompute = result("recompute", "fail",
+                               "plain-number arithmetic does not match the stated value")
+        try:
+            stored = quantity(answer.value, answer.unit)
+        except Exception:
+            stored = None
+        return dimension, recompute, answer, stored
     try:
         # Later formulas may refer to earlier answers by name.
         variables = {**earlier, **{

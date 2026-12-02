@@ -1,0 +1,378 @@
+Q46  OK     1.25 m/s^2, 30 m  [819 tokens, 602 ms, cached]
+Q47  OK     1.5 m/s^2, 47.9165 m  [908 tokens, 820 ms, cached]
+Q48  OK     1.66667 m/s^2, 70 m  [857 tokens, 784 ms, cached]
+Q49  OK     0.95238 m/s^2, 75.833 m  [903 tokens, 824 ms, cached]
+Q50  OK     1.14583 m/s^2, 103.333 m  [1012 tokens, 960 ms, cached]
+Q51  WRONG  invalid_output_rejected  [0 tokens, 955 ms, cached]
+Q52  OK     0.83333 m/s^2, 141.667 m  [892 tokens, 835 ms, cached]
+Q53  WRONG  invalid_output_rejected  [0 tokens, 840 ms, cached]
+Q54  WRONG  invalid_output_rejected  [0 tokens, 853 ms, cached]
+Q55  OK     1.66667 m/s^2, 65 m  [888 tokens, 743 ms, cached]
+Q56  OK     0.95238 m/s^2, 70 m  [865 tokens, 783 ms, cached]
+Q57  OK     1.14583 m/s^2, 96.667 m  [962 tokens, 816 ms, cached]
+Q58  OK     0.64815 m/s^2, 101.25 m  [981 tokens, 808 ms, cached]
+Q59  OK     0.83333 m/s^2, 133.33 m  [980 tokens, 896 ms, cached]
+Q60  OK     1.25 m/s^2, 50 m  [786 tokens, 639 ms, cached]
+Q61  OK     4.5 kN  [706 tokens, 1032 ms, cached]
+Q62  OK     5.5125 kN  [716 tokens, 386 ms, cached]
+Q63  OK     6.66667 kN  [712 tokens, 548 ms, cached]
+Q64  OK     7.9475 kN  [719 tokens, 436 ms, cached]
+Q65  OK     9.375 kN  [710 tokens, 564 ms, cached]
+Q66  WRONG  9.75 kN  [731 tokens, 656 ms, cached]
+Q67  OK     3.15 kN  [702 tokens, 546 ms, cached]
+Q68  OK     4.1775 kN  [746 tokens, 636 ms, cached]
+Q69  OK     5.33333 kN  [705 tokens, 593 ms, cached]
+Q70  OK     10.125 kN  [736 tokens, 453 ms, cached]
+Q71  OK     11.25 kN  [704 tokens, 635 ms, cached]
+Q72  OK     12.6042 kN  [734 tokens, 595 ms, cached]
+Q73  OK     3.53571 kN  [736 tokens, 711 ms, cached]
+Q74  OK     4.59012 kN  [725 tokens, 444 ms, cached]
+Q75  OK     5.77778 kN  [708 tokens, 750 ms, cached]
+Q76  OK     3000 kg/m^3  [720 tokens, 575 ms, cached]
+Q77  OK     2142.86 kg/m^3  [810 tokens, 715 ms, cached]
+Q78  OK     1800 kg/m^3  [728 tokens, 657 ms, cached]
+Q79  OK     1615.4 kg/m^3  [775 tokens, 810 ms, cached]
+Q80  OK     6000 kg/m^3  [706 tokens, 534 ms, cached]
+Q81  OK     3857.14 kg/m^3  [770 tokens, 840 ms, cached]
+Q82  OK     3000 kg/m^3  [727 tokens, 1096 ms, cached]
+Q83  OK     2538.5 kg/m^3  [744 tokens, 648 ms, cached]
+Q84  OK     9000 kg/m^3  [681 tokens, 477 ms, cached]
+Q85  OK     5571.43 kg/m^3  [749 tokens, 813 ms, cached]
+Q86  OK     4200 kg/m^3  [1228 tokens, 1912 ms, cached]
+Q87  OK     3461.5 kg/m^3  [742 tokens, 505 ms, cached]
+Q91  OK     2.4 s, 38.4 m  [915 tokens, 915 ms, cached]
+Q92  OK     1.7255 s, 35.07 m  [1467 tokens, 1221 ms, cached]
+Q93  OK     2.25882 s, 47.8 m  [1613 tokens, 1564 ms, cached]
+Q94  OK     2.6531 s, 59.735 m  [1078 tokens, 1397 ms, cached]
+Q95  OK     3.36 s, 75.3984 m  [1106 tokens, 1023 ms, cached]
+Q96  OK     2.3531 s, 65.306 m  [1170 tokens, 1095 ms, cached]
+Q97  OK     3.0118 s, 85.038 m  [1118 tokens, 1180 ms, cached]
+Q98  OK     3.4694 s, 102.14 m  [1057 tokens, 710 ms, cached]
+Q106  OK     3.7143 ohm, 3.2308 A  [865 tokens, 973 ms, cached]
+Q107  OK     5.4 ohm, 2.77778 A  [851 tokens, 1146 ms, cached]
+Q108  WRONG  invalid_output_rejected  [0 tokens, 840 ms, cached]
+Q109  WRONG  invalid_output_rejected  [0 tokens, 829 ms, cached]
+Q110  OK     9.23077 ohm, 2.59999 A  [822 tokens, 764 ms, cached]
+Q111  WRONG  invalid_output_rejected  [0 tokens, 1176 ms, cached]
+Q112  OK     5.76923 ohm, 5.19615 A  [852 tokens, 798 ms, cached]
+Q113  WRONG  invalid_output_rejected  [0 tokens, 593 ms, cached]
+Q114  OK     7.66667 ohm, 1.95652 A  [850 tokens, 1082 ms, cached]
+Q115  WRONG  invalid_output_rejected  [0 tokens, 817 ms, cached]
+Q116  WRONG  invalid_output_rejected  [0 tokens, 697 ms, cached]
+Q117  OK     6.73333 ohm, 3.56602 A  [828 tokens, 806 ms, cached]
+Q118  OK     6.66667 ohm, 4.05 A  [935 tokens, 864 ms, cached]
+Q119  OK     8.6 ohm, 3.4884 A  [852 tokens, 553 ms, cached]
+Q120  WRONG  invalid_output_rejected  [0 tokens, 862 ms, cached]
+Q121  OK     1170 J, 2.34 s  [764 tokens, 882 ms, cached]
+Q122  OK     25200 J, 42 s  [763 tokens, 1066 ms, cached]
+Q123  OK     9000 J, 12.8571 s  [774 tokens, 605 ms, cached]
+Q124  OK     6750 J, 8.4375 s  [833 tokens, 978 ms, cached]
+Q125  OK     8190 J, 9.1 s  [845 tokens, 893 ms, cached]
+Q126  OK     117600 J, 117.6 s  [791 tokens, 984 ms, cached]
+Q127  OK     32400 J, 29.4545 s  [780 tokens, 950 ms, cached]
+Q128  OK     20250 J, 16.875 s  [767 tokens, 606 ms, cached]
+Q129  OK     1170 J, 0.9 s  [796 tokens, 628 ms, cached]
+Q130  OK     25200 J, 18 s  [766 tokens, 373 ms, cached]
+Q131  OK     9000 J, 18 s  [760 tokens, 405 ms, cached]
+Q132  OK     6750 J, 11.25 s  [764 tokens, 735 ms, cached]
+Q133  OK     8190 J, 11.7 s  [853 tokens, 759 ms, cached]
+Q134  OK     117600 J, 147 s  [770 tokens, 775 ms, cached]
+Q135  OK     32400 J, 36 s  [770 tokens, 737 ms, cached]
+Q136  OK     -3 dimensionless, -1 dimensionless  [960 tokens, 1093 ms, cached]
+Q137  OK     -2 dimensionless, 1 dimensionless  [813 tokens, 733 ms, cached]
+Q138  OK     -1 dimensionless, 3 dimensionless  [838 tokens, 657 ms, cached]
+Q139  OK     0 dimensionless, 5 dimensionless  [648 tokens, 399 ms, cached]
+Q140  OK     1 dimensionless, 7 dimensionless  [846 tokens, 1004 ms, cached]
+Q141  OK     2 dimensionless, 4 dimensionless  [869 tokens, 527 ms, cached]
+Q142  OK     3 dimensionless, 6 dimensionless  [886 tokens, 1177 ms, cached]
+Q143  OK     4 dimensionless, 8 dimensionless  [851 tokens, 731 ms, cached]
+Q144  OK     -3 dimensionless, 2 dimensionless  [753 tokens, 683 ms, cached]
+Q145  OK     -2 dimensionless, 4 dimensionless  [878 tokens, 1055 ms, cached]
+Q146  OK     -1 dimensionless, 1 dimensionless  [654 tokens, 504 ms, cached]
+Q147  OK     0 dimensionless, 3 dimensionless  [725 tokens, 534 ms, cached]
+Q148  OK     1 dimensionless, 5 dimensionless  [863 tokens, 838 ms, cached]
+Q149  OK     2 dimensionless, 7 dimensionless  [895 tokens, 587 ms, cached]
+Q150  OK     3 dimensionless, 9 dimensionless  [736 tokens, 374 ms, cached]
+Q151  OK     1 dimensionless, 2 dimensionless  [795 tokens, 652 ms, cached]
+Q152  OK     2 dimensionless, 5 dimensionless  [755 tokens, 599 ms, cached]
+Q153  OK     3 dimensionless, 8 dimensionless  [873 tokens, 855 ms, cached]
+Q154  OK     4 dimensionless, 3 dimensionless  [802 tokens, 774 ms, cached]
+Q155  OK     5 dimensionless, 6 dimensionless  [817 tokens, 789 ms, cached]
+Q156  OK     6 dimensionless, 9 dimensionless  [749 tokens, 1234 ms, cached]
+Q157  OK     7 dimensionless, 4 dimensionless  [778 tokens, 418 ms, cached]
+Q158  OK     8 dimensionless, 7 dimensionless  [791 tokens, 671 ms, cached]
+Q159  OK     9 dimensionless, 2 dimensionless  [738 tokens, 559 ms, cached]
+Q160  OK     1 dimensionless, 5 dimensionless  [855 tokens, 977 ms, cached]
+Q161  OK     2 dimensionless, 8 dimensionless  [771 tokens, 687 ms, cached]
+Q162  OK     3 dimensionless, 3 dimensionless  [865 tokens, 738 ms, cached]
+Q163  OK     4 dimensionless, 6 dimensionless  [765 tokens, 741 ms, cached]
+Q164  OK     5 dimensionless, 9 dimensionless  [921 tokens, 913 ms, cached]
+Q165  OK     6 dimensionless, 4 dimensionless  [743 tokens, 744 ms, cached]
+Q166  WRONG  0.22857 dimensionless  [686 tokens, 1157 ms, cached]
+Q167  WRONG  0.0909091 dimensionless  [687 tokens, 380 ms, cached]
+Q168  OK     0.19231 dimensionless  [714 tokens, 593 ms, cached]
+Q169  OK     0.175 dimensionless  [740 tokens, 781 ms, cached]
+Q170  OK     0.50909 dimensionless  [736 tokens, 657 ms, cached]
+Q171  OK     0.395604 dimensionless  [792 tokens, 769 ms, cached]
+Q172  OK     0.330882 dimensionless  [806 tokens, 1002 ms, cached]
+Q173  OK     0.0769231 dimensionless  [720 tokens, 653 ms, cached]
+Q174  OK     0.35714 dimensionless  [684 tokens, 730 ms, cached]
+Q175  OK     0.27273 dimensionless  [713 tokens, 388 ms, cached]
+Q176  OK     0.23077 dimensionless  [738 tokens, 550 ms, cached]
+Q177  OK     0.20588 dimensionless  [708 tokens, 317 ms, cached]
+Q178  OK     0.54545 dimensionless  [781 tokens, 767 ms, cached]
+Q179  OK     0.42857 dimensionless  [752 tokens, 655 ms, cached]
+Q180  WRONG  0.0909091 dimensionless  [692 tokens, 553 ms, cached]
+Q181  OK     20 dimensionless, 110 dimensionless  [814 tokens, 762 ms, cached]
+Q182  OK     33 dimensionless, 198 dimensionless  [794 tokens, 476 ms, cached]
+Q183  OK     48 dimensionless, 312 dimensionless  [826 tokens, 848 ms, cached]
+Q184  OK     65 dimensionless, 455 dimensionless  [815 tokens, 680 ms, cached]
+Q185  OK     84 dimensionless, 630 dimensionless  [785 tokens, 472 ms, cached]
+Q186  OK     105 dimensionless, 840 dimensionless  [791 tokens, 386 ms, cached]
+Q187  OK     38 dimensionless, 368 dimensionless  [844 tokens, 615 ms, cached]
+Q188  OK     57 dimensionless, 561 dimensionless  [798 tokens, 645 ms, cached]
+Q189  OK     78 dimensionless, 792 dimensionless  [809 tokens, 825 ms, cached]
+Q190  OK     92 dimensionless, 893 dimensionless  [798 tokens, 457 ms, cached]
+Q191  OK     117 dimensionless, 1200 dimensionless  [840 tokens, 987 ms, cached]
+Q192  OK     144 dimensionless, 1554 dimensionless  [799 tokens, 642 ms, cached]
+Q193  OK     47 dimensionless, 572 dimensionless  [809 tokens, 1093 ms, cached]
+Q194  OK     72 dimensionless, 897 dimensionless  [801 tokens, 496 ms, cached]
+Q195  OK     99 dimensionless, 1272 dimensionless  [841 tokens, 688 ms, cached]
+
+126/140 correct, average 761 tokens
+Quota: {'tokens_last_24h': 106544}
+Q48  model right  checks: fail
+     recompute [acceleration] fail: model said 1.66667, formula gives 0.555556
+     formula [acceleration]: (v - u)/t  with u=6.66667 m/s, v=10 m/s, t=6 s
+     formula [distance]: u*t + 0.5*a*t**2  with u=6.66667 m/s, a=1.66667 m/s^2, t=6 s
+     corrected answer is WRONG
+Q49  model right  checks: fail
+     recompute [acceleration] fail: model said 0.95238, formula gives 0.833333
+     formula [acceleration]: (v_f - v_i)/t  with v_i=7.5 m/s, v_f=13.3333 m/s, t=7 s
+     formula [distance]: v_i*t + 0.5*a*t**2  with v_i=7.5 m/s, a=0.95238 m/s^2, t=7 s
+     corrected answer is WRONG
+Q51  model WRONG  checks: fail
+     format [all] fail: no usable answer
+Q53  model WRONG  checks: fail
+     format [all] fail: no usable answer
+Q54  model WRONG  checks: fail
+     format [all] fail: no usable answer
+Q56  model right  checks: fail
+     recompute [distance] fail: model said 70, formula gives 19.4444
+     formula [acceleration]: (v2 - v1)/t  with v1=24 km/h, v2=48 km/h, t=7 s
+     formula [distance]: ((v1 + v2)/2)/3.6 * t  with v1=24 km/h, v2=48 km/h, t=7 s
+     corrected answer is WRONG
+Q57  model right  checks: fail
+     recompute [acceleration] fail: model said 1.14583, formula gives 0.208333
+     formula [acceleration]: (v - u)/t  with u=7.5 m/s, v=9.16667 m/s, t=8 s, pi=3.14159 dimensionless
+     formula [distance]: u*t + 0.5*a*t**2  with u=7.5 m/s, a=1.14583 m/s^2, t=8 s, pi=3.14159 dimensionless
+     corrected answer is WRONG
+Q61  model right  checks: fail
+     recompute [braking_force] fail: model said 4.5, formula gives -4.5
+     formula [braking_force]: m*a  with m=800 kg, a=-5.625 m/s^2
+     corrected answer is WRONG
+Q66  model WRONG  checks: fail
+     recompute [braking_force] fail: model said 9.75, formula gives -9.75
+     formula [braking_force]: m*a  with m=1300 kg, a=-7.5 m/s^2
+     corrected answer is WRONG
+Q70  model right  checks: fail
+     recompute [braking_force] fail: model said 10.125, formula gives -10.125
+     formula [braking_force]: m*a  with m=800 kg, a=-12.6562 m/s^2
+     corrected answer is WRONG
+Q92  model right  checks: not_applicable
+     dimensions [time_of_flight] not_applicable: unknown name: theta
+     recompute [time_of_flight] not_applicable: unknown name: theta
+     dimensions [horizontal_range] not_applicable: unknown name: theta
+     recompute [horizontal_range] not_applicable: unknown name: theta
+     formula [time_of_flight]: 2*v*sin(theta)/g  with v=22 m/s, sin(theta)=0.384615 dimensionless, g=9.8 m/s^2
+     formula [horizontal_range]: v**2*sin(2*theta)/g  with v=22 m/s, sin(theta)=0.384615 dimensionless, cos(theta)=0.923077 dimensionless, g=9.8 m/s^2
+Q93  model right  checks: not_applicable
+     dimensions [horizontal_range] not_applicable: unknown name: theta
+     recompute [horizontal_range] not_applicable: unknown name: theta
+     formula [time_of_flight]: 2*v*sin_theta/g  with v=24 m/s, sin_theta=0.470588 dimensionless, g=10 m/s^2
+     formula [horizontal_range]: v**2*sin(2*theta)/g  with v=24 m/s, sin_theta=0.470588 dimensionless, cos_theta=0.882353 dimensionless, g=10 m/s^2
+Q94  model right  checks: not_applicable
+     dimensions [time_of_flight] not_applicable: unknown name: theta
+     recompute [time_of_flight] not_applicable: unknown name: theta
+     dimensions [horizontal_range] not_applicable: unknown name: theta
+     recompute [horizontal_range] not_applicable: unknown name: theta
+     formula [time_of_flight]: 2*v*sin(theta)/g  with v=26 m/s, sin(theta)=0.5 dimensionless, g=9.8 m/s^2
+     formula [horizontal_range]: v**2*sin(2*theta)/g  with v=26 m/s, sin(2*theta)=0.866025 dimensionless, g=9.8 m/s^2
+Q96  model right  checks: fail
+     recompute [time_of_flight] fail: model said 2.3531, formula gives 0.0410985
+     recompute [horizontal_range] fail: model said 65.306, formula gives 1.23293
+     formula [time_of_flight]: 2*v*sin(theta)/g  with v=30 m/s, theta=0.384615 degree, g=9.8 m/s^2
+     formula [horizontal_range]: v**2*sin(2*theta)/g  with v=30 m/s, theta=0.384615 degree, g=9.8 m/s^2
+     corrected answer is WRONG
+Q106  model right  checks: not_applicable
+     dimensions [equivalent_resistance] not_applicable: formula has no variables
+     dimensions [total_current] not_applicable: formula has no variables
+     formula [equivalent_resistance]: 2 + 1/(1/3 + 1/4)  with 2=2 ohm, 3=3 ohm, 4=4 ohm
+     formula [total_current]: 12/(2 + 1/(1/3 + 1/4))  with 12=12 V, 2=2 ohm, 3=3 ohm, 4=4 ohm
+Q107  model right  checks: not_applicable
+     dimensions [equivalent_resistance] not_applicable: formula has no variables
+     dimensions [total_current] not_applicable: formula has no variables
+     formula [equivalent_resistance]: 3 + 1/(1/4 + 1/6)  with 3=3 ohm, 4=4 ohm, 6=6 ohm
+     formula [total_current]: 15/(3 + 1/(1/4 + 1/6))  with 15=15 V, 3=3 ohm, 4=4 ohm, 6=6 ohm
+Q108  model WRONG  checks: fail
+     format [all] fail: no usable answer
+Q109  model WRONG  checks: fail
+     format [all] fail: no usable answer
+Q110  model right  checks: fail
+     format [all] fail: total_current defines 6 more than once
+     dimensions [equivalent_resistance] not_applicable: formula has no variables
+     dimensions [total_current] not_applicable: formula has no variables
+     formula [equivalent_resistance]: 6+1/(1/7+1/6)  with 6=6 ohm, 7=7 ohm, 6=6 ohm
+     formula [total_current]: 24/(6+1/(1/7+1/6))  with 24=24 V, 6=6 ohm, 7=7 ohm, 6=6 ohm
+Q111  model WRONG  checks: fail
+     format [all] fail: no usable answer
+Q112  model right  checks: not_applicable
+     dimensions [equivalent_resistance] not_applicable: formula has no variables
+     dimensions [total_current] not_applicable: formula has no variables
+     formula [equivalent_resistance]: 3+1/(1/9+1/4)  with 3=3 ohm, 9=9 ohm, 4=4 ohm
+     formula [total_current]: 30/(3+1/(1/9+1/4))  with 30=30 V, 3=3 ohm, 9=9 ohm, 4=4 ohm
+Q113  model WRONG  checks: fail
+     format [all] fail: no usable answer
+Q114  model right  checks: not_applicable
+     dimensions [equivalent_resistance] not_applicable: formula has no variables
+     dimensions [total_current] not_applicable: formula has no variables
+     formula [equivalent_resistance]: 5 + 1/(1/4 + 1/8)  with 5=5 ohm, 4=4 ohm, 8=8 ohm
+     formula [total_current]: 15/(5 + 1/(1/4 + 1/8))  with 15=15 V, 5=5 ohm, 4=4 ohm, 8=8 ohm
+Q115  model WRONG  checks: fail
+     format [all] fail: no usable answer
+Q116  model WRONG  checks: fail
+     format [all] fail: no usable answer
+Q117  model right  checks: not_applicable
+     dimensions [equivalent_resistance] not_applicable: formula has no variables
+     dimensions [total_current] not_applicable: formula has no variables
+     formula [equivalent_resistance]: 3+56/15  with R1=3 ohm, R2=7 ohm, R3=8 ohm
+     formula [total_current]: 24/(3+56/15)  with V=24 V, R1=3 ohm, R2=7 ohm, R3=8 ohm
+Q118  model right  checks: not_applicable
+     dimensions [equivalent_resistance] not_applicable: formula has no variables
+     dimensions [total_current] not_applicable: formula has no variables
+     formula [equivalent_resistance]: 4 + 1/(1/8 + 1/4)  with 4=4 ohm, 8=8 ohm, 1/8=0.125 1/ohm, 1/4=0.25 1/ohm
+     formula [total_current]: 27/(4 + 1/(1/8 + 1/4))  with 27=27 V, 4=4 ohm, 8=8 ohm, 1/8=0.125 1/ohm, 1/4=0.25 1/ohm
+Q119  model right  checks: not_applicable
+     dimensions [equivalent_resistance] not_applicable: formula has no variables
+     dimensions [total_current] not_applicable: formula has no variables
+     formula [equivalent_resistance]: 5 + 1/(1/9 + 1/6)  with 5=5 ohm, 9=9 ohm, 6=6 ohm
+     formula [total_current]: 30/(5 + 1/(1/9 + 1/6))  with 30=30 V, 5=5 ohm, 9=9 ohm, 6=6 ohm
+Q120  model WRONG  checks: fail
+     format [all] fail: no usable answer
+Q138  model right  checks: not_applicable
+     dimensions [smaller_root] not_applicable: formula has no variables
+     dimensions [larger_root] not_applicable: formula has no variables
+     formula [smaller_root]: (2 - sqrt(16))/2  with 
+     formula [larger_root]: (2 + sqrt(16))/2  with 
+Q139  model right  checks: not_applicable
+     dimensions [smaller_root] not_applicable: formula has no variables
+     dimensions [larger_root] not_applicable: formula has no variables
+     formula [smaller_root]: 0  with 
+     formula [larger_root]: 5  with 
+Q140  model right  checks: not_applicable
+     dimensions [smaller_root] not_applicable: formula has no variables
+     dimensions [larger_root] not_applicable: formula has no variables
+     formula [smaller_root]: (8 - sqrt(36))/2  with a=8 dimensionless, b=36 dimensionless
+     formula [larger_root]: (8 + sqrt(36))/2  with a=8 dimensionless, b=36 dimensionless
+Q144  model right  checks: not_applicable
+     dimensions [smaller_root] not_applicable: formula has no variables
+     dimensions [larger_root] not_applicable: formula has no variables
+     formula [smaller_root]: (-1-5)/2  with 1=1 dimensionless, 5=5 dimensionless
+     formula [larger_root]: (-1+5)/2  with 1=1 dimensionless, 5=5 dimensionless
+Q146  model right  checks: not_applicable
+     dimensions [smaller_root] not_applicable: formula has no variables
+     dimensions [larger_root] not_applicable: formula has no variables
+     formula [smaller_root]: (-1)  with 
+     formula [larger_root]: 1  with 
+Q147  model right  checks: not_applicable
+     dimensions [smaller_root] not_applicable: formula has no variables
+     dimensions [larger_root] not_applicable: formula has no variables
+     formula [smaller_root]: 0  with 
+     formula [larger_root]: 3  with 
+Q150  model right  checks: not_applicable
+     dimensions [smaller_root] not_applicable: formula has no variables
+     dimensions [larger_root] not_applicable: formula has no variables
+     formula [smaller_root]: (12-6)/2  with 12=12 dimensionless, 6=6 dimensionless
+     formula [larger_root]: (12+6)/2  with 12=12 dimensionless, 6=6 dimensionless
+Q151  model right  checks: fail
+     format [all] fail: x defines 5 more than once
+     dimensions [x] not_applicable: formula has no variables
+     dimensions [y] not_applicable: formula has no variables
+     formula [x]: (5)/(5)  with 5=5 dimensionless, 5=5 dimensionless
+     formula [y]: (4-2*1)  with 4=4 dimensionless, 2=2 dimensionless, 1=1 dimensionless
+Q152  model right  checks: not_applicable
+     dimensions [x] not_applicable: formula does not parse
+     recompute [x] not_applicable: formula does not parse
+     formula [x]: 7x-21-(-7)  with x=2 dimensionless, y=5 dimensionless
+     formula [y]: 7-x  with x=2 dimensionless, y=5 dimensionless
+Q153  model right  checks: fail
+     dimensions [x] not_applicable: formula has no variables
+     recompute [x] fail: model said 3, formula gives 16
+     dimensions [y] not_applicable: formula has no variables
+     formula [x]: (52+4*3)/4  with x=3 dimensionless, y=8 dimensionless, 52=52 dimensionless, 4=4 dimensionless
+     formula [y]: (52-4*3)/5  with x=3 dimensionless, y=8 dimensionless, 52=52 dimensionless, 4=4 dimensionless
+Q154  model right  checks: not_applicable
+     dimensions [x] not_applicable: formula has no variables
+     dimensions [y] not_applicable: formula has no variables
+     formula [x]: 116/29  with 116=116 dimensionless, 29=29 dimensionless
+     formula [y]: 6/2  with 6=6 dimensionless, 2=2 dimensionless
+Q155  model right  checks: not_applicable
+     dimensions [x] not_applicable: formula has no variables
+     dimensions [y] not_applicable: formula has no variables
+     formula [x]: (34 + 2*(-7))/4  with x=5 dimensionless, y=6 dimensionless, 34=34 dimensionless, -7=-7 dimensionless
+     formula [y]: (-7 - 5)/-2  with x=5 dimensionless, y=6 dimensionless, -7=-7 dimensionless
+Q157  model right  checks: not_applicable
+     dimensions [x] not_applicable: formula has no variables
+     dimensions [y] not_applicable: formula has no variables
+     formula [x]: (175)/(25)  with 175=175 dimensionless, 25=25 dimensionless
+     formula [y]: (12)/(3)  with 12=12 dimensionless, 3=3 dimensionless
+Q158  model right  checks: not_applicable
+     dimensions [x] not_applicable: formula does not parse
+     recompute [x] not_applicable: formula does not parse
+     formula [x]: 7x-75  with x=8 dimensionless, y=7 dimensionless, 7=7 dimensionless, 75=75 dimensionless
+     formula [y]: 15-x  with x=8 dimensionless, y=7 dimensionless, 15=15 dimensionless
+Q160  model right  checks: fail
+     dimensions [x] not_applicable: formula has no variables
+     recompute [x] fail: model said 1, formula gives 4.52
+     dimensions [y] not_applicable: formula has no variables
+     recompute [y] fail: model said 5, formula gives 2.36
+     formula [x]: (23*3+11*4)/(3*3+4*4)  with 23=23 dimensionless, 11=11 dimensionless, 3=3 dimensionless, 4=4 dimensionless
+     formula [y]: (23*4-11*3)/(3*3+4*4)  with 23=23 dimensionless, 11=11 dimensionless, 3=3 dimensionless, 4=4 dimensionless
+Q161  model right  checks: not_applicable
+     dimensions [x] not_applicable: formula has no variables
+     formula [x]: (38)/(19)  with 38=38 dimensionless, 19=19 dimensionless
+     formula [y]: 16-4*x  with 16=16 dimensionless, 4=4 dimensionless, x=2 dimensionless
+Q162  model right  checks: fail
+     dimensions [x] not_applicable: formula has no variables
+     recompute [x] fail: model said 3, formula gives 7.8
+     dimensions [y] not_applicable: formula has no variables
+     formula [x]: (24 + 5*3)/5  with x=3 dimensionless, y=3 dimensionless, 5=5 dimensionless, 24=24 dimensionless
+     formula [y]: (24 - 5*3)/3  with x=3 dimensionless, y=3 dimensionless, 5=5 dimensionless, 24=24 dimensionless
+Q164  model right  checks: fail
+     format [all] fail: y defines 3 more than once
+     dimensions [x] not_applicable: formula has no variables
+     recompute [x] fail: model said 5, formula gives 18.8333
+     dimensions [y] not_applicable: formula has no variables
+     recompute [y] fail: model said 9, formula gives 18.5
+     formula [x]: (33*3+7*2)/(3*4-2*3)  with 33=33 dimensionless, 7=7 dimensionless, 3=3 dimensionless, 2=2 dimensionless, 4=4 dimensionless, 3=3 dimensionless
+     formula [y]: (33*4-7*3)/(3*4-2*3)  with 33=33 dimensionless, 7=7 dimensionless, 4=4 dimensionless, 3=3 dimensionless, 3=3 dimensionless, 2=2 dimensionless
+Q166  model WRONG  checks: fail
+     recompute [probability_both_red] fail: model said 0.22857, formula gives 0.285714
+     formula [probability_both_red]: (R/N)*((R-1)/(N-1))  with R=4 count, N=7 count
+     corrected answer is right
+Q167  model WRONG  checks: fail
+     recompute [probability_both_red] fail: model said 0.0909091, formula gives 0.222222
+     formula [probability_both_red]: r*(r-1)/(n*(n-1))  with r=5 count, n=10 count
+     corrected answer is right
+Q170  model right  checks: not_applicable
+     dimensions [probability_both_red] not_applicable: formula has no variables
+     formula [probability_both_red]: (8/11)*(7/10)  with r=8 count, o=3 count, n=11 count
+Q180  model WRONG  checks: fail
+     recompute [probability_both_red] fail: model said 0.0909091, formula gives 0.109091
+     formula [probability_both_red]: (r/(n))*((r-1)/(n-1))  with r=4 count, n=11 count
+     corrected answer is right
+
+140 saved answers from the small model
+Verdicts: {'pass': 89, 'fail': 27, 'not_applicable': 24}
+Wrong answers flagged: 14, wrong answers passed: 0, right answers flagged: 13
+Correct before repair: 126/140, after repair: 122/140

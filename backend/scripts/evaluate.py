@@ -47,7 +47,7 @@ async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--target", type=float, default=0.9)
-    parser.add_argument("--split", choices=("dev", "test", "all"), default="all")
+    parser.add_argument("--split", choices=("dev", "test", "calibration", "all"), default="all")
     args = parser.parse_args()
     client = GroqClient()
     if not args.live:
