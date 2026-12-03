@@ -210,6 +210,20 @@ def test_fallback_unchecked_escalates_at_or_above_limit():
     assert out is not None and out[1] == "unverified"
 
 
+def test_fallback_numeric_only_escalates_at_or_above_limit():
+    # Regression: this once returned (solution, None) at target >= 0.9, which the
+    # router treated as an accept and which is not a valid response status.
+    r = _report(
+        {"name": "format", "answer": "all", "status": "pass"},
+        {"name": "dimensions", "answer": "x", "status": "not_applicable"},
+        {"name": "recompute", "answer": "x", "status": "pass"},
+    )
+    assert decide(r, _ok_solution(), target=0.9, has_units=True) is None
+    assert decide(r, _ok_solution(), target=0.95, has_units=True) is None
+    out = decide(r, _ok_solution(), target=0.85, has_units=True)
+    assert out is not None and out[1] == "unverified"
+
+
 def test_fallback_fail_with_repair_below_repair_limit():
     corrected = _solution()
     checks = [Check(name="format", answer="all", status="pass"),

@@ -180,9 +180,7 @@ def _fallback_decide(cls: EvidenceClass, solution: ModelSolution,
     """
     if cls == "verified":
         return solution, "checked" if has_units else "likely"
-    if cls == "numeric_only":
-        return solution, "likely" if target < UNCHECKED_LIMIT else None
-    # unchecked
+    # numeric_only and unchecked: the old gate treated both as "not applicable".
     if target < UNCHECKED_LIMIT:
         return solution, "unverified"
     return None
