@@ -52,9 +52,13 @@ def verify(question: str, solution: ModelSolution | None,
         not wanted or set(names) == set(wanted))
     problem = "" if complete else f"got answers {names}"
     for a in solution.answers:
-        listed = [v.name for v in a.variables]
-        repeated = sorted({n for n in listed if listed.count(n) > 1})
-        if repeated:  # one value would silently replace the other
+        # A name given twice is a problem only if the copies disagree: then one
+        # value would silently replace the other. Identical copies are harmless.
+        seen: dict[str, set] = {}
+        for v in a.variables:
+            seen.setdefault(v.name, set()).add((v.value, v.unit))
+        repeated = sorted(n for n, versions in seen.items() if len(versions) > 1)
+        if repeated:
             problem = f"{a.name} defines {', '.join(repeated)} more than once"
     checks.append(Check(name="format", answer="all",
                         status="fail" if problem else "pass", detail=problem))

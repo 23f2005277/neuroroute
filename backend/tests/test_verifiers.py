@@ -151,6 +151,21 @@ def test_repeated_variable_names_fail_and_are_not_repaired():
     assert status(report, "format") == "fail" and report.corrected is None
 
 
+def test_identical_repeated_variables_are_not_a_format_failure():
+    # Two 6-ohm resistors listed under the same name: harmless, nothing is replaced.
+    sol = solution("6 + 1/(1/7 + 1/6)", 9.2308, "ohm",
+                   [("6", 6, "ohm"), ("7", 7, "ohm"), ("6", 6, "ohm")], "resistance")
+    report = verify("", sol, [AnswerField(name="resistance", unit="ohm")])
+    assert status(report, "format") == "pass"
+
+
+def test_repeated_name_with_different_unit_still_fails():
+    sol = solution("x*2", 6, "dimensionless",
+                   [("x", 3, "dimensionless"), ("x", 3, "m")], "double")
+    report = verify("", sol, [AnswerField(name="double", unit="dimensionless")])
+    assert status(report, "format") == "fail"
+
+
 def test_blank_unit_means_dimensionless():
     assert evaluate("2*r", {"r": quantity(7, "")}).magnitude == 14
 
