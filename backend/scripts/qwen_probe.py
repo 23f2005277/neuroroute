@@ -79,9 +79,15 @@ async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=("dev", "test"), default="dev")
     parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--variants", default="",
+                        help="comma-separated words; keep variants whose name contains any "
+                             "(e.g. 'low,not strict')")
+    parser.add_argument("--pause", type=float, default=1.0)
     args = parser.parse_args()
     qs = questions(args.split)[: args.limit]
-    for r in await probe(GroqClient(), qs, answer_keys()):
+    words = [w.strip().lower() for w in args.variants.split(",") if w.strip()]
+    chosen = tuple(v for v in VARIANTS if not words or any(w in v[0].lower() for w in words))
+    for r in await probe(GroqClient(), qs, answer_keys(), chosen, args.pause):
         print(f"{r['name']:44s} usable {r['usable']}/{r['n']}  correct {r['right']}/{r['n']}  "
               f"tokens {r['tokens']}")
         if r["sample"]:
