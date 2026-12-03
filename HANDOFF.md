@@ -16,48 +16,44 @@ Stack: FastAPI + Vue 3/Vite. Groq free tier only (gpt-oss-20b small, gpt-oss-120
 - The "final test" file (Q196–Q245) is NOT unseen: 30 of 50 repeat calibration questions with identical numbers; the rest reuse the same templates. Do not use it as the final result. Not added to the repo data.
 - A real unseen set must use new problem types (about 30 are enough). Never tune on it.
 
-## Results so far (honest) — regenerated with the FIXED verifier
-Calibration (140 questions, 10 problem types): small 126/140, large 138/140 correct.
+## Results (FROZEN 3 Dec 13:22 IST, tag rules-frozen-v1; `python -m scripts.freeze` must say OK)
+Calibration set: 140 questions, 10 templated problem types. This is DEVELOPMENT data (rules were tuned on it), not a test.
+Table: backend/results/gate-study-calibration.txt (`python -m scripts.gate_study`, cache only).
 | policy | correct | cost vs always-large |
 |---|---|---|
-| always small | 126/140 | 28% |
-| always large | 138/140 | 100% |
-| adaptive (start small, verify) | 139/140* | 66% (49 escalations) |
-| kNN pre-router, seen types | 139/140 | 65% |
-| generic-feature pre-router, new type | 139/140 | 73% |
-| perfect pre-router (upper bound) | 139/140 | 57% |
-| perfect verifier (escalate only if small wrong) | 140/140 | 39% |
-*Adaptive's one miss is Q66, a wrong small answer that PASSES verification. When large returns nothing usable (Q92 rejected, Q98 truncated) the study falls back to the small answer, which is right, so adaptive can beat always-large.
+| always small | 135/140 | 28% |
+| always large | 139/140 | 100% |
+| evidence gate, target 0.90 (default) | 139/140 | 64% (93 small accepted, 47 escalations) |
+| evidence gate, 0.85 / 0.88 | 139/140 | 56% |
+| evidence gate, 0.80 | 139/140 | 45% |
+| evidence gate, 0.95 | 139/140 | 92% (small skipped on 87 questions) |
+| evidence gate, 0.99 | 140/140* | 100% (small never trusted) |
+| old fixed thresholds, 0.85 / 0.90 | 139/140 | 39% / 65% |
+*Q92 has no usable large answer, so the study falls back to the right small answer. Not evidence that the router beats the large model.
+Leave-one-problem-type-out calibration: each type is judged by a table built from the other nine.
+Calibration table (data/calibration.json): small verified 90/91, numeric_only 28/28, unchecked 7/7; large verified 112/112, numeric_only 26/26.
 
-Small-model evidence (verdict, correct): pass 90 right / 1 wrong, not_applicable 25 right / 0 wrong, fail 11 right / 13 wrong (10 of the 13 wrong are rejected outputs with no answer).
-Large model after the fix: pass 111, not_applicable 26, fail 3 (Q92, Q98 no usable answer; Q160 genuine inconsistency).
+What changed the small model's raw score from 126 to 135: 9 replies Groq rejected for a duplicated "value" key were recovered (app/llm/salvage.py). They were harness errors, not model errors.
 
-Reliability dial (accept small when a 95% one-sided Wilson lower bound on its verdict class meets the target; each problem type judged using only the other types):
-| target | correct | cost | small answers accepted |
-|---|---|---|---|
-| 0.80-0.85 | 139/140 | 48% | 116 |
-| 0.90 | 139/140 | 66% | 91 |
-| 0.95 | 139/140 | 110% | 23 |
-| 0.99 | 140/140 | 128% | 0 |
-At 0.95 and 0.99 the policy pays for small, rejects it, then pays for large, so cost exceeds always-large. The router must skip small when no small answer can reach the target (not yet built; the study does not model it).
+Findings to state in the write-up:
+- Same accuracy as always-large at about 64% of the cost on this set. Cost rises smoothly with the target and never exceeds always-large.
+- The evidence gate does NOT beat the old fixed thresholds on cost (old is cheaper at 0.85, same at 0.90). Its value is a stated bound per answer class and a cost cap.
+- Reliability above about 0.95 cannot be certified from this sample (best bound 0.952 small, 0.976 large). A 0.99 target is not certifiable.
+- Main limit is verifier coverage: 47 escalations at 0.90, small wrong on about 5. Right answers where the model converted units itself can only be checked as plain numbers.
+- Verifier blind spot: Q66 (wrong input, self-consistent arithmetic) passes. A second model is the only fallback that catches it.
+- Some right answers are flagged fail because the model's written working is inconsistent with its answer (Q48, Q49, Q57, Q96, Q153, Q160, Q162, Q164). The flag is correct; repair would have made them wrong.
+- Calculator repair: net harmful (126 -> 122 correct). Off at every target.
+- Not modelled in the study: large falling through to the second model; large's own evidence not gated. Token counts for rejected replies were never recorded, so small-model cost is slightly understated.
+- Calibration is 10 templated types, not 140 independent questions.
+- A learned "skip small" pre-router is not worth building (best 65% vs adaptive 66%; a perfect one 57%).
 
-Findings:
-- A learned "skip small" pre-router is not worth building: best case 65% vs adaptive 66%; even a perfect one only reaches 57%. Starting with small pays whenever P(small passes) > ~0.28.
-- The waste is verifier coverage: 36 of 49 escalations were questions small already got right. The unit-conversion fix cut large-model false alarms from 14 to 1 but turned them into not_applicable, which still escalates at target 0.9. The gain only shows up once the gate uses evidence per verdict class (planned).
-- Verifier blind spot confirmed: Q66 (wrong input acceleration, self-consistent arithmetic) passes. Wrong-answers-passed is 1, not 0. Say this in the write-up; a second model is the only fallback that catches it.
-- One wrong "pass" among 91 means a 0.95 target cannot be certified from this much data (the bound sits right at 0.95). Do not claim reliability above what the sample supports.
-- Calculator repair was net harmful on calibration (126 -> 122 correct): report as a negative finding; keep it off at >= 0.9.
-- The 0.80-0.85 rows rest on 25/25 not_applicable answers being right; thin evidence, and wrong n/a answers certainly exist on harder questions.
-
-## Known open items / next steps
-1. DONE: logs regenerated with the fixed verifier (results/calib-small.txt, results/calib-large.txt). Re-run `python -m scripts.routing_study --small results/calib-small.txt --large results/calib-large.txt` after any verifier or gate change.
-2. DONE (code, needs calibration file): evidence-based accept rule is now in `app/router/gate.py`. Classes are verified (dimensions + recompute pass), numeric_only (recompute pass, dimensions skipped), unchecked (no fail, no evidence), fail (any failed check); a solution's class is the weakest of its answers'. The router loads `data/calibration.json` at startup, accepts when a 95% one-sided Wilson lower bound on (model, class) meets the user's target, and skips small entirely when no class for small can reach the target. Falls back to the old thresholds when no calibration file is present. 28 new unit tests in `tests/test_gate.py` + 3 router tests for the skip-small shortcut; 106 pass total.
-   Next: build the calibration file on your machine (cache is there, no API calls):
-   `python -m scripts.build_calibration --split calibration --out data/calibration.json`
-   then rerun the reliability-dial check to confirm 0.9 target now accepts numeric_only (not just verified), and spot-check skip-small triggers at 0.99.
-3. 10 small-model outputs were rejected by Groq as invalid JSON (7 circuits, 3 acceleration), likely because the model uses numbers as variable names ("2", "6"). Not yet diagnosed — inspect the raw rejected text in the SQLite cache (`result` containing `invalid_output_rejected`) then consider prompt v3. A prompt change re-keys the cache (~100k small-model tokens to re-run).
-5. DONE (code): a reply cut off at the output cap is retried once with a larger cap (4096) and stored under the original cache key; `python -m scripts.retry_truncated --model large` lists the cached ones (dry run), `--apply` retries them. Needs large-model quota.
-6. Test Qwen with real calls; simulate outages for failure-recovery metrics; add evaluation view to the UI; write fresh unseen test set; deploy; demo video; update DISCLOSURES.md (FastAPI, Uvicorn, Vue, Vite, AI-assisted question writing and code); submit by 6 Dec.
+## Open items / next steps
+DONE: logs regenerated; evidence gate; repair off; salvage of duplicate-"value" replies (+ scripts.salvage_cache); truncation retry (+ scripts.retry_truncated, Q98 done); duplicate-variable false alarm fixed; gate_study; freeze check; .gitignore repaired.
+1. Write the unseen test set: about 30 questions, NEW problem types, own numbers, worked answer key. Write it all first, commit it, never edit after running. Run `python -m scripts.freeze` (must say OK) before running and before submitting. Run once.
+2. Test Qwen with real calls; simulate outages for failure-recovery metrics.
+3. Evaluation view in the UI; deploy; demo video.
+4. DISCLOSURES.md: FastAPI, Uvicorn, Vue, Vite, AI-assisted question writing and code.
+5. Submit early on 6 Dec.
 
 ## Quotas (Groq free tier, per model per day)
 200,000 tokens, 1,000 requests, 8,000 tokens/min. The large model was at ~190k tokens used on 2 Dec afternoon; do not call it live until the rolling 24h window clears. Replays from cache cost nothing.
