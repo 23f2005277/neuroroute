@@ -4,7 +4,7 @@ Hackathon: SNH'26 AI track, problem NeuroRoute (SNH-AI-02). Build window 1–6 D
 Stack: FastAPI + Vue 3/Vite. Groq free tier only (gpt-oss-20b small, gpt-oss-120b large, qwen3.8-27b second opinion — Qwen never tested with real calls).
 
 ## What exists
-- Backend: strict-JSON solver client with SQLite cache, router (small → large → second), verifiers (format, dimensions via pint, recompute via safe AST evaluator, bounds), calculator repair (off at reliability target >= 0.9), quota tracking.
+- Backend: strict-JSON solver client with SQLite cache, router (small → large → second), verifiers (format, dimensions via pint, recompute via safe AST evaluator, bounds), calculator repair (off at every target), quota tracking.
 - Frontend: answer, status badges, route graph, token / latency / estimated cost.
 - Scripts (run from `backend`): `smoke`, `verify`, `evaluate`, `check_data`, `routing_study` (all accept `--split dev|test|calibration|all`).
 - Tests: 78 pass (`python -m pytest -q`).

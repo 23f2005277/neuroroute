@@ -29,7 +29,10 @@ from ..schemas import ModelSolution
 from ..scoring import convert
 from ..verifiers import Report
 
-REPAIR_LIMIT = 0.9      # a repair is accepted only below this target
+# Calculator repair is OFF at every target (the minimum target is 0.5). On the
+# calibration set it turned 126 correct into 122 (4 wrong answers accepted).
+# Raise this above 0.5 to switch it back on below that target.
+REPAIR_LIMIT = 0.0
 UNCHECKED_LIMIT = 0.9   # below this target, an uncheckable answer is accepted
 
 EvidenceClass = Literal["verified", "numeric_only", "unchecked", "fail"]

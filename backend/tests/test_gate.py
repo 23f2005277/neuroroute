@@ -224,15 +224,15 @@ def test_fallback_numeric_only_escalates_at_or_above_limit():
     assert out is not None and out[1] == "unverified"
 
 
-def test_fallback_fail_with_repair_below_repair_limit():
+def test_repair_is_never_offered_by_default():
     corrected = _solution()
     checks = [Check(name="format", answer="all", status="pass"),
               Check(name="dimensions", answer="x", status="pass"),
               Check(name="recompute", answer="x", status="fail")]
     r = Report(checks=checks, corrected=corrected)
-    out = decide(r, _ok_solution(), target=REPAIR_LIMIT - 0.01, has_units=True)
-    assert out is not None and out[0] is corrected and out[1] == "likely"
-    assert decide(r, _ok_solution(), target=REPAIR_LIMIT, has_units=True) is None
+    assert REPAIR_LIMIT < 0.5  # below the lowest allowed target
+    for target in (0.5, 0.85, 0.9, 0.99):
+        assert decide(r, _ok_solution(), target=target, has_units=True) is None
 
 
 # ---- decide: with calibration, uses the Wilson lower bound ----

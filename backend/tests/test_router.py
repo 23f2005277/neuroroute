@@ -55,14 +55,13 @@ def test_failed_check_escalates():
     assert run(fake).status == "checked" and fake.calls == ["small", "large"]
 
 
-def test_repair_depends_on_target():
-    fake = Fake(small=SLIP)
-    response = run(fake, target=0.85)
-    assert response.status == "likely" and response.answers[0].value == 15
-    assert response.route[-1].node == "calculator_repair"
-    strict = Fake(small=SLIP, large=GOOD)
-    assert run(strict, target=0.9).status == "checked"  # the default escalates
-    assert strict.calls == ["small", "large"]
+def test_repair_is_off_so_arithmetic_slips_escalate():
+    # Repair made calibration results worse (126 -> 122 correct), so it is off.
+    for target in (0.6, 0.85, 0.9):
+        fake = Fake(small=SLIP, large=GOOD)
+        response = run(fake, target=target)
+        assert response.status == "checked" and fake.calls == ["small", "large"]
+        assert all(step.node != "calculator_repair" for step in response.route)
 
 
 def test_without_units_status_is_only_likely():
