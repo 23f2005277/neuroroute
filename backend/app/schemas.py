@@ -77,6 +77,8 @@ class LLMResult(Strict):
     cached: bool = False
     # True when the answer was recovered from a rejected reply (see llm/salvage.py).
     salvaged: bool = False
+    # True when a reply cut off at the normal cap was re-run with a larger cap.
+    retried: bool = False
 
     @property
     def total_tokens(self) -> int:

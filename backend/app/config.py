@@ -42,6 +42,9 @@ class Settings:
     base_url: str = "https://api.groq.com/openai/v1"
     db_path: Path = ROOT / "data" / "neuroroute.db"
     max_completion_tokens: int = 2048
+    # A reply cut off at the cap is retried once with this larger cap. The cache
+    # key still uses the normal cap, so the other cached answers stay valid.
+    retry_max_completion_tokens: int = 4096
     timeout_s: float = 60.0
     max_attempts: int = 4
     max_wait_s: float = 65.0  # longer rate-limit waits are reported, not slept through

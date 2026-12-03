@@ -81,11 +81,40 @@ def test_server_errors_give_up(tmp_path):
 
 
 @pytest.mark.parametrize("response,error", [
-    (ok("not json"), "invalid_output"), (ok("{", "length"), "truncated"),
+    (ok("not json"), "invalid_output"),
     (httpx.Response(400, text="json_validate_failed"), "invalid_output_rejected")])
 def test_bad_output_is_a_result_not_a_crash(tmp_path, response, error):
     client, _, _ = make(tmp_path, [response])
     assert run(client).error == error
+
+
+def test_still_truncated_after_the_retry_is_reported(tmp_path):
+    client, calls, _ = make(tmp_path, [ok("{", "length"), ok("{", "length")])
+    result = run(client)
+    assert result.error == "truncated" and result.retried and len(calls) == 2
+
+
+def test_truncated_reply_is_retried_with_a_bigger_cap(tmp_path):
+    client, calls, _ = make(tmp_path, [ok("{", "length"), ok()])
+    first, second = run(client), run(client)
+    assert [c["max_completion_tokens"] for c in calls] == [2048, 4096]
+    assert first.solution.answers[0].value == 15 and first.retried and first.error is None
+    assert first.prompt_tokens == 200 and first.completion_tokens == 100  # both tries
+    assert second.cached and second.retried and len(calls) == 2  # one cache entry
+
+
+def test_retry_cached_truncated_rows_only(tmp_path):
+    client, calls, _ = make(tmp_path, [ok("{", "length"), ok("{", "length"), ok()])
+    run(client)                                   # truncated twice, cached as truncated
+    client.settings = Settings(api_key="test-key", db_path=tmp_path / "t.db")
+    assert asyncio.run(client.retry_truncated("small", "180 m in 12 s?")) is None  # already retried
+    fresh, calls2, _ = make(tmp_path, [ok("{", "length")])
+    fresh.settings = Settings(api_key="test-key", db_path=tmp_path / "t.db",
+                              retry_max_completion_tokens=0)
+    run(fresh, "large")                           # retry disabled: cached as truncated
+    result = asyncio.run(
+        make(tmp_path, [ok()])[0].retry_truncated("large", "180 m in 12 s?"))
+    assert result is not None and result.solution is not None and result.retried
 
 
 def test_key_problems(tmp_path):

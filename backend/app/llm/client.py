@@ -103,10 +103,42 @@ class GroqClient:
         if not self.settings.api_key:
             raise NotConfigured("GROQ_API_KEY is empty. Add it to .env")
         result = await self._request(payload)
+        if result.error == "truncated":
+            result = await self._retry_truncated(payload, result)
         # Model replies are cached, including rejected output, so evaluations
         # count them. Network and quota failures raise and are never cached.
         self.store.put(key, result.model_dump_json())
         return result
+
+    async def retry_truncated(self, model_key: str, question: str,
+                              fields: list[AnswerField] | None = None) -> LLMResult | None:
+        """Re-run one cached reply that was cut off, and replace it under the same key.
+
+        Returns None if there is no cached truncated reply for this question."""
+        payload = self._payload(MODELS[model_key], question, fields or [])
+        key = self.cache_key(payload)
+        hit = self.store.get(key)
+        first = LLMResult.model_validate_json(hit) if hit else None
+        if first is None or first.error != "truncated" or first.retried:
+            return None
+        if not self.settings.api_key:
+            raise NotConfigured("GROQ_API_KEY is empty. Add it to .env")
+        result = await self._retry_truncated(payload, first)
+        self.store.put(key, result.model_dump_json())
+        return result
+
+    async def _retry_truncated(self, payload: dict, first: LLMResult) -> LLMResult:
+        """One retry with a bigger cap. Tokens and time of both tries are added up,
+        so the cost reported for this question is what it really took."""
+        bigger = self.settings.retry_max_completion_tokens
+        if bigger <= payload["max_completion_tokens"]:
+            return first
+        second = await self._request({**payload, "max_completion_tokens": bigger})
+        return second.model_copy(update={
+            "retried": True,
+            "prompt_tokens": first.prompt_tokens + second.prompt_tokens,
+            "completion_tokens": first.completion_tokens + second.completion_tokens,
+            "latency_ms": first.latency_ms + second.latency_ms})
 
     async def _request(self, payload: dict) -> LLMResult:
         model = payload["model"]

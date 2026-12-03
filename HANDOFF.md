@@ -56,7 +56,7 @@ Findings:
    `python -m scripts.build_calibration --split calibration --out data/calibration.json`
    then rerun the reliability-dial check to confirm 0.9 target now accepts numeric_only (not just verified), and spot-check skip-small triggers at 0.99.
 3. 10 small-model outputs were rejected by Groq as invalid JSON (7 circuits, 3 acceleration), likely because the model uses numbers as variable names ("2", "6"). Not yet diagnosed — inspect the raw rejected text in the SQLite cache (`result` containing `invalid_output_rejected`) then consider prompt v3. A prompt change re-keys the cache (~100k small-model tokens to re-run).
-5. Large-model output cap (max_completion_tokens 2048) truncated Q98. Raising it changes the cache key. Better: retry only truncated results with a bigger cap and store under the original key.
+5. DONE (code): a reply cut off at the output cap is retried once with a larger cap (4096) and stored under the original cache key; `python -m scripts.retry_truncated --model large` lists the cached ones (dry run), `--apply` retries them. Needs large-model quota.
 6. Test Qwen with real calls; simulate outages for failure-recovery metrics; add evaluation view to the UI; write fresh unseen test set; deploy; demo video; update DISCLOSURES.md (FastAPI, Uvicorn, Vue, Vite, AI-assisted question writing and code); submit by 6 Dec.
 
 ## Quotas (Groq free tier, per model per day)
