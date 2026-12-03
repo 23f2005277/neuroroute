@@ -1,4 +1,5 @@
 """NeuroRoute API. Run from the backend folder: uvicorn app.main:app --reload"""
+import json
 import os
 from functools import lru_cache
 
@@ -30,7 +31,14 @@ if _calibration_path.exists():
 
 @lru_cache
 def get_client() -> GroqClient:
-    return GroqClient()
+    client = GroqClient()
+    # Saved answers for the example questions, so the demo works with no quota.
+    # Only fills keys that are missing; a live result is never replaced.
+    seed_path = ROOT / "data" / "demo_cache.jsonl"
+    if seed_path.exists():
+        rows = [json.loads(line) for line in seed_path.read_text().splitlines() if line.strip()]
+        client.store.seed([(r["key"], r["result"]) for r in rows])
+    return client
 
 
 @app.get("/health")

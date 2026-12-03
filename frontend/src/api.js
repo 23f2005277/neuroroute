@@ -21,3 +21,8 @@ export async function solve(body) {
   }
   throw { message: `Request failed (${response.status}).` }
 }
+
+// Wakes a sleeping free-tier backend while the visitor reads the page. Errors are ignored.
+export function warmUp() {
+  fetch(`${BASE}/health`).catch(() => {})
+}

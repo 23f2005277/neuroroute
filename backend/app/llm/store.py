@@ -25,6 +25,15 @@ class Store:
     def put(self, key: str, result: str) -> None:
         self._run("INSERT OR REPLACE INTO cache VALUES (?, ?)", (key, result))
 
+    def seed(self, rows: list[tuple[str, str]]) -> int:
+        """Add saved results whose key is not cached yet. Never overwrites a live result."""
+        added = 0
+        for key, result in rows:
+            if self.get(key) is None:
+                self.put(key, result)
+                added += 1
+        return added
+
     def log_call(self, model: str, tokens: int, latency_ms: int) -> None:
         self._run("INSERT INTO calls VALUES (?, ?, ?, ?)",
                   (time.time(), model, tokens, latency_ms))

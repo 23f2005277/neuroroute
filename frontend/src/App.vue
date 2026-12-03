@@ -1,6 +1,6 @@
 <script setup>
-import { reactive, ref } from 'vue'
-import { solve } from './api'
+import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { solve, warmUp } from './api'
 import examples from './examples'
 import ResultPanel from './components/ResultPanel.vue'
 import RouteGraph from './components/RouteGraph.vue'
@@ -12,6 +12,11 @@ const form = reactive({ question: '', fields: [{ name: '', unit: '' }], target: 
 const result = ref(null)
 const failure = ref(null)
 const busy = ref(false)
+const slow = ref(false)
+let slowTimer
+
+onMounted(warmUp)
+onBeforeUnmount(() => clearTimeout(slowTimer))
 
 function load(example) {
   form.question = example.question
@@ -21,6 +26,9 @@ function load(example) {
 
 async function submit() {
   busy.value = true
+  slow.value = false
+  clearTimeout(slowTimer)
+  slowTimer = setTimeout(() => { slow.value = true }, 6000)
   result.value = failure.value = null
   try {
     // Empty rows are ignored; half-filled rows are reported by the backend.
@@ -38,6 +46,7 @@ async function submit() {
   } catch (error) {
     failure.value = { message: error.message || 'Something went wrong.', route: error.route }
   } finally {
+    clearTimeout(slowTimer)
     busy.value = false
   }
 }
@@ -98,7 +107,11 @@ async function submit() {
     </section>
 
     <section aria-live="polite">
-      <p v-if="busy" class="card muted">Waiting for the models. Rate limits can add a pause.</p>
+      <p v-if="busy" class="card muted">
+        {{ slow
+          ? 'Still working. The server may be waking up from sleep, which can take up to a minute, and rate limits can add a pause.'
+          : 'Waiting for the models. Rate limits can add a pause.' }}
+      </p>
       <div v-else-if="failure" class="card error" role="alert">{{ failure.message }}</div>
       <ResultPanel v-else-if="result" :result="result" />
       <p v-else class="card muted">The answer and its route will appear here.</p>
