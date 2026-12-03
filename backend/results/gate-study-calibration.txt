@@ -1,0 +1,18 @@
+140 questions, 10 problem types (split=calibration)
+
+always small  135/140 correct, 28% cost
+always large  139/140 correct, 100% cost
+
+policy                       correct  cost*     ms  small ok  escal.  skipped wrong acc.
+old thresholds @ 0.85      139/140     39%   1019       126      14        0          1
+old thresholds @ 0.90      139/140     65%   1693        91      49        0          1
+
+evidence gate @ 0.80       139/140     45%   1206       119      21        0          1
+evidence gate @ 0.85       139/140     56%   1485       105      35        0          1
+evidence gate @ 0.88       139/140     56%   1485       105      35        0          1
+evidence gate @ 0.90       139/140     64%   1655        93      47        0          1
+evidence gate @ 0.95       139/140     92%   2293        23      30       87          1
+evidence gate @ 0.99       140/140    100%   2426         0       0      140          0
+
+* cost relative to always-large. 'wrong acc.' = wrong small answers accepted.
+Not modelled: large falling through to the second model; large's own evidence is not gated here.

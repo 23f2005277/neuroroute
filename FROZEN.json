@@ -1,0 +1,15 @@
+{
+  "frozen_at": "2026-12-03 13:22 IST",
+  "git_commit_when_frozen": "1437d268042d27eccf0da00a60314bcd2569ab20",
+  "files": {
+    "backend/app/llm/prompts.py": "a4f4029bc7915d6cecf924877442f558975ef5636103413dce0873ff70bc9cbd",
+    "backend/app/llm/salvage.py": "54e78e9bd8aaf84159bc4f890ee3bd1bdf22e7fc810cf764130aed25546801b6",
+    "backend/app/verifiers/checks.py": "4d666b211e03d0ed3aa86a803f88babd0da6520cc4c7591a7f8068c0681425e0",
+    "backend/app/verifiers/safe_expr.py": "addce5a857a5fed1ea7ac3416727d39bcc4f889236d2b750ea6cf7c286c1e03e",
+    "backend/app/router/gate.py": "7e7f3b19170bc79854bea7cfe132134606566b1e6a0bd7a1caf61f6c28ce8049",
+    "backend/app/router/graph.py": "25b40f701554e53361ae6a6c39c197462e61951827d4895bcaff1e25da209497",
+    "backend/app/scoring.py": "295034b308fae28c1298325d37106a318c3a8fea0b39c69302e924261af0dfd3",
+    "backend/app/config.py": "3c604f7aadc1fabe4aa4d79c9c75a3ad693b98b9dc7e9c391578be9f896eeb78",
+    "data/calibration.json": "47fe8f2a8986471fbd5105a5aad9c70421f51cb5c16fe693e5deb708c405ec0e"
+  }
+}

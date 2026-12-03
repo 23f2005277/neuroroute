@@ -1,0 +1,243 @@
+From aa309a59601f561777725ae12cf2504831a70876 Mon Sep 17 00:00:00 2001
+From: Priyanshi Vasudev <priyanshi.vasudev612@gmail.com>
+Date: Thu, 3 Dec 2026 00:28:34 +0530
+Subject: [PATCH] Add gate_study: replay the real evidence gate from cache
+
+Runs decide() and should_skip() per reliability target with
+leave-one-problem-type-out calibration, and prints correct / cost /
+escalations / skipped / wrong-accepted next to the old thresholds.
+Cache-only, no API calls. 5 unit tests.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UfiDKCzJziZ6VvkKwDTM6i
+---
+ backend/scripts/gate_study.py    | 148 +++++++++++++++++++++++++++++++
+ backend/tests/test_gate_study.py |  61 +++++++++++++
+ 2 files changed, 209 insertions(+)
+ create mode 100644 backend/scripts/gate_study.py
+ create mode 100644 backend/tests/test_gate_study.py
+
+diff --git a/backend/scripts/gate_study.py b/backend/scripts/gate_study.py
+new file mode 100644
+index 0000000..4298b74
+--- /dev/null
++++ b/backend/scripts/gate_study.py
+@@ -0,0 +1,148 @@
++"""Evaluate the real evidence gate from cached runs. No API calls, no quota.
++
++Usage (from the backend folder):
++    python -m scripts.gate_study
++    python -m scripts.gate_study --split calibration --targets 0.8 0.85 0.88 0.9 0.95
++
++For each reliability target this replays the router's decision with the real
++`decide()` and `should_skip()`. Each problem type is judged with a calibration
++table built only from the OTHER problem types, so no type vouches for itself.
++
++Cost is small_tokens + 2 * large_tokens (same convention as routing_study).
++
++Not modelled (be honest about these in the write-up):
++  * The large answer is always taken. In the live router, a large answer whose
++    evidence class cannot reach the target falls through to the second model.
++  * If large returns nothing usable, the small answer is used (as in
++    routing_study), which can flatter the result.
++"""
++import argparse
++import statistics
++from collections import defaultdict
++
++from app.router.gate import Calibration, decide, evidence_class, should_skip
++from app.schemas import AnswerField
++from app.scoring import score
++from app.verifiers import verify
++
++PRICE_RATIO = 2.0
++DEFAULT_TARGETS = (0.80, 0.85, 0.88, 0.90, 0.95, 0.99)
++
++
++def build_rows(client, keys, qs):
++    """One row per question that has both a small and a large cached result."""
++    rows = []
++    for q in qs:
++        fields = [AnswerField(**f) for f in q["answer_fields"]]
++        small = client.cached("small", q["question"], fields)
++        large = client.cached("large", q["question"], fields)
++        if small is None or large is None:
++            continue
++        key = keys[q["id"]]
++
++        def ok(sol):
++            return bool(sol is not None and score(sol, key))
++
++        report = verify(q["question"], small.solution, fields)
++        rows.append(dict(
++            id=q["id"], family=key["concept"], has_units=bool(fields),
++            s_sol=small.solution, s_report=report, s_cls=evidence_class(report),
++            s_ok=ok(small.solution), s_tokens=small.total_tokens, s_ms=small.latency_ms,
++            l_sol=large.solution, l_ok=ok(large.solution),
++            l_tokens=large.total_tokens, l_ms=large.latency_ms,
++            l_cls=evidence_class(verify(q["question"], large.solution, fields))))
++    return rows
++
++
++def calibration_from(rows):
++    """(model, class) -> (correct, total). Fail is never an accept candidate."""
++    counts = defaultdict(lambda: [0, 0])
++    for r in rows:
++        for model, cls, ok in (("small", r["s_cls"], r["s_ok"]),
++                               ("large", r["l_cls"], r["l_ok"])):
++            if cls == "fail":
++                continue
++            counts[(model, cls)][1] += 1
++            counts[(model, cls)][0] += ok
++    return Calibration(counts={k: tuple(v) for k, v in counts.items()})
++
++
++def run_policy(rows, target, use_calibration=True):
++    """Replay the router for every row. Returns summary numbers."""
++    by_family = {f: calibration_from([r for r in rows if r["family"] != f])
++                 for f in {r["family"] for r in rows}}
++    correct = cost = ms = escalated = skipped = accepted_wrong = 0
++    costs, times = [], []
++    for r in rows:
++        cal = by_family[r["family"]] if use_calibration else None
++        if cal is not None and should_skip("small", target, cal):
++            skipped += 1
++            took_small, answer_ok = False, None
++            c, t = PRICE_RATIO * r["l_tokens"], r["l_ms"]
++        else:
++            out = decide(r["s_report"], r["s_sol"], target, r["has_units"],
++                         model="small", calibration=cal) if r["s_sol"] else None
++            if out is not None:
++                correct += r["s_ok"]
++                accepted_wrong += not r["s_ok"]
++                costs.append(r["s_tokens"])
++                times.append(r["s_ms"])
++                continue
++            took_small = True
++            c = r["s_tokens"] + PRICE_RATIO * r["l_tokens"]
++            t = r["s_ms"] + r["l_ms"]
++        escalated += took_small
++        costs.append(c)
++        times.append(t)
++        # Large answer is taken; if unusable, fall back to the small answer.
++        correct += r["l_ok"] if r["l_sol"] is not None else r["s_ok"]
++    return dict(correct=correct, n=len(rows), cost=statistics.mean(costs),
++                ms=statistics.mean(times),
++                accepted_small=len(rows) - escalated - skipped,
++                escalated=escalated, skipped=skipped, accepted_wrong=accepted_wrong)
++
++
++def main():
++    from app.llm import GroqClient
++    from scripts.smoke import load, questions
++
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--split", choices=("dev", "test", "calibration", "all"),
++                        default="calibration")
++    parser.add_argument("--targets", nargs="+", type=float, default=list(DEFAULT_TARGETS))
++    args = parser.parse_args()
++
++    keys = {k["id"]: k for k in load("answers.jsonl")}
++    rows = build_rows(GroqClient(), keys, questions(args.split))
++    if not rows:
++        raise SystemExit("No questions have both a small and a large cached result. "
++                         "Run scripts.smoke for both models first.")
++    n = len(rows)
++    base = PRICE_RATIO * statistics.mean(r["l_tokens"] for r in rows)
++    print(f"{n} questions, {len({r['family'] for r in rows})} problem types "
++          f"(split={args.split})\n")
++    print(f"always small  {sum(r['s_ok'] for r in rows)}/{n} correct, "
++          f"{100 * statistics.mean(r['s_tokens'] for r in rows) / base:.0f}% cost")
++    print(f"always large  {sum(r['l_ok'] for r in rows)}/{n} correct, 100% cost\n")
++
++    head = (f"{'policy':26s} {'correct':>9s} {'cost*':>6s} {'ms':>6s} "
++            f"{'small ok':>9s} {'escal.':>7s} {'skipped':>8s} {'wrong acc.':>10s}")
++    print(head)
++
++    def show(name, s):
++        print(f"{name:26s} {s['correct']:3d}/{s['n']:<4d} {100 * s['cost'] / base:5.0f}% "
++              f"{s['ms']:6.0f} {s['accepted_small']:9d} {s['escalated']:7d} "
++              f"{s['skipped']:8d} {s['accepted_wrong']:10d}")
++
++    for target in (0.85, 0.90):
++        show(f"old thresholds @ {target:.2f}", run_policy(rows, target, use_calibration=False))
++    print()
++    for target in args.targets:
++        show(f"evidence gate @ {target:.2f}", run_policy(rows, target))
++    print("\n* cost relative to always-large. 'wrong acc.' = wrong small answers accepted.")
++    print("Not modelled: large falling through to the second model; large's own "
++          "evidence is not gated here.")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/backend/tests/test_gate_study.py b/backend/tests/test_gate_study.py
+new file mode 100644
+index 0000000..f9ce4d3
+--- /dev/null
++++ b/backend/tests/test_gate_study.py
+@@ -0,0 +1,61 @@
++from app.schemas import ModelAnswer, ModelSolution, Variable
++from app.verifiers import Report
++from app.verifiers.checks import Check
++from scripts.gate_study import calibration_from, run_policy
++
++SOL = ModelSolution(answers=[ModelAnswer(
++    name="x", expression="a/b", value=5.0, unit="m/s",
++    variables=[Variable(name="a", value=10, unit="m"),
++               Variable(name="b", value=2, unit="s")])])
++
++
++def report(dim, rec):
++    return Report(checks=[Check(name="format", answer="all", status="pass"),
++                          Check(name="dimensions", answer="x", status=dim),
++                          Check(name="recompute", answer="x", status=rec)])
++
++
++def row(family, cls, s_ok=True, l_ok=True):
++    dim, rec = {"verified": ("pass", "pass"), "numeric_only": ("not_applicable", "pass"),
++                "unchecked": ("not_applicable", "not_applicable")}[cls]
++    return dict(id=family, family=family, has_units=True, s_sol=SOL,
++                s_report=report(dim, rec), s_cls=cls, s_ok=s_ok, s_tokens=100, s_ms=10,
++                l_sol=SOL, l_ok=l_ok, l_tokens=200, l_ms=20, l_cls="verified")
++
++
++def rows(n_types=5, per_type=20):
++    return [row(f"t{i}", "verified") for i in range(n_types) for _ in range(per_type)]
++
++
++def test_calibration_skips_fail_and_counts_by_class():
++    data = [row("a", "verified"), row("a", "verified", s_ok=False),
++            row("b", "numeric_only")]
++    data.append({**row("c", "verified"), "s_cls": "fail"})
++    cal = calibration_from(data)
++    assert cal.counts[("small", "verified")] == (1, 2)
++    assert cal.counts[("small", "numeric_only")] == (1, 1)
++    assert ("small", "fail") not in cal.counts
++
++
++def test_strong_evidence_accepts_small_everywhere():
++    s = run_policy(rows(), target=0.9)
++    assert s["accepted_small"] == s["n"] and s["escalated"] == 0 and s["correct"] == s["n"]
++    assert s["cost"] == 100  # small tokens only
++
++
++def test_unreachable_target_skips_small_and_pays_only_large():
++    s = run_policy(rows(), target=0.99)
++    assert s["skipped"] == s["n"] and s["accepted_small"] == 0
++    assert s["cost"] == 400  # 2 * large tokens, no wasted small call
++
++
++def test_old_thresholds_escalate_unchecked_at_default_target():
++    data = rows(2, 10) + [row("u", "unchecked") for _ in range(5)]
++    s = run_policy(data, target=0.9, use_calibration=False)
++    assert s["escalated"] == 5
++
++
++def test_wrong_accepted_answers_are_counted():
++    data = rows(3, 20) + [row("w", "verified", s_ok=False)]
++    s = run_policy(data, target=0.9)
++    assert s["accepted_wrong"] == 1 and s["correct"] == s["n"] - 1
+-- 
+2.43.0
+

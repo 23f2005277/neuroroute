@@ -1,0 +1,22 @@
+{
+  "large:numeric_only": {
+    "correct": 26,
+    "total": 26
+  },
+  "large:verified": {
+    "correct": 112,
+    "total": 112
+  },
+  "small:numeric_only": {
+    "correct": 28,
+    "total": 28
+  },
+  "small:unchecked": {
+    "correct": 7,
+    "total": 7
+  },
+  "small:verified": {
+    "correct": 90,
+    "total": 91
+  }
+}
