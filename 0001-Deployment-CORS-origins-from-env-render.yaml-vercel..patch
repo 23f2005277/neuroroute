@@ -1,0 +1,110 @@
+From 333e932aca6c6bbc57a4ab3257ffffd26bfe7012 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Dec 2026 18:44:47 +0530
+Subject: [PATCH] Deployment: CORS origins from env, render.yaml, vercel.json
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UfiDKCzJziZ6VvkKwDTM6i
+---
+ .env.example               |  2 ++
+ backend/app/main.py        |  8 +++++++-
+ backend/tests/test_cors.py | 22 ++++++++++++++++++++++
+ frontend/vercel.json       |  1 +
+ render.yaml                | 15 +++++++++++++++
+ 5 files changed, 47 insertions(+), 1 deletion(-)
+ create mode 100644 backend/tests/test_cors.py
+ create mode 100644 frontend/vercel.json
+ create mode 100644 render.yaml
+
+diff --git a/.env.example b/.env.example
+index 6ec1fd2..09955f4 100644
+--- a/.env.example
++++ b/.env.example
+@@ -1,2 +1,4 @@
+ # Copy to .env and add your key. Never commit .env.
+ GROQ_API_KEY=
++# Deployed backend only: the frontend's URL (comma-separated). Default is http://localhost:5173
++# CORS_ORIGINS=https://your-app.vercel.app
+diff --git a/backend/app/main.py b/backend/app/main.py
+index d3d2538..a9ee644 100644
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -1,4 +1,5 @@
+ """NeuroRoute API. Run from the backend folder: uvicorn app.main:app --reload"""
++import os
+ from functools import lru_cache
+ 
+ from fastapi import Depends, FastAPI, HTTPException
+@@ -11,7 +12,12 @@ from .router.gate import Calibration
+ from .schemas import SolveRequest, SolveResponse
+ 
+ app = FastAPI(title="NeuroRoute")
+-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
++# Allowed browser origins. Deployed: set CORS_ORIGINS to the frontend URL (comma-separated).
++# CORS_ORIGIN_REGEX is optional, e.g. for Vercel preview URLs.
++_origins = [o.strip().rstrip("/") for o in
++            os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
++app.add_middleware(CORSMiddleware, allow_origins=_origins,
++                   allow_origin_regex=os.getenv("CORS_ORIGIN_REGEX") or None,
+                    allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+ 
+ 
+diff --git a/backend/tests/test_cors.py b/backend/tests/test_cors.py
+new file mode 100644
+index 0000000..a334837
+--- /dev/null
++++ b/backend/tests/test_cors.py
+@@ -0,0 +1,22 @@
++import importlib
++
++from fastapi.testclient import TestClient
++
++
++def preflight(monkeypatch, origins, origin):
++    monkeypatch.setenv("CORS_ORIGINS", origins)
++    from app import main
++    main = importlib.reload(main)
++    r = TestClient(main.app).options("/solve", headers={
++        "Origin": origin, "Access-Control-Request-Method": "POST",
++        "Access-Control-Request-Headers": "content-type"})
++    return r.headers.get("access-control-allow-origin")
++
++
++def test_configured_origin_allowed_with_trailing_slash(monkeypatch):
++    assert preflight(monkeypatch, "https://app.vercel.app/", "https://app.vercel.app") \
++        == "https://app.vercel.app"
++
++
++def test_other_origin_refused(monkeypatch):
++    assert preflight(monkeypatch, "https://app.vercel.app", "https://evil.example") is None
+diff --git a/frontend/vercel.json b/frontend/vercel.json
+new file mode 100644
+index 0000000..44fa605
+--- /dev/null
++++ b/frontend/vercel.json
+@@ -0,0 +1 @@
++{ "framework": "vite", "buildCommand": "npm run build", "outputDirectory": "dist" }
+diff --git a/render.yaml b/render.yaml
+new file mode 100644
+index 0000000..2f0ad39
+--- /dev/null
++++ b/render.yaml
+@@ -0,0 +1,15 @@
++services:
++  - type: web
++    name: neuroroute-api
++    runtime: python
++    plan: free
++    buildCommand: pip install -r backend/requirements.txt
++    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
++    healthCheckPath: /health
++    envVars:
++      - key: PYTHON_VERSION
++        value: 3.12.7
++      - key: GROQ_API_KEY
++        sync: false
++      - key: CORS_ORIGINS
++        sync: false
+-- 
+2.43.0
+
