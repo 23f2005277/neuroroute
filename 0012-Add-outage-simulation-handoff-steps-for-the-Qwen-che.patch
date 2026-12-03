@@ -1,0 +1,229 @@
+From b1daa944f16056eb03cf4e0d1f23c307c319f6e4 Mon Sep 17 00:00:00 2001
+From: Priyanshi Vasudev <priyanshi.vasudev612@gmail.com>
+Date: Thu, 3 Dec 2026 17:39:05 +0530
+Subject: [PATCH] Add outage simulation; handoff steps for the Qwen check
+
+scripts/outage_sim.py replays recorded answers through the real router with
+the small model down, the large model down, large quota ending, both down,
+and 30% random failures. It reports answered / correct / status counts and
+wrong answers split into labelled-sure and flagged. Cache only, no quota.
+6 tests. Handoff records how to run the Qwen check (smoke --model second on
+dev/test, never on the unseen set).
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UfiDKCzJziZ6VvkKwDTM6i
+---
+ HANDOFF.md                       |   3 +-
+ backend/scripts/outage_sim.py    | 113 +++++++++++++++++++++++++++++++
+ backend/tests/test_outage_sim.py |  65 ++++++++++++++++++
+ 3 files changed, 180 insertions(+), 1 deletion(-)
+ create mode 100644 backend/scripts/outage_sim.py
+ create mode 100644 backend/tests/test_outage_sim.py
+
+diff --git a/HANDOFF.md b/HANDOFF.md
+index ddfe8f7..4e60373 100644
+--- a/HANDOFF.md
++++ b/HANDOFF.md
+@@ -57,7 +57,8 @@ DONE: logs regenerated; evidence gate; repair off; salvage of duplicate-"value"
+    c. Check the large model's 24-hour tokens (`python -m scripts.retry_truncated --model large --split unseen` prints them), then `python -m scripts.smoke --model large --split unseen | tee results/unseen-large.txt` (about 50k tokens)
+    d. `python -m scripts.gate_study --split unseen | tee results/unseen-gate-study.txt`. Uses the FROZEN calibration table as it is; never rebuild calibration.json from unseen rows.
+    Salvage and the truncation retry are part of the frozen client; if a reply is truncated, `scripts.retry_truncated --split unseen --apply` is allowed. Report whatever comes out. Run once.
+-2. Test Qwen with real calls; simulate outages for failure-recovery metrics.
++2. QWEN (second model, qwen/qwen3.8-27b; exists on Groq as a Preview model, docs list strict JSON-schema mode): never run live yet. `python -m scripts.smoke --model second --split dev --limit 5` first; any rejected setting shows as `stopped: ... HTTP 400: <Groq message>`. Then the full dev and test splits (about 70k tokens). Do NOT run Qwen on the unseen set. Record: schema compliance, accuracy, tokens, and whether it agrees with large where small was wrong.
++   OUTAGES: `python -m scripts.outage_sim` (cache only) replays the router with small down, large down, large quota ending, both down, 30% random failures. Read `wrong+sure` (wrong answers labelled checked/likely); it should be 0. Limits: replays recorded answers, so it tests routing and fallback logic, not real network timing; the second model has no recorded answers, so it counts as unavailable. Real checks still worth doing once by hand: wrong API key (expect a 503 with a clear message) and no network.
+ 3. Evaluation view in the UI; deploy; demo video.
+ 4. DISCLOSURES.md: FastAPI, Uvicorn, Vue, Vite, AI-assisted question writing and code.
+ 5. Submit early on 6 Dec.
+diff --git a/backend/scripts/outage_sim.py b/backend/scripts/outage_sim.py
+new file mode 100644
+index 0000000..9b5bf8a
+--- /dev/null
++++ b/backend/scripts/outage_sim.py
+@@ -0,0 +1,113 @@
++"""Replay the router against simulated model outages. No API calls, no quota.
++
++Each model's recorded answers (from the cache) are served unless the scenario says the
++model is down, out of quota, or flaky. This tests the routing and fallback logic, not
++real network behaviour: latencies are the recorded ones, and a model with no recorded
++answer for a question (the second model, unless you ran it) counts as unavailable.
++
++    python -m scripts.outage_sim
++    python -m scripts.outage_sim --split calibration --target 0.95
++
++What to read in the table:
++  answered     the router returned an answer (otherwise it reported no model available)
++  wrong+sure   wrong answers labelled checked or likely. This is the number that matters.
++  wrong+flag   wrong answers labelled unverified, so the user was warned
++"""
++import argparse
++import asyncio
++import random
++from collections import Counter
++
++from app.config import ROOT
++from app.llm import GroqClient, ModelUnavailable, QuotaExhausted
++from app.router import NoModelAvailable, solve
++from app.router.gate import Calibration
++from app.schemas import AnswerField, ModelSolution, SolveRequest
++from app.scoring import score
++
++SCENARIOS = (
++    ("normal", {}),
++    ("small down", {"small": "down"}),
++    ("large down", {"large": "down"}),
++    ("large quota ends after 20 calls", {"large": ("quota", 20)}),
++    ("small and large down", {"small": "down", "large": "down"}),
++    ("30% random failures", {"small": ("flaky", 0.3), "large": ("flaky", 0.3)}),
++)
++
++
++class ReplayClient:
++    def __init__(self, base, spec, seed=0):
++        self.base, self.spec = base, spec
++        self.calls, self.rng = Counter(), random.Random(seed)
++
++    async def solve(self, key, question, fields):
++        self.calls[key] += 1
++        rule = self.spec.get(key)
++        if rule == "down":
++            raise ModelUnavailable(f"{key}: simulated outage")
++        if isinstance(rule, tuple) and rule[0] == "quota" and self.calls[key] > rule[1]:
++            raise QuotaExhausted(key, 3600)
++        if isinstance(rule, tuple) and rule[0] == "flaky" and self.rng.random() < rule[1]:
++            raise ModelUnavailable(f"{key}: simulated failure")
++        hit = self.base.cached(key, question, fields)
++        if hit is None:
++            raise ModelUnavailable(f"{key}: no recorded reply")
++        return hit
++
++
++async def run_scenario(spec, base, qs, keys, calibration, target):
++    client = ReplayClient(base, spec)
++    stats = Counter()
++    for q in qs:
++        request = SolveRequest(question=q["question"], answer_fields=q["answer_fields"],
++                               reliability_target=target)
++        try:
++            response = await solve(request, client, calibration=calibration)
++        except NoModelAvailable:
++            stats["unanswered"] += 1
++            continue
++        stats["answered"] += 1
++        stats[response.status] += 1
++        stats["large_called"] += any(s.node == "large_solver" for s in response.route)
++        stats["tokens"] += response.totals.tokens
++        right = score(ModelSolution(answers=response.answers), keys[q["id"]])
++        stats["correct"] += right
++        if not right:
++            stats["wrong_sure" if response.status in ("checked", "likely") else "wrong_flag"] += 1
++    return stats
++
++
++def table(rows):
++    print(f"{'scenario':34s} {'answered':>9s} {'correct':>8s} {'checked':>8s} {'likely':>7s} "
++          f"{'unverif.':>8s} {'wrong+sure':>10s} {'wrong+flag':>10s} {'large used':>10s}")
++    for name, s in rows:
++        n = s["answered"] + s["unanswered"]
++        print(f"{name:34s} {s['answered']:4d}/{n:<4d} {s['correct']:8d} {s['checked']:8d} "
++              f"{s['likely']:7d} {s['unverified']:8d} {s['wrong_sure']:10d} "
++              f"{s['wrong_flag']:10d} {s['large_called']:10d}")
++
++
++async def main() -> None:
++    from scripts.smoke import answer_keys, questions
++
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--split", choices=("dev", "test", "calibration", "all"),
++                        default="calibration")
++    parser.add_argument("--target", type=float, default=0.9)
++    args = parser.parse_args()
++
++    base, keys = GroqClient(), answer_keys()
++    calibration = Calibration.from_json(ROOT / "data" / "calibration.json")
++    qs = [q for q in questions(args.split)
++          if base.cached("small", q["question"], [AnswerField(**f) for f in q["answer_fields"]])]
++    if not qs:
++        raise SystemExit("No recorded small-model answers for this split.")
++    print(f"{len(qs)} questions, target {args.target}, frozen calibration table\n")
++    table([(name, await run_scenario(spec, base, qs, keys, calibration, args.target))
++           for name, spec in SCENARIOS])
++    print("\nRecorded answers are replayed, so this shows routing and fallback behaviour, "
++          "not real network timing. On the calibration split the table is in-sample.")
++
++
++if __name__ == "__main__":
++    asyncio.run(main())
+diff --git a/backend/tests/test_outage_sim.py b/backend/tests/test_outage_sim.py
+new file mode 100644
+index 0000000..c936507
+--- /dev/null
++++ b/backend/tests/test_outage_sim.py
+@@ -0,0 +1,65 @@
++import asyncio
++
++from app.llm import ModelUnavailable
++from app.schemas import LLMResult, ModelSolution
++from scripts.outage_sim import SCENARIOS, run_scenario
++
++
++def solution(value):
++    return ModelSolution(answers=[{
++        "name": "speed", "expression": "d/t", "value": value, "unit": "m/s",
++        "variables": [{"name": "d", "value": 180, "unit": "m"},
++                      {"name": "t", "value": 12, "unit": "s"}]}])
++
++
++class Base:
++    """Recorded answers: small is right on q1 and has an arithmetic slip on q2."""
++    replies = {("small", "q1"): 15, ("large", "q1"): 15, ("small", "q2"): 16, ("large", "q2"): 15}
++
++    def cached(self, key, question, fields):
++        value = self.replies.get((key, question))
++        return None if value is None else LLMResult(model=key, solution=solution(value),
++                                                    prompt_tokens=10, completion_tokens=5)
++
++
++QS = [{"id": q, "question": q, "answer_fields": [{"name": "speed", "unit": "m/s"}]}
++      for q in ("q1", "q2")]
++KEYS = {q: {"answers": [{"name": "speed", "value": 15, "unit": "m/s"}], "rel_tolerance": 0.01}
++        for q in ("q1", "q2")}
++
++
++def run(spec):
++    return asyncio.run(run_scenario(spec, Base(), QS, KEYS, None, 0.9))
++
++
++def test_normal_runs_answer_everything_correctly():
++    s = run({})
++    assert (s["answered"], s["correct"], s["checked"], s["wrong_sure"]) == (2, 2, 2, 0)
++    assert s["large_called"] == 1  # only the slipped answer escalates
++
++
++def test_small_down_is_covered_by_large():
++    s = run({"small": "down"})
++    assert (s["answered"], s["correct"], s["large_called"]) == (2, 2, 2)
++
++
++def test_large_down_flags_the_unverified_answer_instead_of_failing():
++    s = run({"large": "down"})
++    assert s["answered"] == 2 and s["checked"] == 1 and s["unverified"] == 1
++    assert s["wrong_flag"] == 1 and s["wrong_sure"] == 0  # warned, never confidently wrong
++
++
++def test_everything_down_reports_no_answer():
++    s = run({"small": "down", "large": "down"})
++    assert s["unanswered"] == 2 and s["answered"] == 0
++
++
++def test_quota_runs_out_midway():
++    s = run({"large": ("quota", 0)})
++    assert s["answered"] == 2 and s["unverified"] == 1
++
++
++def test_every_scenario_in_the_list_runs():
++    for _, spec in SCENARIOS:
++        s = run(spec)
++        assert s["answered"] + s["unanswered"] == 2
+-- 
+2.43.0
+

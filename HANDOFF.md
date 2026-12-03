@@ -69,3 +69,8 @@ DONE: logs regenerated; evidence gate; repair off; salvage of duplicate-"value" 
 ## Standing rules
 - Unseen-test discipline: do not change prompts or rules after seeing results on a set and still call it unseen.
 - Report limitations honestly; disclose AI tools in DISCLOSURES.md.
+
+Qwen3.8-27B is a Groq preview model, and the router supports it as an optional second opinion.
+It was tested on a dev sample under several settings. Its best usable rate was about 70% (10–11 of 15), with degenerate or off-format output.
+It is not used in any reported result, and the router runs fine without it.
+Small and large were the only models behind every reported number. The outage simulation shows what happens when a model fails: the answer is labelled unverified and no extra wrong answer gets through.
