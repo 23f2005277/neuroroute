@@ -1,0 +1,34 @@
+UNSEEN SET, frozen calibration table from /Users/priyanshivasudev/Desktop/snh/neuroroute/data/calibration.json
+Results are reported as they come. Nothing may be changed because of them.
+
+all: 30 questions
+  always small  26/30 correct, 30% cost
+  always large  30/30 correct, 100% cost
+  evidence gate @ 0.80   30/30    59% cost  small accepted  21  escalated   9  skipped   0  wrong accepted 0
+  evidence gate @ 0.85   30/30    59% cost  small accepted  21  escalated   9  skipped   0  wrong accepted 0
+  evidence gate @ 0.88   30/30    59% cost  small accepted  21  escalated   9  skipped   0  wrong accepted 0
+  evidence gate @ 0.90   30/30    59% cost  small accepted  21  escalated   9  skipped   0  wrong accepted 0
+  evidence gate @ 0.95   30/30    75% cost  small accepted  17  escalated  13  skipped   0  wrong accepted 0
+  evidence gate @ 0.99   30/30   100% cost  small accepted   0  escalated   0  skipped  30  wrong accepted 0
+
+new_topic (grouping fixed before the run): 11 questions
+  always small  11/11 correct, 32% cost
+  always large  11/11 correct, 103% cost
+  evidence gate @ 0.80   11/11    46% cost  small accepted   9  escalated   2  skipped   0  wrong accepted 0
+  evidence gate @ 0.85   11/11    46% cost  small accepted   9  escalated   2  skipped   0  wrong accepted 0
+  evidence gate @ 0.88   11/11    46% cost  small accepted   9  escalated   2  skipped   0  wrong accepted 0
+  evidence gate @ 0.90   11/11    46% cost  small accepted   9  escalated   2  skipped   0  wrong accepted 0
+  evidence gate @ 0.95   11/11    90% cost  small accepted   5  escalated   6  skipped   0  wrong accepted 0
+  evidence gate @ 0.99   11/11   103% cost  small accepted   0  escalated   0  skipped  11  wrong accepted 0
+
+topic_seen_before (grouping fixed before the run): 19 questions
+  always small  15/19 correct, 30% cost
+  always large  19/19 correct, 98% cost
+  evidence gate @ 0.80   19/19    66% cost  small accepted  12  escalated   7  skipped   0  wrong accepted 0
+  evidence gate @ 0.85   19/19    66% cost  small accepted  12  escalated   7  skipped   0  wrong accepted 0
+  evidence gate @ 0.88   19/19    66% cost  small accepted  12  escalated   7  skipped   0  wrong accepted 0
+  evidence gate @ 0.90   19/19    66% cost  small accepted  12  escalated   7  skipped   0  wrong accepted 0
+  evidence gate @ 0.95   19/19    66% cost  small accepted  12  escalated   7  skipped   0  wrong accepted 0
+  evidence gate @ 0.99   19/19    98% cost  small accepted   0  escalated   0  skipped  19  wrong accepted 0
+
+Cost is relative to always-large on the same rows. Group sizes are small: read differences of one or two questions as noise.
