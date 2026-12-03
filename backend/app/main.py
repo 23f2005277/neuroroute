@@ -1,4 +1,5 @@
 """NeuroRoute API. Run from the backend folder: uvicorn app.main:app --reload"""
+import os
 from functools import lru_cache
 
 from fastapi import Depends, FastAPI, HTTPException
@@ -11,7 +12,12 @@ from .router.gate import Calibration
 from .schemas import SolveRequest, SolveResponse
 
 app = FastAPI(title="NeuroRoute")
-app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173"],
+# Allowed browser origins. Deployed: set CORS_ORIGINS to the frontend URL (comma-separated).
+# CORS_ORIGIN_REGEX is optional, e.g. for Vercel preview URLs.
+_origins = [o.strip().rstrip("/") for o in
+            os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
+app.add_middleware(CORSMiddleware, allow_origins=_origins,
+                   allow_origin_regex=os.getenv("CORS_ORIGIN_REGEX") or None,
                    allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
 
