@@ -1,0 +1,356 @@
+{
+ "generated": "2026-12-03T13:06:14+00:00",
+ "commit": "2d6cc32",
+ "price_ratio": 2.0,
+ "default_target": 0.9,
+ "calibration": [
+  {
+   "model": "large",
+   "evidence": "numeric_only",
+   "correct": 26,
+   "n": 26,
+   "lower_bound": 0.906
+  },
+  {
+   "model": "large",
+   "evidence": "verified",
+   "correct": 112,
+   "n": 112,
+   "lower_bound": 0.976
+  },
+  {
+   "model": "small",
+   "evidence": "numeric_only",
+   "correct": 28,
+   "n": 28,
+   "lower_bound": 0.912
+  },
+  {
+   "model": "small",
+   "evidence": "unchecked",
+   "correct": 7,
+   "n": 7,
+   "lower_bound": 0.721
+  },
+  {
+   "model": "small",
+   "evidence": "verified",
+   "correct": 90,
+   "n": 91,
+   "lower_bound": 0.952
+  }
+ ],
+ "sets": [
+  {
+   "label": "Development (140 questions)",
+   "note": "Each problem type is judged by a table built from the other types.",
+   "n": 140,
+   "always_small": {
+    "correct": 135,
+    "cost": 27.7
+   },
+   "always_large": {
+    "correct": 139,
+    "cost": 100.0
+   },
+   "gate": [
+    {
+     "target": 0.8,
+     "correct": 139,
+     "n": 140,
+     "cost": 44.5,
+     "small_accepted": 119,
+     "escalated": 21,
+     "skipped": 0,
+     "wrong_accepted": 1
+    },
+    {
+     "target": 0.85,
+     "correct": 139,
+     "n": 140,
+     "cost": 55.8,
+     "small_accepted": 105,
+     "escalated": 35,
+     "skipped": 0,
+     "wrong_accepted": 1
+    },
+    {
+     "target": 0.88,
+     "correct": 139,
+     "n": 140,
+     "cost": 55.8,
+     "small_accepted": 105,
+     "escalated": 35,
+     "skipped": 0,
+     "wrong_accepted": 1
+    },
+    {
+     "target": 0.9,
+     "correct": 139,
+     "n": 140,
+     "cost": 63.6,
+     "small_accepted": 93,
+     "escalated": 47,
+     "skipped": 0,
+     "wrong_accepted": 1
+    },
+    {
+     "target": 0.95,
+     "correct": 139,
+     "n": 140,
+     "cost": 91.9,
+     "small_accepted": 23,
+     "escalated": 30,
+     "skipped": 87,
+     "wrong_accepted": 1
+    },
+    {
+     "target": 0.99,
+     "correct": 140,
+     "n": 140,
+     "cost": 100.0,
+     "small_accepted": 0,
+     "escalated": 0,
+     "skipped": 140,
+     "wrong_accepted": 0
+    }
+   ]
+  },
+  {
+   "label": "Unseen (30 questions)",
+   "note": "Run once with the frozen rules and calibration table.",
+   "n": 30,
+   "always_small": {
+    "correct": 26,
+    "cost": 30.4
+   },
+   "always_large": {
+    "correct": 30,
+    "cost": 100.0
+   },
+   "gate": [
+    {
+     "target": 0.8,
+     "correct": 30,
+     "n": 30,
+     "cost": 59.0,
+     "small_accepted": 21,
+     "escalated": 9,
+     "skipped": 0,
+     "wrong_accepted": 0
+    },
+    {
+     "target": 0.85,
+     "correct": 30,
+     "n": 30,
+     "cost": 59.0,
+     "small_accepted": 21,
+     "escalated": 9,
+     "skipped": 0,
+     "wrong_accepted": 0
+    },
+    {
+     "target": 0.88,
+     "correct": 30,
+     "n": 30,
+     "cost": 59.0,
+     "small_accepted": 21,
+     "escalated": 9,
+     "skipped": 0,
+     "wrong_accepted": 0
+    },
+    {
+     "target": 0.9,
+     "correct": 30,
+     "n": 30,
+     "cost": 59.0,
+     "small_accepted": 21,
+     "escalated": 9,
+     "skipped": 0,
+     "wrong_accepted": 0
+    },
+    {
+     "target": 0.95,
+     "correct": 30,
+     "n": 30,
+     "cost": 74.9,
+     "small_accepted": 17,
+     "escalated": 13,
+     "skipped": 0,
+     "wrong_accepted": 0
+    },
+    {
+     "target": 0.99,
+     "correct": 30,
+     "n": 30,
+     "cost": 100.0,
+     "small_accepted": 0,
+     "escalated": 0,
+     "skipped": 30,
+     "wrong_accepted": 0
+    }
+   ],
+   "groups": [
+    {
+     "label": "New topics",
+     "note": "",
+     "n": 11,
+     "always_small": {
+      "correct": 11,
+      "cost": 30.7
+     },
+     "always_large": {
+      "correct": 11,
+      "cost": 100.0
+     },
+     "gate": [
+      {
+       "target": 0.8,
+       "correct": 11,
+       "n": 11,
+       "cost": 44.7,
+       "small_accepted": 9,
+       "escalated": 2,
+       "skipped": 0,
+       "wrong_accepted": 0
+      },
+      {
+       "target": 0.85,
+       "correct": 11,
+       "n": 11,
+       "cost": 44.7,
+       "small_accepted": 9,
+       "escalated": 2,
+       "skipped": 0,
+       "wrong_accepted": 0
+      },
+      {
+       "target": 0.88,
+       "correct": 11,
+       "n": 11,
+       "cost": 44.7,
+       "small_accepted": 9,
+       "escalated": 2,
+       "skipped": 0,
+       "wrong_accepted": 0
+      },
+      {
+       "target": 0.9,
+       "correct": 11,
+       "n": 11,
+       "cost": 44.7,
+       "small_accepted": 9,
+       "escalated": 2,
+       "skipped": 0,
+       "wrong_accepted": 0
+      },
+      {
+       "target": 0.95,
+       "correct": 11,
+       "n": 11,
+       "cost": 86.8,
+       "small_accepted": 5,
+       "escalated": 6,
+       "skipped": 0,
+       "wrong_accepted": 0
+      },
+      {
+       "target": 0.99,
+       "correct": 11,
+       "n": 11,
+       "cost": 100.0,
+       "small_accepted": 0,
+       "escalated": 0,
+       "skipped": 11,
+       "wrong_accepted": 0
+      }
+     ]
+    },
+    {
+     "label": "Topics seen before",
+     "note": "",
+     "n": 19,
+     "always_small": {
+      "correct": 15,
+      "cost": 30.1
+     },
+     "always_large": {
+      "correct": 19,
+      "cost": 100.0
+     },
+     "gate": [
+      {
+       "target": 0.8,
+       "correct": 19,
+       "n": 19,
+       "cost": 67.6,
+       "small_accepted": 12,
+       "escalated": 7,
+       "skipped": 0,
+       "wrong_accepted": 0
+      },
+      {
+       "target": 0.85,
+       "correct": 19,
+       "n": 19,
+       "cost": 67.6,
+       "small_accepted": 12,
+       "escalated": 7,
+       "skipped": 0,
+       "wrong_accepted": 0
+      },
+      {
+       "target": 0.88,
+       "correct": 19,
+       "n": 19,
+       "cost": 67.6,
+       "small_accepted": 12,
+       "escalated": 7,
+       "skipped": 0,
+       "wrong_accepted": 0
+      },
+      {
+       "target": 0.9,
+       "correct": 19,
+       "n": 19,
+       "cost": 67.6,
+       "small_accepted": 12,
+       "escalated": 7,
+       "skipped": 0,
+       "wrong_accepted": 0
+      },
+      {
+       "target": 0.95,
+       "correct": 19,
+       "n": 19,
+       "cost": 67.6,
+       "small_accepted": 12,
+       "escalated": 7,
+       "skipped": 0,
+       "wrong_accepted": 0
+      },
+      {
+       "target": 0.99,
+       "correct": 19,
+       "n": 19,
+       "cost": 100.0,
+       "small_accepted": 0,
+       "escalated": 0,
+       "skipped": 19,
+       "wrong_accepted": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "limits": [
+  "Calibration uses 10 templated problem types; the development numbers are not a guarantee for other kinds of question.",
+  "Reliability above about 95% cannot be certified from this much data: the best bound is 0.952 for the small model and 0.976 for the large one.",
+  "On the unseen set, 21 small answers were accepted with 0 errors. That supports a lower bound near 0.89, not 1.0.",
+  "The unseen questions were drafted with AI help and only 11 of 30 are new topics.",
+  "Rejected or recovered replies are counted as 0 tokens, so the small model's cost is understated by roughly 2 points.",
+  "The study does not model the large model falling through to the second model.",
+  "One wrong answer was accepted in development (Q66): a verifier blind spot."
+ ]
+}

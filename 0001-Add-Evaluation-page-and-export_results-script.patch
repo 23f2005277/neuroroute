@@ -1,0 +1,345 @@
+From 1cad9ab803075de95588d73f1d7c86b4b3c97b80 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Dec 2026 18:34:04 +0530
+Subject: [PATCH] Add Evaluation page and export_results script
+
+The page reads frontend/public/results.json, written from cached runs by
+python -m scripts.export_results (frozen table for the unseen set).
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01UfiDKCzJziZ6VvkKwDTM6i
+---
+ backend/scripts/export_results.py      | 108 +++++++++++++++++++++
+ backend/tests/test_export_results.py   |  18 ++++
+ frontend/src/App.vue                   |  11 ++-
+ frontend/src/components/Evaluation.vue | 126 +++++++++++++++++++++++++
+ frontend/src/style.css                 |  14 +++
+ 5 files changed, 276 insertions(+), 1 deletion(-)
+ create mode 100644 backend/scripts/export_results.py
+ create mode 100644 backend/tests/test_export_results.py
+ create mode 100644 frontend/src/components/Evaluation.vue
+
+diff --git a/backend/scripts/export_results.py b/backend/scripts/export_results.py
+new file mode 100644
+index 0000000..cc76f50
+--- /dev/null
++++ b/backend/scripts/export_results.py
+@@ -0,0 +1,108 @@
++"""Write frontend/public/results.json for the Evaluation page. No API calls, no quota.
++
++Usage (from the backend folder):
++    python -m scripts.export_results
++
++Replays the router from cached answers, exactly as gate_study does:
++  * development: the 140 calibration questions, each problem type judged by a
++    table built from the OTHER types.
++  * unseen: the 30 held-out questions, judged by the FROZEN calibration table
++    (data/calibration.json). The unseen split is refused if the rules changed.
++Nothing here changes any rule. It only reads and summarises.
++"""
++import argparse
++import json
++import statistics
++import subprocess
++from datetime import datetime, timezone
++
++from app.config import ROOT
++from app.router.gate import Calibration
++from scripts.gate_study import DEFAULT_TARGETS, PRICE_RATIO, build_rows, run_policy
++
++OUT = ROOT / "frontend" / "public" / "results.json"
++LIMITS = [
++    "Calibration uses 10 templated problem types; the development numbers are not a "
++    "guarantee for other kinds of question.",
++    "Reliability above about 95% cannot be certified from this much data: the best "
++    "bound is 0.952 for the small model and 0.976 for the large one.",
++    "On the unseen set, 21 small answers were accepted with 0 errors. That supports a "
++    "lower bound near 0.89, not 1.0.",
++    "The unseen questions were drafted with AI help and only 11 of 30 are new topics.",
++    "Rejected or recovered replies are counted as 0 tokens, so the small model's cost "
++    "is understated by roughly 2 points.",
++    "The study does not model the large model falling through to the second model.",
++    "One wrong answer was accepted in development (Q66): a verifier blind spot.",
++]
++
++
++def policy_rows(rows, targets, base, fixed):
++    out = []
++    for target in targets:
++        s = run_policy(rows, target, fixed=fixed)
++        out.append(dict(target=target, correct=s["correct"], n=s["n"],
++                        cost=round(100 * s["cost"] / base, 1),
++                        small_accepted=s["accepted_small"], escalated=s["escalated"],
++                        skipped=s["skipped"], wrong_accepted=s["accepted_wrong"]))
++    return out
++
++
++def summarize(rows, targets, fixed=None, label="", note=""):
++    n = len(rows)
++    base = PRICE_RATIO * statistics.mean(r["l_tokens"] for r in rows)
++    return dict(
++        label=label, note=note, n=n,
++        always_small=dict(correct=sum(r["s_ok"] for r in rows),
++                          cost=round(100 * statistics.mean(r["s_tokens"] for r in rows) / base, 1)),
++        always_large=dict(correct=sum(r["l_ok"] for r in rows), cost=100.0),
++        gate=policy_rows(rows, targets, base, fixed))
++
++
++def calibration_table(cal):
++    from app.router.gate import wilson_lower
++    return [dict(model=m, evidence=c, correct=k, n=n, lower_bound=round(wilson_lower(k, n), 3))
++            for (m, c), (k, n) in sorted(cal.counts.items())]
++
++
++def commit():
++    try:
++        return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"],
++                                       cwd=ROOT, text=True).strip()
++    except Exception:
++        return None
++
++
++def main():
++    from app.llm import GroqClient
++    from scripts.smoke import answer_keys, questions
++
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--targets", nargs="+", type=float, default=list(DEFAULT_TARGETS))
++    args = parser.parse_args()
++    keys, client = answer_keys(), GroqClient()
++
++    dev = build_rows(client, keys, questions("calibration"))
++    unseen = build_rows(client, keys, questions("unseen"))
++    frozen = Calibration.from_json(ROOT / "data" / "calibration.json")
++    groups = json.loads((ROOT / "data" / "unseen_groups.json").read_text())
++
++    sets = [summarize(dev, args.targets, label="Development (140 questions)",
++                      note="Each problem type is judged by a table built from the other types.")]
++    unseen_set = summarize(unseen, args.targets, fixed=frozen, label="Unseen (30 questions)",
++                           note="Run once with the frozen rules and calibration table.")
++    unseen_set["groups"] = [
++        summarize([r for r in unseen if r["id"] in set(groups[g])], args.targets, fixed=frozen,
++                  label=title)
++        for g, title in (("new_topic", "New topics"), ("topic_seen_before", "Topics seen before"))]
++    sets.append(unseen_set)
++
++    data = dict(generated=datetime.now(timezone.utc).isoformat(timespec="seconds"),
++                commit=commit(), price_ratio=PRICE_RATIO, default_target=0.90,
++                calibration=calibration_table(frozen), sets=sets, limits=LIMITS)
++    OUT.parent.mkdir(parents=True, exist_ok=True)
++    OUT.write_text(json.dumps(data, indent=1) + "\n")
++    print(f"wrote {OUT}")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/backend/tests/test_export_results.py b/backend/tests/test_export_results.py
+new file mode 100644
+index 0000000..76d1ad0
+--- /dev/null
++++ b/backend/tests/test_export_results.py
+@@ -0,0 +1,18 @@
++from scripts.export_results import calibration_table, summarize
++from app.router.gate import Calibration
++from tests.test_gate_study import rows
++
++
++def test_summarize_shapes_and_cost_baseline():
++    s = summarize(rows(), [0.9, 0.99], label="x")
++    assert s["n"] == 100
++    assert s["always_large"] == dict(correct=100, cost=100.0)
++    assert [g["target"] for g in s["gate"]] == [0.9, 0.99]
++    assert all(g["small_accepted"] + g["escalated"] + g["skipped"] == 100 for g in s["gate"])
++
++
++def test_calibration_table_has_lower_bound():
++    t = calibration_table(Calibration(counts={("small", "verified"): (90, 91)}))
++    assert t == [dict(model="small", evidence="verified", correct=90, n=91,
++                      lower_bound=t[0]["lower_bound"])]
++    assert 0.9 < t[0]["lower_bound"] < 0.99
+diff --git a/frontend/src/App.vue b/frontend/src/App.vue
+index 26fb1d3..07e013a 100644
+--- a/frontend/src/App.vue
++++ b/frontend/src/App.vue
+@@ -4,6 +4,9 @@ import { solve } from './api'
+ import examples from './examples'
+ import ResultPanel from './components/ResultPanel.vue'
+ import RouteGraph from './components/RouteGraph.vue'
++import Evaluation from './components/Evaluation.vue'
++
++const view = ref('solve')
+ 
+ const form = reactive({ question: '', fields: [{ name: '', unit: '' }], target: 0.9 })
+ const result = ref(null)
+@@ -46,7 +49,13 @@ async function submit() {
+     <p>Starts with a small model, checks its work, and escalates only when needed.</p>
+   </header>
+ 
+-  <main>
++  <nav class="tabs" aria-label="Pages">
++    <button type="button" class="chip" :class="{ on: view === 'solve' }" @click="view = 'solve'">Solve</button>
++    <button type="button" class="chip" :class="{ on: view === 'eval' }" @click="view = 'eval'">Evaluation</button>
++  </nav>
++
++  <Evaluation v-if="view === 'eval'" />
++  <main v-else>
+     <section class="card">
+       <div class="examples">
+         <span class="muted">Try:</span>
+diff --git a/frontend/src/components/Evaluation.vue b/frontend/src/components/Evaluation.vue
+new file mode 100644
+index 0000000..4907a58
+--- /dev/null
++++ b/frontend/src/components/Evaluation.vue
+@@ -0,0 +1,126 @@
++<script setup>
++import { computed, onMounted, ref } from 'vue'
++
++const data = ref(null)
++const missing = ref(false)
++const setIndex = ref(0)
++const target = ref(0.9)
++
++onMounted(async () => {
++  try {
++    const response = await fetch(`${import.meta.env.BASE_URL}results.json`)
++    if (!response.ok) throw new Error('missing')
++    data.value = await response.json()
++    target.value = data.value.default_target
++  } catch {
++    missing.value = true
++  }
++})
++
++const current = computed(() => data.value?.sets[setIndex.value])
++const targets = computed(() => current.value?.gate.map((g) => g.target) ?? [])
++const rowFor = (set, t) => set.gate.find((g) => g.target === t) ?? set.gate[0]
++const selected = computed(() => current.value && rowFor(current.value, target.value))
++const pct = (k, n) => `${Math.round((100 * k) / n)}%`
++</script>
++
++<template>
++  <p v-if="missing" class="card muted">
++    No results file yet. From the backend folder run
++    <code>python -m scripts.export_results</code>, then reload.
++  </p>
++  <p v-else-if="!data" class="card muted">Loading results…</p>
++
++  <div v-else class="eval">
++    <section class="card">
++      <div class="examples">
++        <button v-for="(s, i) in data.sets" :key="s.label" type="button" class="chip"
++                :aria-pressed="i === setIndex" :class="{ on: i === setIndex }"
++                @click="setIndex = i">{{ s.label }}</button>
++      </div>
++      <p class="muted">{{ current.note }}</p>
++
++      <label for="eval-target">Reliability target: {{ Math.round(target * 100) }}%</label>
++      <div class="examples">
++        <button v-for="t in targets" :key="t" type="button" class="chip"
++                :class="{ on: t === target }" @click="target = t">{{ Math.round(t * 100) }}%</button>
++      </div>
++
++      <div class="tiles">
++        <div class="tile"><span class="muted">Always small</span>
++          <strong>{{ pct(current.always_small.correct, current.n) }} right</strong>
++          <span class="muted">{{ current.always_small.cost }}% cost</span></div>
++        <div class="tile"><span class="muted">Always large</span>
++          <strong>{{ pct(current.always_large.correct, current.n) }} right</strong>
++          <span class="muted">100% cost</span></div>
++        <div class="tile accent"><span class="muted">NeuroRoute at {{ Math.round(target * 100) }}%</span>
++          <strong>{{ selected.correct }}/{{ selected.n }} right</strong>
++          <span class="muted">{{ selected.cost }}% cost</span></div>
++      </div>
++      <p class="muted">
++        Of {{ selected.n }} questions: {{ selected.small_accepted }} answered by the small
++        model, {{ selected.escalated }} escalated to the large model,
++        {{ selected.skipped }} sent straight to large. Wrong small answers accepted:
++        {{ selected.wrong_accepted }}.
++      </p>
++    </section>
++
++    <section class="card">
++      <h2>All targets</h2>
++      <table>
++        <thead><tr><th>Target</th><th>Correct</th><th>Cost</th><th>Small</th><th>Escal.</th>
++          <th>Skipped</th><th>Wrong acc.</th></tr></thead>
++        <tbody>
++          <tr v-for="g in current.gate" :key="g.target" :class="{ on: g.target === target }">
++            <td>{{ Math.round(g.target * 100) }}%</td><td>{{ g.correct }}/{{ g.n }}</td>
++            <td>
++              <span class="bar" :style="{ width: Math.min(g.cost, 100) + '%' }" />
++              {{ g.cost }}%
++            </td>
++            <td>{{ g.small_accepted }}</td><td>{{ g.escalated }}</td>
++            <td>{{ g.skipped }}</td><td>{{ g.wrong_accepted }}</td>
++          </tr>
++        </tbody>
++      </table>
++      <p class="muted">Cost is relative to always using the large model (small tokens + 2 × large tokens).</p>
++
++      <template v-if="current.groups">
++        <h2>By topic</h2>
++        <table>
++          <thead><tr><th>Group</th><th>Questions</th><th>Correct</th><th>Cost</th><th>Wrong acc.</th></tr></thead>
++          <tbody>
++            <tr v-for="g in current.groups" :key="g.label">
++              <td>{{ g.label }}</td><td>{{ g.n }}</td>
++              <td>{{ rowFor(g, target).correct }}/{{ g.n }}</td>
++              <td>{{ rowFor(g, target).cost }}%</td><td>{{ rowFor(g, target).wrong_accepted }}</td>
++            </tr>
++          </tbody>
++        </table>
++        <p class="muted">Groups are small: treat a difference of one or two questions as noise.</p>
++      </template>
++    </section>
++
++    <section class="card">
++      <h2>Why a small answer is accepted</h2>
++      <p class="muted">
++        An answer is accepted when the lower end of a 95% interval on how often that model is
++        right, for answers with this much evidence, reaches your target.
++      </p>
++      <table>
++        <thead><tr><th>Model</th><th>Evidence</th><th>Right</th><th>Lower bound</th></tr></thead>
++        <tbody>
++          <tr v-for="c in data.calibration" :key="c.model + c.evidence">
++            <td>{{ c.model }}</td><td>{{ c.evidence.replace('_', ' ') }}</td>
++            <td>{{ c.correct }}/{{ c.n }}</td><td>{{ c.lower_bound }}</td>
++          </tr>
++        </tbody>
++      </table>
++    </section>
++
++    <section class="card">
++      <h2>What these results do not show</h2>
++      <ul class="limits"><li v-for="l in data.limits" :key="l">{{ l }}</li></ul>
++      <p class="muted">Generated {{ data.generated }}<span v-if="data.commit"> at commit {{ data.commit }}</span>.</p>
++    </section>
++  </div>
++</template>
+diff --git a/frontend/src/style.css b/frontend/src/style.css
+index f825c2e..74d5d3c 100644
+--- a/frontend/src/style.css
++++ b/frontend/src/style.css
+@@ -59,3 +59,17 @@ code { display: block; overflow-x: auto; background: var(--bg); border-radius: 6
+ .check.fail { color: var(--bad); }
+ .problem { margin: 8px 0 0; font-size: 0.82rem; color: var(--muted); overflow-wrap: anywhere; }
+ .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
++.eval { display: grid; gap: 20px; }
++.eval .card h2 { margin: 18px 0 8px; } .eval .card h2:first-child { margin-top: 0; }
++.chip.on { background: var(--accent); color: var(--card); border-color: var(--accent); }
++.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0 8px; }
++.tile { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
++.tile.accent { border-color: var(--accent); }
++.tile strong { font-size: 1.2rem; }
++table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
++th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
++th { color: var(--muted); font-weight: 600; }
++tr.on td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
++.bar { display: inline-block; height: 8px; max-width: 60px; border-radius: 4px; background: var(--accent); margin-right: 6px; }
++.limits { margin: 0; padding-left: 1.2rem; } .limits li { margin: 4px 0; font-size: 0.9rem; }
++.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+-- 
+2.43.0
+
