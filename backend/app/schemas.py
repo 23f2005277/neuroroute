@@ -75,6 +75,8 @@ class LLMResult(Strict):
     completion_tokens: int = 0
     latency_ms: int = 0  # latency of the original API request, kept on cache hits
     cached: bool = False
+    # True when the answer was recovered from a rejected reply (see llm/salvage.py).
+    salvaged: bool = False
 
     @property
     def total_tokens(self) -> int:

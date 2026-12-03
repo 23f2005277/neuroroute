@@ -10,6 +10,7 @@ from pydantic import ValidationError
 from ..config import MODELS, ModelSpec, Settings
 from ..schemas import AnswerField, LLMResult, ModelSolution
 from .prompts import PROMPT_VERSION, build_messages
+from .salvage import salvage
 from .store import Store
 
 
@@ -146,6 +147,10 @@ class GroqClient:
                         await self._sleep(2 ** attempt)
                     continue
                 if code == 400 and "json_validate_failed" in response.text:
+                    solution = salvage(response.text)
+                    if solution is not None:
+                        return LLMResult(model=model, solution=solution, salvaged=True,
+                                         raw=response.text[:2000], latency_ms=latency)
                     return LLMResult(model=model, error="invalid_output_rejected",
                                      raw=response.text[:2000], latency_ms=latency)
                 raise ModelUnavailable(f"{model}: HTTP {code}: {response.text[:300]}")

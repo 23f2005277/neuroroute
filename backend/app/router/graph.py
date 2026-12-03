@@ -56,7 +56,9 @@ async def solve(request: SolveRequest, client,
         route.append(RouteStep(
             node=f"{key}_solver", result="error" if result.error else "ok",
             tokens=result.total_tokens, latency_ms=result.latency_ms,
-            cached=result.cached, detail=result.error or result.model,
+            cached=result.cached,
+            detail=result.error or (f"{result.model} (recovered from a duplicated value key)"
+                                    if result.salvaged else result.model),
             est_cost_usd=MODELS[key].estimated_cost(result.prompt_tokens,
                                                     result.completion_tokens)))
         if result.solution is None:
