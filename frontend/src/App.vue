@@ -4,6 +4,9 @@ import { solve } from './api'
 import examples from './examples'
 import ResultPanel from './components/ResultPanel.vue'
 import RouteGraph from './components/RouteGraph.vue'
+import Evaluation from './components/Evaluation.vue'
+
+const view = ref('solve')
 
 const form = reactive({ question: '', fields: [{ name: '', unit: '' }], target: 0.9 })
 const result = ref(null)
@@ -46,7 +49,13 @@ async function submit() {
     <p>Starts with a small model, checks its work, and escalates only when needed.</p>
   </header>
 
-  <main>
+  <nav class="tabs" aria-label="Pages">
+    <button type="button" class="chip" :class="{ on: view === 'solve' }" @click="view = 'solve'">Solve</button>
+    <button type="button" class="chip" :class="{ on: view === 'eval' }" @click="view = 'eval'">Evaluation</button>
+  </nav>
+
+  <Evaluation v-if="view === 'eval'" />
+  <main v-else>
     <section class="card">
       <div class="examples">
         <span class="muted">Try:</span>

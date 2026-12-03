@@ -59,3 +59,17 @@ code { display: block; overflow-x: auto; background: var(--bg); border-radius: 6
 .check.fail { color: var(--bad); }
 .problem { margin: 8px 0 0; font-size: 0.82rem; color: var(--muted); overflow-wrap: anywhere; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.eval { display: grid; gap: 20px; }
+.eval .card h2 { margin: 18px 0 8px; } .eval .card h2:first-child { margin-top: 0; }
+.chip.on { background: var(--accent); color: var(--card); border-color: var(--accent); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0 8px; }
+.tile { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.tile.accent { border-color: var(--accent); }
+.tile strong { font-size: 1.2rem; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; }
+tr.on td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.bar { display: inline-block; height: 8px; max-width: 60px; border-radius: 4px; background: var(--accent); margin-right: 6px; }
+.limits { margin: 0; padding-left: 1.2rem; } .limits li { margin: 4px 0; font-size: 0.9rem; }
+.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
