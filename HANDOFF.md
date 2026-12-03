@@ -57,7 +57,8 @@ DONE: logs regenerated; evidence gate; repair off; salvage of duplicate-"value" 
    c. Check the large model's 24-hour tokens (`python -m scripts.retry_truncated --model large --split unseen` prints them), then `python -m scripts.smoke --model large --split unseen | tee results/unseen-large.txt` (about 50k tokens)
    d. `python -m scripts.gate_study --split unseen | tee results/unseen-gate-study.txt`. Uses the FROZEN calibration table as it is; never rebuild calibration.json from unseen rows.
    Salvage and the truncation retry are part of the frozen client; if a reply is truncated, `scripts.retry_truncated --split unseen --apply` is allowed. Report whatever comes out. Run once.
-2. Test Qwen with real calls; simulate outages for failure-recovery metrics.
+2. QWEN (second model, qwen/qwen3.8-27b; exists on Groq as a Preview model, docs list strict JSON-schema mode): never run live yet. `python -m scripts.smoke --model second --split dev --limit 5` first; any rejected setting shows as `stopped: ... HTTP 400: <Groq message>`. Then the full dev and test splits (about 70k tokens). Do NOT run Qwen on the unseen set. Record: schema compliance, accuracy, tokens, and whether it agrees with large where small was wrong.
+   OUTAGES: `python -m scripts.outage_sim` (cache only) replays the router with small down, large down, large quota ending, both down, 30% random failures. Read `wrong+sure` (wrong answers labelled checked/likely); it should be 0. Limits: replays recorded answers, so it tests routing and fallback logic, not real network timing; the second model has no recorded answers, so it counts as unavailable. Real checks still worth doing once by hand: wrong API key (expect a 503 with a clear message) and no network.
 3. Evaluation view in the UI; deploy; demo video.
 4. DISCLOSURES.md: FastAPI, Uvicorn, Vue, Vite, AI-assisted question writing and code.
 5. Submit early on 6 Dec.
