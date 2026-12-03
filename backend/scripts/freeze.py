@@ -58,6 +58,18 @@ def _commit(root: Path) -> str:
         return "unknown"
 
 
+def require_frozen() -> None:
+    """Stop unless the rules match the recorded freeze. Called before any use of
+    the unseen set, because results are only unseen if nothing changed first."""
+    path = ROOT / MANIFEST
+    if not path.exists():
+        raise SystemExit("The unseen set needs a freeze first: python -m scripts.freeze --write")
+    problems = changes(ROOT, json.loads(path.read_text()))
+    if problems:
+        raise SystemExit("Refusing to use the unseen set: rules changed since the freeze.\n  "
+                         + "\n  ".join(problems) + "\nRun python -m scripts.freeze for details.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true", help="record the current files")

@@ -22,12 +22,12 @@ from app.router.gate import Calibration, evidence_class
 from app.schemas import AnswerField
 from app.scoring import score
 from app.verifiers import verify
-from scripts.smoke import load, questions
+from scripts.smoke import answer_keys, questions
 
 
 def build(models, split):
     client = GroqClient()
-    keys = {k["id"]: k for k in load("answers.jsonl")}
+    keys = answer_keys()
     counts: dict = defaultdict(lambda: [0, 0])  # (model, class) -> [k, n]
     seen: dict = defaultdict(int)
     missing: dict = defaultdict(int)

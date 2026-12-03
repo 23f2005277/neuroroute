@@ -14,7 +14,7 @@ from app.config import MODELS
 from app.llm import GroqClient, LLMError, ModelUnavailable
 from app.schemas import AnswerField, ModelSolution, SolveRequest
 from app.scoring import score
-from scripts.smoke import load, questions
+from scripts.smoke import answer_keys, questions
 
 
 class Replay:
@@ -47,13 +47,13 @@ async def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--target", type=float, default=0.9)
-    parser.add_argument("--split", choices=("dev", "test", "calibration", "all"), default="all")
+    parser.add_argument("--split", choices=("dev", "test", "calibration", "all", "unseen"), default="all")
     args = parser.parse_args()
     client = GroqClient()
     if not args.live:
         client = Replay(client)
 
-    keys = {k["id"]: k for k in load("answers.jsonl")}
+    keys = answer_keys()
     results = {p: {} for p in ("small", "large", "adaptive")}
     for q in questions(args.split):
         fields = [AnswerField(**f) for f in q["answer_fields"]]

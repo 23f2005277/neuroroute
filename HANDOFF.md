@@ -49,7 +49,14 @@ Findings to state in the write-up:
 
 ## Open items / next steps
 DONE: logs regenerated; evidence gate; repair off; salvage of duplicate-"value" replies (+ scripts.salvage_cache); truncation retry (+ scripts.retry_truncated, Q98 done); duplicate-variable false alarm fixed; gate_study; freeze check; .gitignore repaired.
-1. Write the unseen test set: about 30 questions, NEW problem types, own numbers, worked answer key. Write it all first, commit it, never edit after running. Run `python -m scripts.freeze` (must say OK) before running and before submitting. Run once.
+1. UNSEEN SET (data/unseen_questions.jsonl, unseen_answers.jsonl, unseen_groups.json; 30 questions U01-U30). Drafted outside the dev workflow; two fixes before any model run: U18 key 315.5 -> 315 (the sum is 315) and U19 numbers changed (it reused dev Q18's 0.5 kg and 200 N/m).
+   HONEST LABEL: only 11 of 30 are new topics (Doppler U07-09, mixtures U13-15, geometric series U17-18, circle sector U22-24). The other 19 reuse topics already in dev/test/calibration with new numbers and an extra step. Grouping is fixed in unseen_groups.json before the run; report both groups and the total, and do not call the whole set "new problem types".
+   Run order (nothing may change after step 2; `--split unseen` refuses to run if `python -m scripts.freeze` is not OK):
+   a. `git tag unseen-set-v1` on the commit holding these files (proof they were fixed before the run).
+   b. `python -m scripts.smoke --model small --split unseen | tee results/unseen-small.txt` (about 25k tokens)
+   c. Check the large model's 24-hour tokens (`python -m scripts.retry_truncated --model large --split unseen` prints them), then `python -m scripts.smoke --model large --split unseen | tee results/unseen-large.txt` (about 50k tokens)
+   d. `python -m scripts.gate_study --split unseen | tee results/unseen-gate-study.txt`. Uses the FROZEN calibration table as it is; never rebuild calibration.json from unseen rows.
+   Salvage and the truncation retry are part of the frozen client; if a reply is truncated, `scripts.retry_truncated --split unseen --apply` is allowed. Report whatever comes out. Run once.
 2. Test Qwen with real calls; simulate outages for failure-recovery metrics.
 3. Evaluation view in the UI; deploy; demo video.
 4. DISCLOSURES.md: FastAPI, Uvicorn, Vue, Vite, AI-assisted question writing and code.

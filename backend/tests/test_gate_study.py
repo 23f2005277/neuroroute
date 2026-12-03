@@ -1,6 +1,7 @@
 from app.schemas import ModelAnswer, ModelSolution, Variable
 from app.verifiers import Report
 from app.verifiers.checks import Check
+from app.router.gate import Calibration
 from scripts.gate_study import calibration_from, run_policy
 
 SOL = ModelSolution(answers=[ModelAnswer(
@@ -59,3 +60,13 @@ def test_wrong_accepted_answers_are_counted():
     data = rows(3, 20) + [row("w", "verified", s_ok=False)]
     s = run_policy(data, target=0.9)
     assert s["accepted_wrong"] == 1 and s["correct"] == s["n"] - 1
+
+
+def test_fixed_table_is_used_as_given_not_rebuilt_from_the_rows():
+    # The rows alone would earn trust (all verified and right), but the frozen
+    # table says small is right only half the time, so every row escalates.
+    weak = Calibration(counts={("small", "verified"): (5, 10), ("small", "numeric_only"): (5, 10)})
+    s = run_policy(rows(), target=0.9, fixed=weak)
+    assert s["accepted_small"] == 0
+    strong = Calibration(counts={("small", "verified"): (100, 100)})
+    assert run_policy(rows(), target=0.9, fixed=strong)["accepted_small"] == s["n"]

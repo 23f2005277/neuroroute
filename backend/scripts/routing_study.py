@@ -20,7 +20,7 @@ import re
 import statistics
 from collections import Counter, defaultdict
 
-from scripts.smoke import load, questions
+from scripts.smoke import answer_keys, questions
 
 RUN = re.compile(r"^(Q\d+)\s+(OK|WRONG)\s+(.*?)\s+\[(\d+) tokens, (\d+) ms(?:, cached)?\]")
 CHECK = re.compile(r"^(Q\d+)\s+model (?:right|WRONG)\s+checks: (\w+)")
@@ -138,7 +138,7 @@ def main():
             raise SystemExit(f"No result lines found in the {label} log ({path}). "
                              f"Expected lines like 'Q46  OK  1.25 m/s^2 ... [819 tokens, 602 ms]'. "
                              f"Check it with: head -5 {path}")
-    keys = {k["id"]: k for k in load("answers.jsonl")}
+    keys = answer_keys()
     rows = []
     for q in questions(args.split):
         if q["id"] in small and q["id"] in large:

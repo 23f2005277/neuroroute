@@ -22,7 +22,7 @@ from scripts.smoke import questions
 async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", choices=MODELS, default="large")
-    parser.add_argument("--split", choices=("dev", "test", "calibration", "all"),
+    parser.add_argument("--split", choices=("dev", "test", "calibration", "all", "unseen"),
                         default="calibration")
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()

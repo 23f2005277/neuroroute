@@ -17,9 +17,11 @@ Not modelled (be honest about these in the write-up):
     routing_study), which can flatter the result.
 """
 import argparse
+import json
 import statistics
 from collections import defaultdict
 
+from app.config import ROOT
 from app.router.gate import Calibration, decide, evidence_class, should_skip
 from app.schemas import AnswerField
 from app.scoring import score
@@ -67,14 +69,18 @@ def calibration_from(rows):
     return Calibration(counts={k: tuple(v) for k, v in counts.items()})
 
 
-def run_policy(rows, target, use_calibration=True):
-    """Replay the router for every row. Returns summary numbers."""
-    by_family = {f: calibration_from([r for r in rows if r["family"] != f])
-                 for f in {r["family"] for r in rows}}
+def run_policy(rows, target, use_calibration=True, fixed=None):
+    """Replay the router for every row. Returns summary numbers.
+
+    fixed: a calibration table used for every row as it is. This is how the unseen
+    set is run: the frozen table, never one built from the rows being tested."""
+    by_family = {} if fixed is not None else {
+        f: calibration_from([r for r in rows if r["family"] != f])
+        for f in {r["family"] for r in rows}}
     correct = cost = ms = escalated = skipped = accepted_wrong = 0
     costs, times = [], []
     for r in rows:
-        cal = by_family[r["family"]] if use_calibration else None
+        cal = (fixed if fixed is not None else by_family[r["family"]]) if use_calibration else None
         if cal is not None and should_skip("small", target, cal):
             skipped += 1
             took_small, answer_ok = False, None
@@ -102,23 +108,54 @@ def run_policy(rows, target, use_calibration=True):
                 escalated=escalated, skipped=skipped, accepted_wrong=accepted_wrong)
 
 
+def report(rows, targets, base, fixed, label):
+    n = len(rows)
+    print(f"{label}: {n} questions")
+    print(f"  always small  {sum(r['s_ok'] for r in rows)}/{n} correct, "
+          f"{100 * statistics.mean(r['s_tokens'] for r in rows) / base:.0f}% cost")
+    print(f"  always large  {sum(r['l_ok'] for r in rows)}/{n} correct, "
+          f"{100 * statistics.mean(r['l_tokens'] for r in rows) * PRICE_RATIO / base:.0f}% cost")
+    for target in targets:
+        s = run_policy(rows, target, fixed=fixed)
+        print(f"  evidence gate @ {target:.2f}  {s['correct']:3d}/{s['n']:<3d} "
+              f"{100 * s['cost'] / base:4.0f}% cost  small accepted {s['accepted_small']:3d}  "
+              f"escalated {s['escalated']:3d}  skipped {s['skipped']:3d}  wrong accepted {s['accepted_wrong']}")
+
+
 def main():
     from app.llm import GroqClient
-    from scripts.smoke import load, questions
+    from scripts.smoke import answer_keys, questions
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--split", choices=("dev", "test", "calibration", "all"),
+    parser.add_argument("--split", choices=("dev", "test", "calibration", "all", "unseen"),
                         default="calibration")
     parser.add_argument("--targets", nargs="+", type=float, default=list(DEFAULT_TARGETS))
     args = parser.parse_args()
 
-    keys = {k["id"]: k for k in load("answers.jsonl")}
+    keys = answer_keys()
     rows = build_rows(GroqClient(), keys, questions(args.split))
     if not rows:
         raise SystemExit("No questions have both a small and a large cached result. "
                          "Run scripts.smoke for both models first.")
     n = len(rows)
     base = PRICE_RATIO * statistics.mean(r["l_tokens"] for r in rows)
+
+    if args.split == "unseen":
+        # The frozen table, exactly as it was. Never rebuilt from these questions.
+        fixed = Calibration.from_json(ROOT / "data" / "calibration.json")
+        groups = json.loads((ROOT / "data" / "unseen_groups.json").read_text())
+        print(f"UNSEEN SET, frozen calibration table from {ROOT / 'data' / 'calibration.json'}\n"
+              "Results are reported as they come. Nothing may be changed because of them.\n")
+        report(rows, args.targets, base, fixed, "all")
+        for name in ("new_topic", "topic_seen_before"):
+            ids = set(groups[name])
+            print()
+            report([r for r in rows if r["id"] in ids], args.targets, base, fixed,
+                   f"{name} (grouping fixed before the run)")
+        print("\nCost is relative to always-large on the same rows. Group sizes are small: "
+              "read differences of one or two questions as noise.")
+        return
+
     print(f"{n} questions, {len({r['family'] for r in rows})} problem types "
           f"(split={args.split})\n")
     print(f"always small  {sum(r['s_ok'] for r in rows)}/{n} correct, "

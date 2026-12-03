@@ -11,9 +11,15 @@ from app.config import MODELS, ROOT
 from app.llm import GroqClient, LLMError
 from app.schemas import AnswerField
 from app.scoring import score
+from scripts.freeze import require_frozen
 
 
 def questions(split: str) -> list[dict]:
+    """The unseen set is only ever returned for split="unseen", never for "all",
+    and only while the freeze holds."""
+    if split == "unseen":
+        require_frozen()
+        return load("unseen_questions.jsonl")
     rows = load("questions.jsonl")
     return rows if split == "all" else [q for q in rows if q.get("split") == split]
 
@@ -23,15 +29,24 @@ def load(name: str) -> list[dict]:
     return [json.loads(line) for line in text.splitlines() if line.strip()]
 
 
+def answer_keys() -> dict[str, dict]:
+    """Answer keys by id, including the sealed unseen key (ids U01-U30)."""
+    keys = {k["id"]: k for k in load("answers.jsonl")}
+    unseen = ROOT / "data" / "unseen_answers.jsonl"
+    if unseen.exists():
+        keys.update({k["id"]: k for k in load("unseen_answers.jsonl")})
+    return keys
+
+
 async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", choices=MODELS, default="small")
     parser.add_argument("--limit", type=int, default=None)
-    parser.add_argument("--split", choices=("dev", "test", "calibration", "all"), default="all")
+    parser.add_argument("--split", choices=("dev", "test", "calibration", "all", "unseen"), default="all")
     args = parser.parse_args()
 
     client = GroqClient()
-    keys = {k["id"]: k for k in load("answers.jsonl")}
+    keys = answer_keys()
     done = correct = tokens = 0
     for q in questions(args.split)[: args.limit]:
         fields = [AnswerField(**f) for f in q["answer_fields"]]

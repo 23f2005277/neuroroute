@@ -10,17 +10,17 @@ from app.llm import GroqClient
 from app.schemas import AnswerField
 from app.scoring import score
 from app.verifiers import verify
-from scripts.smoke import load, questions
+from scripts.smoke import answer_keys, questions
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", choices=MODELS, default="small")
-    parser.add_argument("--split", choices=("dev", "test", "calibration", "all"), default="all")
+    parser.add_argument("--split", choices=("dev", "test", "calibration", "all", "unseen"), default="all")
     args = parser.parse_args()
 
     client = GroqClient()
-    keys = {k["id"]: k for k in load("answers.jsonl")}
+    keys = answer_keys()
     total = before = after = flagged_wrong = passed_wrong = flagged_right = 0
     verdicts = {"pass": 0, "fail": 0, "not_applicable": 0}
     for q in questions(args.split):
