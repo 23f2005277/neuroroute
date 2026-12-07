@@ -73,3 +73,6 @@ tr.on td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .bar { display: inline-block; height: 8px; max-width: 60px; border-radius: 4px; background: var(--accent); margin-right: 6px; }
 .limits { margin: 0; padding-left: 1.2rem; } .limits li { margin: 4px 0; font-size: 0.9rem; }
 .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+
+.image-read { display: flex; gap: 12px; align-items: flex-start; margin: 8px 0; }
+.image-read img { max-width: 180px; max-height: 120px; border-radius: 6px; border: 1px solid #ccd; object-fit: contain; }

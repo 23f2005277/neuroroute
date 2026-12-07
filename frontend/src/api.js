@@ -22,6 +22,26 @@ export async function solve(body) {
   throw { message: `Request failed (${response.status}).` }
 }
 
+// Reads a question from an image (a data URL). Returns { question, answer_fields, unreadable }.
+// It never solves anything: the text goes back into the form for the person to check.
+export async function extractFromImage(image) {
+  let response
+  try {
+    response = await fetch(`${BASE}/extract`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ image }),
+    })
+  } catch {
+    throw { message: 'Cannot reach the backend to read the image.' }
+  }
+  const data = await response.json().catch(() => null)
+  if (response.ok && data) return data
+  const detail = data?.detail
+  if (typeof detail === 'string') throw { message: detail }
+  throw { message: `Could not read the image (${response.status}).` }
+}
+
 // Wakes a sleeping free-tier backend while the visitor reads the page. Errors are ignored.
 export function warmUp() {
   fetch(`${BASE}/health`).catch(() => {})

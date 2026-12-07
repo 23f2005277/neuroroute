@@ -8,7 +8,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from . import router
 from .config import ROOT
-from .llm import GroqClient, NotConfigured
+from . import vision
+from .llm import GroqClient, LLMError, NotConfigured, QuotaExhausted
 from .router.gate import Calibration
 from .schemas import SolveRequest, SolveResponse
 
@@ -55,3 +56,18 @@ async def solve(request: SolveRequest, client: GroqClient = Depends(get_client))
     except router.NoModelAvailable as exc:
         raise HTTPException(503, {"message": str(exc),
                                   "route": [s.model_dump() for s in exc.route]})
+
+
+@app.post("/extract", response_model=vision.ExtractResponse)
+async def extract(request: vision.ExtractRequest, client: GroqClient = Depends(get_client)):
+    """Read a question from an image. Returns text for the user to check; never solves it."""
+    try:
+        return await vision.extract(client, request.image)
+    except vision.BadImage as exc:
+        raise HTTPException(400, str(exc))
+    except NotConfigured as exc:
+        raise HTTPException(503, str(exc))
+    except QuotaExhausted:
+        raise HTTPException(503, "The image reader is rate limited. Wait a minute, or type the question.")
+    except LLMError as exc:
+        raise HTTPException(503, f"Could not read the image: {exc}")

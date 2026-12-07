@@ -1,6 +1,6 @@
 <script setup>
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
-import { solve, warmUp } from './api'
+import { extractFromImage, solve, warmUp } from './api'
 import examples from './examples'
 import ResultPanel from './components/ResultPanel.vue'
 import RouteGraph from './components/RouteGraph.vue'
@@ -15,13 +15,86 @@ const busy = ref(false)
 const slow = ref(false)
 let slowTimer
 
-onMounted(warmUp)
-onBeforeUnmount(() => clearTimeout(slowTimer))
+// Reading a question from a picture.
+const reading = ref(false)
+const preview = ref('')
+const imageNote = ref('')
+const fileInput = ref(null)
+const MAX_SIDE = 1600
+const MAX_CHARS = 3_900_000 // the backend accepts up to 4 MB of base64
+
+onMounted(() => {
+  warmUp()
+  window.addEventListener('paste', onPaste)
+})
+onBeforeUnmount(() => {
+  clearTimeout(slowTimer)
+  window.removeEventListener('paste', onPaste)
+})
 
 function load(example) {
   form.question = example.question
   form.fields = example.fields.map((f) => ({ ...f }))
   result.value = failure.value = null
+  preview.value = imageNote.value = ''
+}
+
+// Shrinks the picture in the browser and re-encodes it as JPEG, so phone photos stay small.
+function toDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file)
+    const img = new Image()
+    img.onload = () => {
+      const scale = Math.min(1, MAX_SIDE / Math.max(img.width, img.height))
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.round(img.width * scale)
+      canvas.height = Math.round(img.height * scale)
+      const ctx = canvas.getContext('2d')
+      ctx.fillStyle = '#fff' // transparent PNGs would otherwise turn black
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+      URL.revokeObjectURL(url)
+      resolve(canvas.toDataURL('image/jpeg', 0.85))
+    }
+    img.onerror = () => { URL.revokeObjectURL(url); reject({ message: 'That file is not an image the browser can open.' }) }
+    img.src = url
+  })
+}
+
+async function readImage(file) {
+  if (!file || reading.value) return
+  reading.value = true
+  result.value = failure.value = null
+  imageNote.value = ''
+  try {
+    if (!file.type.startsWith('image/')) throw { message: 'Choose a PNG, JPEG or WebP image.' }
+    const dataUrl = await toDataUrl(file)
+    if (dataUrl.length > MAX_CHARS) throw { message: 'The image is too large. Crop it to the question.' }
+    preview.value = dataUrl
+    const found = await extractFromImage(dataUrl)
+    if (found.unreadable) {
+      imageNote.value = found.question
+        ? 'Parts of the image were hard to read. Check the text below against the picture.'
+        : ''
+      if (!found.question) throw { message: 'Could not read a question in that image. Try a closer, sharper crop, or type it.' }
+    } else {
+      imageNote.value = 'Read from the image. Check every number and unit against the picture before solving: a misread number gives a confident wrong answer.'
+    }
+    form.question = found.question
+    form.fields = found.answer_fields.length
+      ? found.answer_fields.map((f) => ({ ...f }))
+      : [{ name: '', unit: '' }]
+  } catch (error) {
+    failure.value = { message: error.message || 'Could not read the image.' }
+  } finally {
+    reading.value = false
+    if (fileInput.value) fileInput.value.value = ''
+  }
+}
+
+function onPaste(event) {
+  const file = [...(event.clipboardData?.files || [])].find((f) => f.type.startsWith('image/'))
+  if (file) { event.preventDefault(); readImage(file) }
 }
 
 async function submit() {
@@ -70,7 +143,17 @@ async function submit() {
         <span class="muted">Try:</span>
         <button v-for="e in examples" :key="e.label" type="button" class="chip"
                 :disabled="busy" @click="load(e)">{{ e.label }}</button>
+        <button type="button" class="chip" :disabled="busy || reading" @click="fileInput.click()">
+          {{ reading ? 'Reading image…' : '📷 From image' }}
+        </button>
+        <input ref="fileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden
+               @change="readImage($event.target.files[0])" />
       </div>
+      <div v-if="preview" class="image-read">
+        <img :src="preview" alt="The image the question was read from" />
+        <p v-if="imageNote" class="muted">{{ imageNote }}</p>
+      </div>
+      <p v-else class="muted">You can also paste a screenshot (Ctrl/Cmd+V) to read the question from it.</p>
 
       <form @submit.prevent="submit">
         <label for="question">Physics or maths question</label>
