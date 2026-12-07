@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { duration, number, usd } from '../format'
+import { choiceLetter, duration, number, usd } from '../format'
 
 const props = defineProps({ result: { type: Object, required: true } })
 
@@ -24,10 +24,19 @@ const meaning = {
     <p v-if="!result.answers.length">No answer was produced.</p>
     <div v-for="a in result.answers" :key="a.name" class="answer">
       <div class="muted">{{ a.name.replaceAll('_', ' ') }}</div>
-      <div class="value">{{ number(a.value) }}
-        <small v-if="a.unit !== 'dimensionless'">{{ a.unit }}</small>
-      </div>
-      <code>{{ a.expression }}</code>
+      <template v-if="choiceLetter(a)">
+        <div class="value">Option {{ choiceLetter(a) }}</div>
+        <p class="muted">
+          A multiple-choice answer. NeuroRoute's checks work on numbers with units, so
+          they could not verify it; the badge reflects the models' agreement only.
+        </p>
+      </template>
+      <template v-else>
+        <div class="value">{{ number(a.value) }}
+          <small v-if="a.unit !== 'dimensionless'">{{ a.unit }}</small>
+        </div>
+        <code>{{ a.expression }}</code>
+      </template>
       <div class="muted">
         <span v-for="v in a.variables" :key="v.name" class="variable">
           {{ v.name }} = {{ number(v.value) }} {{ v.unit === 'dimensionless' ? '' : v.unit }}
