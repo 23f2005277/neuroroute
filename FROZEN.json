@@ -11,5 +11,14 @@
     "backend/app/scoring.py": "295034b308fae28c1298325d37106a318c3a8fea0b39c69302e924261af0dfd3",
     "backend/app/config.py": "3c604f7aadc1fabe4aa4d79c9c75a3ad693b98b9dc7e9c391578be9f896eeb78",
     "data/calibration.json": "47fe8f2a8986471fbd5105a5aad9c70421f51cb5c16fe693e5deb708c405ec0e"
-  }
+  },
+  "data_files": {
+    "data/unseen_questions.jsonl": "13378fd7ed79ee7ce1254dec80e0b88306f49fc405be185b5b7b24969b16e871",
+    "data/unseen_answers.jsonl": "70a169ec7553c909c4eacab927ee037523ccd8be0daf9e8a085b41e006b4528b",
+    "data/unseen_groups.json": "4fc631d49a85c6c8cf414d08ffc09e73fe63c4c88f0aca1aadd53bde7c7f91e6"
+  },
+  "data_tag": "unseen-set-v1",
+  "rules_tag": "rules-frozen-v1",
+  "data_recorded_at": "2026-12-07 13:31 IST",
+  "data_note": "hashes equal the files at git tag unseen-set-v1; the tag, not this timestamp, is the evidence that they were fixed before the run"
 }

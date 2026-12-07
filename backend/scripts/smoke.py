@@ -18,7 +18,7 @@ def questions(split: str) -> list[dict]:
     """The unseen set is only ever returned for split="unseen", never for "all",
     and only while the freeze holds."""
     if split == "unseen":
-        require_frozen()
+        require_frozen(require_data=True)
         return load("unseen_questions.jsonl")
     rows = load("questions.jsonl")
     return rows if split == "all" else [q for q in rows if q.get("split") == split]

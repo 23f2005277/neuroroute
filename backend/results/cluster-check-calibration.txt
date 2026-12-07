@@ -1,0 +1,12 @@
+140 questions in 10 problem types (split=calibration)
+
+model  evidence         right  families clean fam. question LB family LB bootstrap worst fam.
+large  numeric_only   26/26           3     3/3          0.906     0.526     1.000       1.00
+large  verified      112/112          9     9/9          0.976     0.769     1.000       1.00
+small  numeric_only   28/28           5     5/5          0.912     0.649     1.000       1.00
+small  unchecked       7/7            3     3/3          0.721     0.526     1.000       1.00
+small  verified       90/91           9     8/9          0.952     0.623     0.972       0.93
+
+Questions per family: min 8, median 15, max 15.
+question LB = what the gate uses (treats questions as independent).
+family LB   = Wilson bound on the share of problem types with no wrong answer in that class; the question-level bound overstates reliability for NEW problem types.

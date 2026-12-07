@@ -40,7 +40,7 @@ const pct = (k, n) => `${Math.round((100 * k) / n)}%`
       </div>
       <p class="muted">{{ current.note }}</p>
 
-      <label for="eval-target">Reliability target: {{ Math.round(target * 100) }}%</label>
+      <label for="eval-target">Strictness (reliability target): {{ Math.round(target * 100) }}%</label>
       <div class="examples">
         <button v-for="t in targets" :key="t" type="button" class="chip"
                 :class="{ on: t === target }" @click="target = t">{{ Math.round(t * 100) }}%</button>
@@ -103,8 +103,12 @@ const pct = (k, n) => `${Math.round((100 * k) / n)}%`
     <section class="card">
       <h2>Why a small answer is accepted</h2>
       <p class="muted">
-        An answer is accepted when the lower end of a 95% interval on how often that model is
-        right, for answers with this much evidence, reaches your target.
+        A small answer is accepted when the lower end of a 95% interval on how often that model
+        was right, for answers with this much evidence, reaches your target. This is a routing
+        heuristic, not a guarantee: the interval counts every calibration question as an
+        independent trial, but they come from only 10 problem types, so it is too optimistic
+        for a new kind of question. Counting problem types instead, the bound is much lower
+        (small model, fully checked answers: 0.95 by question, about 0.62 by problem type).
       </p>
       <table>
         <thead><tr><th>Model</th><th>Evidence</th><th>Right</th><th>Lower bound</th></tr></thead>

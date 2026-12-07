@@ -24,6 +24,11 @@ OUT = ROOT / "frontend" / "public" / "results.json"
 LIMITS = [
     "Calibration uses 10 templated problem types; the development numbers are not a "
     "guarantee for other kinds of question.",
+    "The 95% bound treats the 140 calibration questions as independent, but they are "
+    "10 problem types with about 15 variations each. Counted by problem type the bound is "
+    "much lower (small model, fully checked answers: 0.95 by question, 0.62 by problem "
+    "type; backend/results/cluster-check-calibration.txt). The target is a routing "
+    "setting, not a guarantee for new kinds of question.",
     "Reliability above about 95% cannot be certified from this much data: the best "
     "bound is 0.952 for the small model and 0.976 for the large one.",
     "On the unseen set, 21 small answers were accepted with 0 errors. That supports a "

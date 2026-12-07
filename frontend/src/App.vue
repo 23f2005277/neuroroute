@@ -92,13 +92,14 @@ async function submit() {
           </p>
         </fieldset>
 
-        <label for="target">Reliability target: {{ Math.round(form.target * 100) }}%</label>
+        <label for="target">Strictness (reliability target): {{ Math.round(form.target * 100) }}%</label>
         <input id="target" v-model="form.target" type="range" min="0.5" max="0.99" step="0.01" />
         <p class="muted">
           A small-model answer is accepted only if its kind of evidence (checked units and
           arithmetic, arithmetic only, or none) has been right often enough on past
           questions to reach this target; otherwise it goes to the large model. This is a
-          routing setting, not a measured probability for this question.
+          routing setting, not a guarantee: the past questions come from only 10 problem
+          types, so a new kind of question can be less reliable than the target suggests.
         </p>
 
         <button class="primary" :disabled="busy || !form.question.trim()">

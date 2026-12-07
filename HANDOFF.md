@@ -45,7 +45,8 @@ Findings to state in the write-up:
 - Some right answers are flagged fail because the model's written working is inconsistent with its answer (Q48, Q49, Q57, Q96, Q153, Q160, Q162, Q164). The flag is correct; repair would have made them wrong.
 - Calculator repair: net harmful (126 -> 122 correct). Off at every target.
 - Not modelled in the study: large falling through to the second model; large's own evidence not gated. Token counts for rejected replies were never recorded, so small-model cost is slightly understated.
-- Calibration is 10 templated types, not 140 independent questions.
+- Calibration is 10 templated types, not 140 independent questions. The gate's Wilson bound counts questions, so it is too optimistic for a NEW problem type: `python -m scripts.cluster_check` (results/cluster-check-calibration.txt) shows small/verified at 0.952 by question but 0.623 by problem type (8 of 9 types had no wrong answer), and every class falls below 0.9 by type. Describe the target as a routing setting, never as a guarantee. Changing the gate to use the family-level bound would change a frozen file, so it is future work, not part of the reported results.
+- Freeze check now also hashes the unseen datasets and verifies the rules and data against git tags (`rules-frozen-v1`, `unseen-set-v1`). Tags are local until you run `git push --tags`. Tags `unseen-run-v1` and `unseen-run-v2` both exist: say in the write-up which run the reported numbers come from.
 - A learned "skip small" pre-router is not worth building (best 65% vs adaptive 66%; a perfect one 57%).
 
 ## Open items / next steps
