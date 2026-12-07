@@ -8,7 +8,7 @@ STATUS NOTE (7 Dec): the unseen-set run is done (backend/results/unseen-*.txt); 
 - Backend: strict-JSON solver client with SQLite cache, router (small → large → second), verifiers (format, dimensions via pint, recompute via safe AST evaluator, bounds), calculator repair (off at every target), quota tracking.
 - Frontend: answer, status badges, route graph, token / latency / estimated cost.
 - Scripts (run from `backend`): `smoke`, `verify`, `evaluate`, `check_data`, `routing_study` (all accept `--split dev|test|calibration|all`).
-- Tests: 78 pass (`python -m pytest -q`).
+- Tests: 163 pass (`cd backend && python -m pytest -q`, 7 Dec). Also run `python -m scripts.freeze`: it must print OK.
 
 ## Data (data/questions.jsonl + answers.jsonl, 185 questions)
 - dev Q01–Q20, test Q21–Q45, calibration Q46–Q195 minus 10 removed repeats (140).
@@ -61,9 +61,15 @@ DONE: logs regenerated; evidence gate; repair off; salvage of duplicate-"value" 
    Salvage and the truncation retry are part of the frozen client; if a reply is truncated, `scripts.retry_truncated --split unseen --apply` is allowed. Report whatever comes out. Run once.
 2. QWEN (second model, qwen/qwen3.8-27b; exists on Groq as a Preview model, docs list strict JSON-schema mode): never run live yet. `python -m scripts.smoke --model second --split dev --limit 5` first; any rejected setting shows as `stopped: ... HTTP 400: <Groq message>`. Then the full dev and test splits (about 70k tokens). Do NOT run Qwen on the unseen set. Record: schema compliance, accuracy, tokens, and whether it agrees with large where small was wrong.
    OUTAGES: `python -m scripts.outage_sim` (cache only) replays the router with small down, large down, large quota ending, both down, 30% random failures. Read `wrong+sure` (wrong answers labelled checked/likely); it should be 0. Limits: replays recorded answers, so it tests routing and fallback logic, not real network timing; the second model has no recorded answers, so it counts as unavailable. Real checks still worth doing once by hand: wrong API key (expect a 503 with a clear message) and no network.
-3. Evaluation view in the UI; deploy; demo video.
+3. DONE: Evaluation view, deploy config (render.yaml, vercel.json), image input (`/extract`, "From image" button). TO DO: fill the demo cache, then record the demo video.
+   DEMO CACHE (data/demo_cache.jsonl is committed empty, so the examples are not instant yet). It needs live replies for the example questions, which only your Groq key can create:
+   a. Terminal 1, backend (key in .env): `cd backend && source ../.venv/bin/activate && uvicorn app.main:app --reload --port 8000`
+   b. Terminal 2, frontend: `cd frontend && npm install && npm run dev` (opens http://localhost:5173)
+   c. Click each example chip once and press Solve at the default 90%. Wait for each answer. The large model is only called when small is not accepted, so only those examples will have a large reply.
+   d. Stop the servers, then `cd backend && python -m scripts.export_demo_cache`. A "no cached large reply" line is fine for an example that small answered. A missing small reply means that example was not run: repeat step c for it.
+   e. `git add data/demo_cache.jsonl && git commit -m "Seed the demo cache" && git push`.
 4. DISCLOSURES.md: FastAPI, Uvicorn, Vue, Vite, AI-assisted question writing and code.
-5. Submit early on 6 Dec.
+5. Submit before the extended deadline: 8 Dec 2026, 11:59 pm IST.
 
 ## Quotas (Groq free tier, per model per day)
 200,000 tokens, 1,000 requests, 8,000 tokens/min. The large model was at ~190k tokens used on 2 Dec afternoon; do not call it live until the rolling 24h window clears. Replays from cache cost nothing.
