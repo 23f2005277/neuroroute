@@ -1,6 +1,9 @@
 # NeuroRoute
 Adaptive AI inference for scientific and mathematical problem solving.
-Status: foundation only (data formats, model client, smoke test).
+Starts with a small model, verifies its answer (units, recomputation, bounds), and escalates to a
+larger model only when the evidence is too weak for the chosen reliability target.
+Stack: FastAPI backend, Vue 3 + Vite frontend, Groq free tier (gpt-oss-20b and gpt-oss-120b).
+See HANDOFF.md for results and limitations, DISCLOSURES.md for AI and tool disclosures.
 
 ## Setup
 Run from the project folder (macOS/Linux):

@@ -108,8 +108,10 @@ def run_policy(rows, target, use_calibration=True, fixed=None):
                 escalated=escalated, skipped=skipped, accepted_wrong=accepted_wrong)
 
 
-def report(rows, targets, base, fixed, label):
+def report(rows, targets, fixed, label):
     n = len(rows)
+    # Cost is relative to always-large on THESE rows, so a group's always-large is 100%.
+    base = PRICE_RATIO * statistics.mean(r["l_tokens"] for r in rows)
     print(f"{label}: {n} questions")
     print(f"  always small  {sum(r['s_ok'] for r in rows)}/{n} correct, "
           f"{100 * statistics.mean(r['s_tokens'] for r in rows) / base:.0f}% cost")
@@ -144,13 +146,13 @@ def main():
         # The frozen table, exactly as it was. Never rebuilt from these questions.
         fixed = Calibration.from_json(ROOT / "data" / "calibration.json")
         groups = json.loads((ROOT / "data" / "unseen_groups.json").read_text())
-        print(f"UNSEEN SET, frozen calibration table from {ROOT / 'data' / 'calibration.json'}\n"
+        print("UNSEEN SET, frozen calibration table from data/calibration.json\n"
               "Results are reported as they come. Nothing may be changed because of them.\n")
-        report(rows, args.targets, base, fixed, "all")
+        report(rows, args.targets, fixed, "all")
         for name in ("new_topic", "topic_seen_before"):
             ids = set(groups[name])
             print()
-            report([r for r in rows if r["id"] in ids], args.targets, base, fixed,
+            report([r for r in rows if r["id"] in ids], args.targets, fixed,
                    f"{name} (grouping fixed before the run)")
         print("\nCost is relative to always-large on the same rows. Group sizes are small: "
               "read differences of one or two questions as noise.")

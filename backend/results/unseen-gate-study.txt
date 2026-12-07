@@ -1,4 +1,4 @@
-UNSEEN SET, frozen calibration table from /Users/priyanshivasudev/Desktop/snh/neuroroute/data/calibration.json
+UNSEEN SET, frozen calibration table from data/calibration.json
 Results are reported as they come. Nothing may be changed because of them.
 
 all: 30 questions

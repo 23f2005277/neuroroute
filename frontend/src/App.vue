@@ -95,9 +95,10 @@ async function submit() {
         <label for="target">Reliability target: {{ Math.round(form.target * 100) }}%</label>
         <input id="target" v-model="form.target" type="range" min="0.5" max="0.99" step="0.01" />
         <p class="muted">
-          At 90% or higher, a repaired or uncheckable answer is sent to the next model.
-          Below 90%, it can be accepted. This is a routing setting, not a measured
-          probability.
+          A small-model answer is accepted only if its kind of evidence (checked units and
+          arithmetic, arithmetic only, or none) has been right often enough on past
+          questions to reach this target; otherwise it goes to the large model. This is a
+          routing setting, not a measured probability for this question.
         </p>
 
         <button class="primary" :disabled="busy || !form.question.trim()">

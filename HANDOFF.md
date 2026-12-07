@@ -1,7 +1,8 @@
 # NeuroRoute — handoff (2 Dec 2026, evening)
 
-Hackathon: SNH'26 AI track, problem NeuroRoute (SNH-AI-02). Build window 1–6 Dec; submit early on 6 Dec.
-Stack: FastAPI + Vue 3/Vite. Groq free tier only (gpt-oss-20b small, gpt-oss-120b large, qwen3.8-27b second opinion — Qwen never tested with real calls).
+Hackathon: SNH'26 AI track, problem NeuroRoute (SNH-AI-02). Deadline extended to 8 Dec 2026, 11:59 pm IST.
+Stack: FastAPI + Vue 3/Vite. Groq free tier only (gpt-oss-20b small, gpt-oss-120b large, qwen3.8-27b optional second opinion, tested only on a small dev sample and not used in any reported result).
+STATUS NOTE (7 Dec): the unseen-set run is done (backend/results/unseen-*.txt); the "UNSEEN SET" and "QWEN" steps in the open items below are historical. The Evaluation page, deployment config and demo cache exist.
 
 ## What exists
 - Backend: strict-JSON solver client with SQLite cache, router (small → large → second), verifiers (format, dimensions via pint, recompute via safe AST evaluator, bounds), calculator repair (off at every target), quota tracking.

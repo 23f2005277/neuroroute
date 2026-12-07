@@ -3,6 +3,9 @@ __pycache__/
 *.pyc
 .venv/
 *.db
+*.db.bak
+.DS_Store
+*.patch
 node_modules/
 dist/
 ## Ignore Visual Studio temporary files, build results, and
