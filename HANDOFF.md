@@ -1,8 +1,8 @@
-# NeuroRoute — handoff (2 Dec 2026, evening)
+# NeuroRoute — handoff (updated 7 Dec 2026)
 
 Hackathon: SNH'26 AI track, problem NeuroRoute (SNH-AI-02). Deadline extended to 8 Dec 2026, 11:59 pm IST.
 Stack: FastAPI + Vue 3/Vite. Groq free tier only (gpt-oss-20b small, gpt-oss-120b large, qwen3.8-27b optional second opinion, tested only on a small dev sample and not used in any reported result).
-STATUS NOTE (7 Dec): the unseen-set run is done (backend/results/unseen-*.txt); the "UNSEEN SET" and "QWEN" steps in the open items below are historical. The Evaluation page, deployment config and demo cache exist.
+STATUS (7 Dec): rules frozen; unseen set run once; Evaluation page, image input, deployment (Render + Vercel, URLs in README) and the demo cache are done. Remaining: demo video, final README links, submit. The run procedures kept under "Open items" are historical records of how each step was done.
 
 ## What exists
 - Backend: strict-JSON solver client with SQLite cache, router (small → large → second), verifiers (format, dimensions via pint, recompute via safe AST evaluator, bounds), calculator repair (off at every target), quota tracking.
@@ -46,12 +46,12 @@ Findings to state in the write-up:
 - Calculator repair: net harmful (126 -> 122 correct). Off at every target.
 - Not modelled in the study: large falling through to the second model; large's own evidence not gated. Token counts for rejected replies were never recorded, so small-model cost is slightly understated.
 - Calibration is 10 templated types, not 140 independent questions. The gate's Wilson bound counts questions, so it is too optimistic for a NEW problem type: `python -m scripts.cluster_check` (results/cluster-check-calibration.txt) shows small/verified at 0.952 by question but 0.623 by problem type (8 of 9 types had no wrong answer), and every class falls below 0.9 by type. Describe the target as a routing setting, never as a guarantee. Changing the gate to use the family-level bound would change a frozen file, so it is future work, not part of the reported results.
-- Freeze check now also hashes the unseen datasets and verifies the rules and data against git tags (`rules-frozen-v1`, `unseen-set-v1`). Tags are local until you run `git push --tags`. Tags `unseen-run-v1` and `unseen-run-v2` both exist: say in the write-up which run the reported numbers come from.
+- Freeze check now also hashes the unseen datasets and verifies the rules and data against git tags (`rules-frozen-v1`, `unseen-set-v1`). Tags are local until you run `git push --tags`. The unseen questions were run once (tag `unseen-run-v1`); later commits only changed how results are reported (group costs are normalised within each group), not any answer or rule.
 - A learned "skip small" pre-router is not worth building (best 65% vs adaptive 66%; a perfect one 57%).
 
 ## Open items / next steps
 DONE: logs regenerated; evidence gate; repair off; salvage of duplicate-"value" replies (+ scripts.salvage_cache); truncation retry (+ scripts.retry_truncated, Q98 done); duplicate-variable false alarm fixed; gate_study; freeze check; .gitignore repaired.
-1. UNSEEN SET (data/unseen_questions.jsonl, unseen_answers.jsonl, unseen_groups.json; 30 questions U01-U30). Drafted outside the dev workflow; two fixes before any model run: U18 key 315.5 -> 315 (the sum is 315) and U19 numbers changed (it reused dev Q18's 0.5 kg and 200 N/m).
+1. DONE (run once, results in backend/results/unseen-*.txt). UNSEEN SET procedure as it was (data/unseen_questions.jsonl, unseen_answers.jsonl, unseen_groups.json; 30 questions U01-U30). Drafted outside the dev workflow; two fixes before any model run: U18 key 315.5 -> 315 (the sum is 315) and U19 numbers changed (it reused dev Q18's 0.5 kg and 200 N/m).
    HONEST LABEL: only 11 of 30 are new topics (Doppler U07-09, mixtures U13-15, geometric series U17-18, circle sector U22-24). The other 19 reuse topics already in dev/test/calibration with new numbers and an extra step. Grouping is fixed in unseen_groups.json before the run; report both groups and the total, and do not call the whole set "new problem types".
    Run order (nothing may change after step 2; `--split unseen` refuses to run if `python -m scripts.freeze` is not OK):
    a. `git tag unseen-set-v1` on the commit holding these files (proof they were fixed before the run).
@@ -59,7 +59,7 @@ DONE: logs regenerated; evidence gate; repair off; salvage of duplicate-"value" 
    c. Check the large model's 24-hour tokens (`python -m scripts.retry_truncated --model large --split unseen` prints them), then `python -m scripts.smoke --model large --split unseen | tee results/unseen-large.txt` (about 50k tokens)
    d. `python -m scripts.gate_study --split unseen | tee results/unseen-gate-study.txt`. Uses the FROZEN calibration table as it is; never rebuild calibration.json from unseen rows.
    Salvage and the truncation retry are part of the frozen client; if a reply is truncated, `scripts.retry_truncated --split unseen --apply` is allowed. Report whatever comes out. Run once.
-2. QWEN (second model, qwen/qwen3.8-27b; exists on Groq as a Preview model, docs list strict JSON-schema mode): never run live yet. `python -m scripts.smoke --model second --split dev --limit 5` first; any rejected setting shows as `stopped: ... HTTP 400: <Groq message>`. Then the full dev and test splits (about 70k tokens). Do NOT run Qwen on the unseen set. Record: schema compliance, accuracy, tokens, and whether it agrees with large where small was wrong.
+2. DONE, Qwen dropped from the claims. qwen/qwen3.8-27b (Groq Preview) gave usable JSON on only about 70% of a 15-question dev sample under the best settings (reasoning low: 10/15; schema not strict: 11/15), with looping or YAML-style output (`python -m scripts.qwen_probe`). It is not used in any reported result and never ran on the unseen set. The image-reading feature uses it separately and is not part of the routing rules.
    OUTAGES: `python -m scripts.outage_sim` (cache only) replays the router with small down, large down, large quota ending, both down, 30% random failures. Read `wrong+sure` (wrong answers labelled checked/likely); it should be 0. Limits: replays recorded answers, so it tests routing and fallback logic, not real network timing; the second model has no recorded answers, so it counts as unavailable. Real checks still worth doing once by hand: wrong API key (expect a 503 with a clear message) and no network.
 3. DONE: Evaluation view, deploy config (render.yaml, vercel.json), image input (`/extract`, "From image" button). TO DO: fill the demo cache, then record the demo video.
    DEMO CACHE (data/demo_cache.jsonl is committed empty, so the examples are not instant yet). It needs live replies for the example questions, which only your Groq key can create:

@@ -1,4 +1,10 @@
 # NeuroRoute
+
+**Live demo:** https://neuroroute-indol.vercel.app (frontend) · API: https://neuroroute-jgdt.onrender.com/health
+**Demo video:** _link to be added_
+The free-tier backend can sleep when idle; the first request may take up to a minute. The four example
+questions answer instantly from a saved cache. New questions call Groq and use its free daily quota.
+
 Adaptive AI inference for scientific and mathematical problem solving.
 Starts with a small model, verifies its answer (units, recomputation, bounds), and escalates to a
 larger model only when the evidence is too weak for the chosen reliability target.

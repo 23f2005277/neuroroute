@@ -82,7 +82,7 @@ async def extract(client, image: str) -> ExtractResponse:
     settings = client.settings
     if not settings.api_key:
         raise NotConfigured("GROQ_API_KEY is empty. Add it to .env")
-    spec = MODELS["second"]  # qwen/qwen3.8-27b, the only Groq model here that reads images
+    spec = MODELS["second"]  # qwen/qwen3.8-27b: a Groq model that reads images
     payload = {
         "model": spec.model_id, "temperature": 0, "max_completion_tokens": 1024,
         "messages": [{"role": "user", "content": [

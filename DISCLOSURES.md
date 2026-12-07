@@ -8,7 +8,6 @@ Keep this current; SNH'26 rules require disclosing significant third-party tools
 ## Models and APIs (Groq free tier)
 - openai/gpt-oss-20b (small model) and openai/gpt-oss-120b (large model) produce every reported result.
 - qwen/qwen3.8-27b (a Groq preview model) is supported as an optional second opinion. It was tested on a development sample (about 70% usable replies at best), so it is **not used in any reported result**.
-
 - The "From image" feature (`backend/app/vision.py`) sends an uploaded picture to qwen/qwen3.8-27b on Groq to copy the question text. It only fills in the form for the user to check; it does not solve anything, is not part of the routing rules, and no reported result uses it.
 
 ## Backend
