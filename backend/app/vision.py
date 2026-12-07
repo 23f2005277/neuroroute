@@ -27,8 +27,10 @@ Do not solve it. Do not fix or guess anything you cannot read: set "unreadable" 
 Also suggest what the question asks for: one entry per requested quantity, with a short
 lowercase name using underscores (such as speed, final_velocity) and a plain-text unit
 (such as m/s, kg, J, dimensionless).
+Set "numeric" to false if the answer is not a number with a unit: a multiple-choice question,
+a proof or explanation, or a problem whose values are only given in a figure.
 Reply with JSON only, in this shape:
-{"question": "...", "answer_fields": [{"name": "...", "unit": "..."}], "unreadable": false}"""
+{"question": "...", "answer_fields": [{"name": "...", "unit": "..."}], "unreadable": false, "numeric": true}"""
 
 
 class ExtractRequest(BaseModel):
@@ -45,12 +47,14 @@ class Extraction(BaseModel):
     question: str = ""
     answer_fields: list[SuggestedField] = Field(default_factory=list)
     unreadable: bool = False
+    numeric: bool = True
 
 
 class ExtractResponse(BaseModel):
     question: str
     answer_fields: list[SuggestedField]
     unreadable: bool
+    numeric: bool = True
     model: str
     tokens: int
     latency_ms: int
@@ -125,5 +129,5 @@ async def extract(client, image: str) -> ExtractResponse:
     if not found.question:
         found.unreadable = True
     return ExtractResponse(question=found.question, answer_fields=found.answer_fields,
-                           unreadable=found.unreadable, model=spec.model_id,
+                           unreadable=found.unreadable, numeric=found.numeric, model=spec.model_id,
                            tokens=tokens, latency_ms=latency)

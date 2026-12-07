@@ -77,6 +77,8 @@ async function readImage(file) {
         ? 'Parts of the image were hard to read. Check the text below against the picture.'
         : ''
       if (!found.question) throw { message: 'Could not read a question in that image. Try a closer, sharper crop, or type it.' }
+    } else if (found.numeric === false) {
+      imageNote.value = 'This looks like a multiple-choice, explanation or figure-based question. NeuroRoute is built for questions with a numeric answer and a unit, so its checks cannot verify this kind of answer. Treat any result as unchecked.'
     } else {
       imageNote.value = 'Read from the image. Check every number and unit against the picture before solving: a misread number gives a confident wrong answer.'
     }

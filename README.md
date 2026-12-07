@@ -9,6 +9,7 @@ Adaptive AI inference for scientific and mathematical problem solving.
 Starts with a small model, verifies its answer (units, recomputation, bounds), and escalates to a
 larger model only when the evidence is too weak for the chosen reliability target.
 Stack: FastAPI backend, Vue 3 + Vite frontend, Groq free tier (gpt-oss-20b and gpt-oss-120b).
+Scope: questions with a numeric answer and a unit. Multiple-choice, proof and figure-only questions are outside what the checks can verify.
 See HANDOFF.md for results and limitations, DISCLOSURES.md for AI and tool disclosures.
 
 ## Setup

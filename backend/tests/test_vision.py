@@ -112,3 +112,11 @@ def test_endpoint_maps_errors_to_http_codes(tmp_path):
     assert call([httpx.Response(429)]).status_code == 503
     assert call([ok("no json")]).status_code == 503
     assert call([], key="").status_code == 503
+
+
+def test_numeric_flag_defaults_true_and_passes_false_through(tmp_path):
+    client, _ = make(tmp_path, [ok(json.dumps(REPLY))])
+    assert run(client).numeric is True
+    mc = {**REPLY, "numeric": False}
+    client, _ = make(tmp_path, [ok(json.dumps(mc))])
+    assert run(client).numeric is False
