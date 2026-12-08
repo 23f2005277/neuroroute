@@ -1,7 +1,8 @@
 # NeuroRoute
 
 **Live demo:** https://neuroroute-indol.vercel.app (frontend) · API: https://neuroroute-jgdt.onrender.com/health
-**Demo video:** _link to be added_
+**Demo video:** https://drive.google.com/file/d/14jPcv0_T9luQhtMpCqYx6xjYIfdN_f-c/view?usp=sharing
+**Presentation:** https://docs.google.com/presentation/d/1W12EbJU7QnKcL-uJsARbb7qgUewQ5JhT/edit?usp=sharing
 The free-tier backend can sleep when idle; the first request may take up to a minute. The four example
 questions answer instantly from a saved cache. New questions call Groq and use its free daily quota.
 
